@@ -12,13 +12,14 @@
 1. **40-Repository Master Index & Machine-Readable 4D Taxonomy (present in this branch):**
    - `architecture/MASTER_ARCHITECTURE_INDEX.md` (8 science branches x 4 governance dimensions across all 40 repositories)
    - `architecture/org-40-taxonomy.json` (validated 40-repository JSON taxonomy mapping execution plane, criticality tier, stack, and audit readiness score)
-2. **Staged Executive Architecture Charters (`20/40` repositories archived incrementally across Stages 0–5a):**
+2. **Staged Executive Architecture Charters (`23/40` repositories archived incrementally across Stages 0–5b):**
    - `stage0-pilot` (`frontend-engineering`, 1 repo): `shared-sdk-charter.md`
    - `stage1-devops` (`devops-cybersecurity`, 5 repos): `audit-engine`, `ci-actions`, `github-bale-router`, `security-http3-api`, `.github`
    - `stage2-arch` (`architecture-topology`, 5 repos): `task-hub`, `repo-topology`, `core-algorithms`, `shared-contracts`, `executive-specs`
    - `stage3-ai-mcp` (`ai-mcp-graph`, 4 repos): `code-graph`, `metarang-media`, `ai-mcp-server`, `ai-npc-engine`
    - `stage4-ui-i18n` (`ui-ux-design-systems`, 2 repos): `i18n-engine-charter.md` (`REPO-024`), `ui-ux-charter.md` (`REPO-018`)
    - `stage5a-portals` (`frontend-engineering`, 3 repos): `web-nextjs-charter.md` (`REPO-012`), `app-reactjs-charter.md` (`REPO-013`), `sso-web-charter.md` (`REPO-014`)
+   - `stage5b-portals` (`frontend-engineering`, 3 repos): `admin-panel-charter.md` (`REPO-021`), `shop-3d-web-charter.md` (`REPO-015`), `faqhub-web-charter.md` (`REPO-016`)
 
 ### Local Verification Commands
 ```bash
@@ -40,7 +41,7 @@ find architecture/dossiers -name '*-charter.md' | wc -l
 
 ### اقلام تحویلی راستی‌آزمایی‌شده در PR #4
 1. فهرست مرجع ۴۰ مخزن در `architecture/MASTER_ARCHITECTURE_INDEX.md` و فایل تاکسونومی ماشین‌خوان چهاربعدی ۴۰ مخزن در `architecture/org-40-taxonomy.json` (تاییدشده با `python3 -m json.tool`).
-2. بایگانی مرحله‌ای **۲۰ منشور معماری اجرایی (`20/40`)** در `architecture/dossiers/<science_branch>/*-charter.md` شامل مراحل `stage0-pilot`، `stage1-devops`، `stage2-arch`، `stage3-ai-mcp`، `stage4-ui-i18n` و مرحله ۵الف (`stage5a-portals`: `web-nextjs`، `app-reactjs` و `sso-web`).
+2. بایگانی مرحله‌ای **۲۳ منشور معماری اجرایی (`23/40`)** در `architecture/dossiers/<science_branch>/*-charter.md` شامل مراحل `stage0-pilot`، `stage1-devops`، `stage2-arch`، `stage3-ai-mcp`، `stage4-ui-i18n`، مرحله ۵الف (`stage5a-portals`) و مرحله ۵ب (`stage5b-portals`: `admin-panel`، `shop-3d-web` و `faqhub-web`).
 3. ثبت مستندات تحویل دوزبانه در `docs/tasks/MR-README-00-INTEL-MESH/README.md` بدون هیچ متغیر محرمانه و با پایان خط استاندارد LF.
 
 </div>
