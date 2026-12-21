@@ -284,6 +284,6 @@
     "execution_plane": "Compiler-IoT-Mesh",
     "criticality_tier": "Tier-1-Mission-Critical",
     "audit_readiness_pct": 96,
-    "primary_stack_detected": ".ts(10), .md(6), .json(5), .yml(2), .mjs(2), .sh(1)"
+    "primary_stack_detected": ".py(9), .md(10), .json(3), .yml(1), .mfl(1)"
   }
 }
