@@ -1,0 +1,187 @@
+<!-- METARANG-CONSTITUTION-REV 2.0.0 sha256:f84c3631a566ced7 -->
+# WORLD-OF-METARANG — Living Governance Constitution (قانون اساسی زنده حاکمیتی)
+
+> **Version:** `v2.0.0` · **Effective:** `2026-12-21T14:00:00Z` · **Canonical JSON:** [`constitution/governance-constitution.json`](./governance-constitution.json) · **Digest SHA-256:** `f84c3631a566ced7b8830fd0d95be9a50042eacc979904d61704038cdd0cdda5`
+> **Dynamic Repository Resolution:** Always resolve active repositories dynamically from [`WORLD-OF-METARANG/task-hub/schema/repo-registry.json`](https://github.com/WORLD-OF-METARANG/task-hub/blob/main/schema/repo-registry.json) — never hardcode repository counts.
+
+---
+
+## 1. Autonomous Agent Preflight Bootloader (دستورالعمل خودکاشف پیش‌پرواز)
+
+Before designing, editing, or opening Pull Requests in any `WORLD-OF-METARANG` repository, AI agents and engineers MUST load live governance context directly from the repositories:
+
+```bash
+python3 task-hub/scripts/metarang_preflight.py --repos <slug1,slug2>
+```
+
+- **Edge MCP Tool:** `metarang_get_live_governance_context` on `https://mcp.metarang.com/mcp/dev`
+- **Control-Plane Repositories:** `.github`, `task-hub`, `ci-actions`, `executive-specs`, `repo-topology`, `code-graph`, `audit-engine`, `ai-mcp-server`, `github-bale-router`, `core-algorithms`
+
+<div dir="rtl">
+
+پیش از هرگونه طراحی، ویرایش کد یا ثبت Pull Request در هر مخزن سازمان `WORLD-OF-METARANG`، اجرای دستور پیش‌پرواز `metarang_preflight.py` یا فراخوانی ابزار MCP زنده `metarang_get_live_governance_context` الزامی است تا تمامی قوانین فعال، قراردادهای بالادستی/پایین‌دستی، وضعیت صف `TH-04`، پرونده‌های باز جرم‌شناسی و الگوریتم‌های ثبت‌شده در `core-algorithms` به‌صورت زنده استخراج شوند.
+
+</div>
+
+---
+
+## 2. Constitutional Laws (`GOV-ISSUE-01` .. `GOV-ALGO-10`)
+
+| Law ID | Severity | Plane | Arbiters | Rule Codes | Summary (EN / FA) |
+| :--- | :---: | :--- | :--- | :--- | :--- |
+| **`GOV-ISSUE-01`** | `CONSTITUTIONAL` | `task-hub + ci-actions` | `arbiter:task-hub` | `TH-01`, `TH-02`, `TH-03`, `TH-PASS` | **Pre-Push Task-Hub Master Issue & Native Sub-Issues Linkage** — ثبت پیش‌پرواز ایشو در task-hub و اتصال بومی زیر-ایشوها با برچسب‌های استاندارد |
+| **`GOV-PR-TIMELINE-02`** | `CRITICAL` | `task-hub + ci-actions + github-bale-router` | `arbiter:ci-actions`, `arbiter:task-hub` | `CI-01`, `CI-02`, `CI-03`, `CI-04`, `CI-PASS` | **Multi-Bot Append-Only Chronological PR Timeline** — جدول زمانی پیوست‌شونده و غیرقابل‌ویرایش دیدگاه‌های چندرباتی در PR |
+| **`GOV-REGTEST-03`** | `CRITICAL` | `audit-engine + ci-actions + task-hub` | `arbiter:audit-engine` | `AUD-01`, `AUD-02`, `AUD-03`, `AUD-04`, `AUD-PASS` | **Mandatory Automated Regression Test on Non-Docs Bugfix PRs** — الزام تست رگرسیون خودکار در تمامی PRهای رفع باگ غیرمستندی |
+| **`GOV-LEASE-04`** | `CRITICAL` | `task-hub + ci-actions` | `arbiter:task-hub` | `TH-04`, `TH-04-LEASE`, `TH-04-QUEUED` | **TH-04 Deterministic Priority-Lease & Post-Merge Auto-Unblock** — صف اولویت‌دار قطعی TH-04 (تک‌اجاره‌دار) و بازگشایی خودکار پس از ادغام |
+| **`GOV-CONSUMER-05`** | `CRITICAL` | `task-hub + ci-actions + repo-topology + code-graph` | `arbiter:repo-topology-code-graph`, `arbiter:consumer:<repo>` | `TOPO-01`, `TOPO-02`, `TOPO-PASS`, `CONS-01`, `LOCKSTEP_READY`, `CONS-PASS` | **Cross-Repo Consumer Contract Arbiters & Lockstep Parallel Merge** — داورهای قرارداد مخازن مصرف‌کننده و ادغام موازی هماهنگ (LOCKSTEP) |
+| **`GOV-DOCS-06`** | `HIGH` | `ci-actions + executive-specs + metarang-media` | `arbiter:executive-specs-docs`, `arbiter:metarang-media-docs` | `DOC-01`, `DOC-02`, `DOC-03`, `DOC-PASS` | **Monotonic METARANG-DOC-REV, Isolated PR Handoffs & 7-Language Parity** — تک‌نوایی نسخه مستندات (METARANG-DOC-REV)، گزارش‌های ایزوله PR و هم‌ترازی ۷ زبانه |
+| **`GOV-MODULAR-07`** | `HIGH` | `task-hub + repo-topology + audit-engine` | `arbiter:repo-topology-code-graph`, `arbiter:audit-engine` | `TOPO-02`, `AUD-PASS` | **Dynamic Repo Registry Resolution & Modular Script Architecture** — حل پویا از رجیستری مخازن (بدون عدد ثابت) و معماری ماژولار اسکریپت‌ها |
+| **`GOV-EDGE-08`** | `HIGH` | `task-hub + github-bale-router + ai-mcp-server + code-graph` | `arbiter:audit-engine`, `arbiter:ci-actions` | `AUD-PASS`, `CI-PASS` | **SafeKV Fail-Open LRU Quota Shield on Edge Workers** — سپر سهمیه SafeKV با حافظه LRU و صفر نوشتن KV در وب‌هوک‌های غیرمرج |
+| **`GOV-LEDGER-09`** | `HIGH` | `task-hub` | `arbiter:task-hub`, `arbiter:audit-engine` | `TH-PASS`, `AUD-04` | **Flat Citizen Profiles, +20% Supervisor Credit, 75% Self-Remediation & Appeals** — پروفایل تک‌حسابی شهروندان، پاداش ۲۰٪ ناظر، بخشش ۷۵٪ خوداصلاحی و اعتراض احرازهویت‌شده |
+| **`GOV-ALGO-10`** | `CRITICAL` | `core-algorithms + ci-actions + task-hub` | `arbiter:repo-topology-code-graph` | `CG-ALGO-01` | **Mandatory Core Algorithm Registry & Automated Post-Merge Drift Sync** — ثبت الزامی الگوریتم‌های هسته و همگام‌سازی خودکار انحراف پس از ادغام در core-algorithms |
+
+### `GOV-ISSUE-01` — Pre-Push Task-Hub Master Issue & Native Sub-Issues Linkage
+<div dir="rtl"><strong>ثبت پیش‌پرواز ایشو در task-hub و اتصال بومی زیر-ایشوها با برچسب‌های استاندارد</strong> — هر تغییر مهندسی (انسانی یا هوش مصنوعی) باید پیش از پوش کد، یک ایشوی مادر در `WORLD-OF-METARANG/task-hub` با برچسب‌های تاکسونومی استاندارد ثبت کرده، زیر-ایشوهای مخازن مقصد را از طریق API بومی Sub-Issues متصل کند و `Task-UID`، `Citizen-ID` و ارجاع معتبر `Refs`/`Closes` را در متن PR درج نماید.</div>
+
+- **English:** Every human or AI engineering change MUST register a Master Issue in WORLD-OF-METARANG/task-hub with canonical taxonomy labels before pushing code, attach native GitHub Sub-Issues for multi-repo deliveries, declare Task-UID and Citizen-ID in the PR body, and reference valid `Refs`/`Closes WORLD-OF-METARANG/<repo>#<N>` links. Authorized dependabot[bot] PRs auto-bind to `MR-MAINT-DEPS-<REPO>`.
+- **Enforcing Arbiters:** `arbiter:task-hub`
+- **Rule Codes:** `TH-01`, `TH-02`, `TH-03`, `TH-PASS`
+- **Invariants:**
+  - No direct pushes to main; all changes arrive via DCO-signed PRs (`git commit -s`) under GNU AGPL-3.0-only.
+  - Every non-bot PR must declare a valid `Task-UID` (`EP-*` or `MR-*`), `Citizen-ID` (`HM-XXXXXXX`), and `#`-prefixed issue reference.
+  - Multi-repo initiatives must attach native GitHub Sub-Issues to the Master Hub Issue before opening PRs.
+  - Authorized `dependabot[bot]` PRs auto-bind to `MR-MAINT-DEPS-<REPO_SLUG>` while remaining subject to security, TH-04, and consumer arbiters.
+
+### `GOV-PR-TIMELINE-02` — Multi-Bot Append-Only Chronological PR Timeline
+<div dir="rtl"><strong>جدول زمانی پیوست‌شونده و غیرقابل‌ویرایش دیدگاه‌های چندرباتی در PR</strong> — تمامی ربات‌های حاکمیتی باید برای هر Commit SHA جدید یک دیدگاه زمانی جدید (Append-Only) ثبت کنند و انجام هرگونه ویرایش `PATCH` روی دیدگاه‌های قبلی ممنوع است. حذف تکرار تنها برای ارسال مجدد وب‌هوک با SHA یکسان مجاز است.</div>
+
+- **English:** All governance bots (Arbitration Council, Security Gate, AI Spec Gate, Bale Router) MUST append new chronological comments on every distinct commit SHA and MUST perform zero `PATCH` edits on earlier comments. Idempotency deduplication is permitted strictly for same-SHA webhook redeliveries.
+- **Enforcing Arbiters:** `arbiter:ci-actions`, `arbiter:task-hub`
+- **Rule Codes:** `CI-01`, `CI-02`, `CI-03`, `CI-04`, `CI-PASS`
+- **Invariants:**
+  - Zero `PATCH /issues/comments/{id}` mutations on historical PR governance or AI review comments.
+  - Every new commit SHA produces an immutable chronological audit entry in the PR conversation.
+  - Zero-Override policy bans inline SAST/secret-scanner bypass annotations and enforces 40-char Commit SHA pinning for third-party GitHub Actions with LF line endings.
+
+### `GOV-REGTEST-03` — Mandatory Automated Regression Test on Non-Docs Bugfix PRs
+<div dir="rtl"><strong>الزام تست رگرسیون خودکار در تمامی PRهای رفع باگ غیرمستندی</strong> — هر PR رفع باگ که کد اجرایی را تغییر می‌دهد باید دست‌کم یک فایل تست رگرسیون خودکار اضافه یا به‌روزرسانی کند. حذف فایل‌های تست، کاهش خالص بیش از ۴۰ خط تست بدون توجیه جایگزینی یا کامیت فایل‌های باینری `.pyc` موجب وتوی فوری `arbiter:audit-engine` می‌شود.</div>
+
+- **English:** Every non-docs bugfix PR modifying runtime source code MUST include or update at least one automated regression test file (`*test*`, `*spec*`, `tests/**`, `__tests__/**`). Deleting automated test files, stripping >=40 net test lines without replacement rationale, or committing compiled `.pyc` artifacts triggers an immediate VETO from `arbiter:audit-engine`.
+- **Enforcing Arbiters:** `arbiter:audit-engine`
+- **Rule Codes:** `AUD-01`, `AUD-02`, `AUD-03`, `AUD-04`, `AUD-PASS`
+- **Invariants:**
+  - Non-docs bugfix PRs touching runtime code without a regression test file are vetoed under `AUD-04`.
+  - Deleting automated test files is vetoed under `AUD-01`; unmotivated large test deletions are vetoed under `AUD-02`.
+  - Committed `.pyc` / `__pycache__` binaries are vetoed under `AUD-03`.
+
+### `GOV-LEASE-04` — TH-04 Deterministic Priority-Lease & Post-Merge Auto-Unblock
+<div dir="rtl"><strong>صف اولویت‌دار قطعی TH-04 (تک‌اجاره‌دار) و بازگشایی خودکار پس از ادغام</strong> — در صورت هم‌پوشانی فایلی بین چند PR باز در یک مخزن، قاعده `TH-04` به‌صورت قطعی تنها یک PR را به‌عنوان `LEASE_HOLDER` برمی‌گزیند و سایر PRهای هم‌پوشان را بدون بن‌بست متقارن در صف `TH-04-QUEUED` قرار می‌دهد. پس از بسته یا ادغام شدن دارنده مجوز، صف به‌صورت خودکار باز و بازداوری می‌شود.</div>
+
+- **English:** When multiple open PRs in the same repository modify overlapping files, `TH-04` resolves precedence deterministically: exactly one PR holds `LEASE_HOLDER` (`TH-04-LEASE`) and all lower-priority overlapping PRs enter `TH-04-QUEUED` without symmetric deadlocks. When the lease-holder closes or merges, the governance worker automatically triggers branch update / `@dependabot rebase` and re-arbitrates queued followers.
+- **Enforcing Arbiters:** `arbiter:task-hub`
+- **Rule Codes:** `TH-04`, `TH-04-LEASE`, `TH-04-QUEUED`
+- **Invariants:**
+  - Exactly one deterministic `LEASE_HOLDER` per overlapping file set (priority: L4/critical security > human feature > bot/dependabot, tie-broken by lowest PR number).
+  - Stale duplicate/workflow PRs superseded by a newer active PR on identical files are automatically closed to prevent queue stalls.
+  - On `pull_request.closed`, `handlePullRequestClosedUnblockQueue` refreshes and re-evaluates queued followers.
+
+### `GOV-CONSUMER-05` — Cross-Repo Consumer Contract Arbiters & Lockstep Parallel Merge
+<div dir="rtl"><strong>داورهای قرارداد مخازن مصرف‌کننده و ادغام موازی هماهنگ (LOCKSTEP)</strong> — تغییرات بالادستی در مسیرهای API، DTOها، فایل‌های `.proto`، ABIها، خروجی SDK یا سیاست‌های Auth/CORS/CSP توسط داورهای مصرف‌کننده (`arbiter:consumer:<repo>`) ارزیابی می‌شوند. تغییرات ناسازگار بدون آداپتور سازگار تحت `CONS-01` وتو شده و تا سبز شدن PRهای همراه در گروه `LOCKSTEP-<REPO>-PR<N>` قفل می‌مانند.</div>
+
+- **English:** Upstream provider PRs changing REST routes, DTO schemas, `.proto` contracts, Solidity ABIs, SDK exports, or Auth/CORS/CSP policies invoke virtual downstream consumer arbiters (`arbiter:consumer:<repo>`). Breaking changes without backward-compatible adapters trigger `CONS-01` VETO and idempotently spawn `[MR-SYNC-<UPSTREAM>-TO-<CONSUMER>-PR<N>]` issues linked by `LOCKSTEP-<REPO>-PR<N>` until all companion consumer PRs are green (`LOCKSTEP_READY`).
+- **Enforcing Arbiters:** `arbiter:repo-topology-code-graph`, `arbiter:consumer:<repo>`
+- **Rule Codes:** `TOPO-01`, `TOPO-02`, `TOPO-PASS`, `CONS-01`, `LOCKSTEP_READY`, `CONS-PASS`
+- **Invariants:**
+  - Contract-plane deletions without deprecation tombstones are vetoed under `TOPO-01`; undocumented blast radius is vetoed under `TOPO-02`.
+  - Breaking upstream contract deltas spawn idempotent `[MR-SYNC-...]` downstream sync issues carrying `Lockstep-Group-UID: LOCKSTEP-<UPSTREAM>-PR<N>`.
+  - Upstream and downstream PRs unlock parallel merge together once all companions reach `LOCKSTEP_READY`.
+
+### `GOV-DOCS-06` — Monotonic METARANG-DOC-REV, Isolated PR Handoffs & 7-Language Parity
+<div dir="rtl"><strong>تک‌نوایی نسخه مستندات (METARANG-DOC-REV)، گزارش‌های ایزوله PR و هم‌ترازی ۷ زبانه</strong> — PRهای فیچر خروجی خود را در مسیر ایزوله `docs/tasks/<TASK-UID>/README.md` مستند می‌کنند و مجاز به کاهش `METARANG-DOC-REV` یا حذف `LICENSE` نیستند. همگام‌سازی ۷ زبانه بخش‌های خودکار `README.md` پس از ادغام و با محافظ ضدحلقه `[skip-doc-sync]` انجام می‌شود.</div>
+
+- **English:** Feature PRs document task deliverables in isolated bilingual `docs/tasks/<TASK-UID>/README.md` handoffs without regressing `METARANG-DOC-REV` or removing `LICENSE`. Post-merge `reusable-post-merge-doc-sync.yml` refreshes bounded auto-sections across `README.md` and the 7-language parity set (`en, fa, ar, ru, zh, tr, ja` with `dir="rtl"` for `fa`/`ar`) using `[skip-doc-sync]` loop protection.
+- **Enforcing Arbiters:** `arbiter:executive-specs-docs`, `arbiter:metarang-media-docs`
+- **Rule Codes:** `DOC-01`, `DOC-02`, `DOC-03`, `DOC-PASS`
+- **Invariants:**
+  - Monotonic `METARANG-DOC-REV` downgrades or stripping are vetoed (`DOC-01` / `DOC-03`).
+  - Constitutional `GNU AGPL-3.0-only` `LICENSE` removal is unconditionally vetoed (`DOC-02`).
+  - Every merged task includes bilingual `docs/tasks/<TASK-UID>/README.md`.
+
+### `GOV-MODULAR-07` — Dynamic Repo Registry Resolution & Modular Script Architecture
+<div dir="rtl"><strong>حل پویا از رجیستری مخازن (بدون عدد ثابت) و معماری ماژولار اسکریپت‌ها</strong> — تمامی اسکریپت‌ها، اسکیماها و ورکرها باید فهرست و تعداد مخازن فعال سازمان را به‌صورت پویا از `task-hub/schema/repo-registry.json` بخوانند و از هاردکد کردن تعداد مخازن خودداری کنند. هر ماژول جدید باید تک‌مسئولیتی و دارای تست واحد باشد.</div>
+
+- **English:** Automation scripts, schemas, and workers MUST resolve active organization repositories dynamically from `WORLD-OF-METARANG/task-hub/schema/repo-registry.json` rather than hardcoding repository counts or static repo lists. New modules must follow single-responsibility design with clean unit test coverage.
+- **Enforcing Arbiters:** `arbiter:repo-topology-code-graph`, `arbiter:audit-engine`
+- **Rule Codes:** `TOPO-02`, `AUD-PASS`
+- **Invariants:**
+  - Zero hardcoded repository counts or static repo slug allowlists in new governance scripts and workers.
+  - Single-responsibility modular decomposition with dedicated automated test suites.
+  - All generated JSON/YAML/Markdown files use strict LF line endings and deterministic SHA-256 digests (`hashlib.sha256` / `crypto.subtle`).
+
+### `GOV-EDGE-08` — SafeKV Fail-Open LRU Quota Shield on Edge Workers
+<div dir="rtl"><strong>سپر سهمیه SafeKV با حافظه LRU و صفر نوشتن KV در وب‌هوک‌های غیرمرج</strong> — ورکرهای کلودفلر باید دسترسی به KV را پشت لایه `SafeKV` و کش LRU محافظت کنند به‌طوری‌که وب‌هوک‌های عادی غیرمرج صفر عملیات نوشتن در KV انجام دهند و هرگز باعث اتمام سهمیه لبه نشوند.</div>
+
+- **English:** Cloudflare Edge Workers (`task-hub`, `github-bale-router`, `ai-mcp-server`, `code-graph`) MUST shield KV namespaces with bounded in-memory LRU caching and fail-open `SafeKV` wrappers so routine non-merging webhook deliveries perform `0` KV writes and never trigger Cloudflare Free-Tier quota exhaustion.
+- **Enforcing Arbiters:** `arbiter:audit-engine`, `arbiter:ci-actions`
+- **Rule Codes:** `AUD-PASS`, `CI-PASS`
+- **Invariants:**
+  - Routine non-merging webhook deliveries execute `0` KV writes and `0` KV list calls.
+  - KV read/write errors fail open with structured JSON logging and never crash webhook/MCP request handlers.
+  - Webhook HMAC-SHA256 verification and admin/dev bearer checks fail closed using constant-time comparison.
+
+### `GOV-LEDGER-09` — Flat Citizen Profiles, +20% Supervisor Credit, 75% Self-Remediation & Appeals
+<div dir="rtl"><strong>پروفایل تک‌حسابی شهروندان، پاداش ۲۰٪ ناظر، بخشش ۷۵٪ خوداصلاحی و اعتراض احرازهویت‌شده</strong> — دفترکل شایسته‌سالاری پروفایل هر مشارکت‌کننده را به‌صورت یکتا در `contributors/profiles/` نگهداری می‌کند، `+20%` اعتبار بازبینی بدون نقص به ناظر می‌دهد، `75%` بخشش خوداصلاحی با تست رگرسیون اعمال می‌کند، اعتراض `[APPEAL-DEFENSE]` را با احراز هویت مالک می‌سنجد و زنجیره تاریخی را با `Evolves-From: HT-*` پیوند می‌دهد.</div>
+
+- **English:** The Meritocracy & Accountability Ledger maintains flat 1-account-1-profile files under `contributors/profiles/`, awards `+20%` defect-free supervisor review credit, grants `75% Self-Remediated` penalty forgiveness when the original author merges a CI-green fix with regression tests, enforces owner-authenticated `[APPEAL-DEFENSE]` appeals, and anchors legacy history via `Evolves-From: HT-*`.
+- **Enforcing Arbiters:** `arbiter:task-hub`, `arbiter:audit-engine`
+- **Rule Codes:** `TH-PASS`, `AUD-04`
+- **Invariants:**
+  - Flat 1-account-1-profile storage under `contributors/profiles/` with automatic claim migration upon first signed PR merge.
+  - `+20%` defect-free supervisor review credit and `75% Self-Remediated` forgiveness requiring both CI pass and regression test file.
+  - Owner-authenticated `[APPEAL-DEFENSE]` verification and `Evolves-From: HT-*` historical lineage anchors.
+
+### `GOV-ALGO-10` — Mandatory Core Algorithm Registry & Automated Post-Merge Drift Sync
+<div dir="rtl"><strong>ثبت الزامی الگوریتم‌های هسته و همگام‌سازی خودکار انحراف پس از ادغام در core-algorithms</strong> — تمامی الگوریتم‌های هسته و دامنه در کل مخازن سازمان باید در `core-algorithms/catalog/algorithms-registry.json` همراه با لینک خطی گیت‌هاب، ناوردها، پیچیدگی و اثرانگشت `SHA-256` ثبت شوند. تغییر الگوریتم‌های ثبت‌شده اعلان `CG-ALGO-01` (و در صورت قفل ناورد بدون تست، وتو) صادر کرده و پس از ادغام از طریق `algorithm-registry-sync` به‌صورت خودکار همگام‌سازی می‌شود.</div>
+
+- **English:** Every concrete domain or core algorithm across all active repositories MUST be cataloged in `WORLD-OF-METARANG/core-algorithms/catalog/algorithms-registry.json` with clickable GitHub line permalinks, invariants, complexity bounds, and SHA-256 AST fingerprints. PRs modifying registered algorithms trigger a `CG-ALGO-01` Algorithm Impact Notice (and VETO if an invariant-locked core algorithm changes without test coverage), while merged PRs automatically dispatch `algorithm-registry-sync` to keep `core-algorithms` continuously synchronized.
+- **Enforcing Arbiters:** `arbiter:repo-topology-code-graph`
+- **Rule Codes:** `CG-ALGO-01`
+- **Invariants:**
+  - All algorithms in `catalog/algorithms-registry.json` validate against `schema/algorithm-entry.schema.json` with verified GitHub `#Lstart-Lend` permalinks and `sha256_ast_fingerprint`.
+  - Modifying an invariant-locked core algorithm without accompanying automated test coverage triggers `CG-ALGO-01` VETO in `arbiter:repo-topology-code-graph`.
+  - Post-merge pushes touching registered or newly added algorithms emit `repository_dispatch` (`algorithm-registry-sync`) to `WORLD-OF-METARANG/core-algorithms`.
+
+---
+
+## 3. Authoritative Arbiter Rule Registry (جدول قطعی کدهای داوری)
+
+| Rule Code | Law ID | Arbiter | Outcome | Description (EN) | شرح (فارسی) |
+| :--- | :--- | :--- | :---: | :--- | :--- |
+| `TH-01` | `GOV-ISSUE-01` | `arbiter:task-hub` | `veto` | Missing valid Task-UID (`EP-*` or `MR-*`) in non-bot PR body. | نبود شناسه معتبر `Task-UID` (`EP-*` یا `MR-*`) در متن PR غیررباتی. |
+| `TH-02` | `GOV-ISSUE-01` | `arbiter:task-hub` | `veto` | Malformed Hub reference missing `#` before issue number. | ارجاع ناقص به ایشوی task-hub بدون علامت `#` پیش از شماره ایشو. |
+| `TH-03` | `GOV-ISSUE-01` | `arbiter:task-hub` | `veto` | Missing linked `Refs` or `Closes WORLD-OF-METARANG/<repo>#<N>` reference. | نبود ارجاع معتبر `Refs` یا `Closes` به ایشوی مادر یا زیر-ایشو. |
+| `TH-04` | `GOV-LEASE-04` | `arbiter:task-hub` | `advisory` | Concurrent file overlap priority-lease arbitration umbrella rule. | قاعده جامع داوری صف اولویت‌دار هم‌پوشانی فایلی هم‌زمان. |
+| `TH-04-LEASE` | `GOV-LEASE-04` | `arbiter:task-hub` | `pass` | PR holds active deterministic merge priority lease over queued overlapping PRs. | این PR دارنده فعال مجوز ادغام در برابر PRهای هم‌پوشان در صف است. |
+| `TH-04-QUEUED` | `GOV-LEASE-04` | `arbiter:task-hub` | `veto` | PR is deterministically queued behind an active higher-priority Lease-Holder PR on overlapping files. | این PR به‌صورت قطعی پشت سر PR دارنده مجوز فعال روی فایل‌های هم‌پوشان در صف انتظار قرار دارد. |
+| `TH-PASS` | `GOV-ISSUE-01` | `arbiter:task-hub` | `pass` | Task-UID scope, issue linkage, and concurrent-PR isolation verified with zero blockers. | هم‌ترازی Task-UID، ارجاع ایشو و ایزوله‌سازی هم‌زمان بدون مانع تایید شد. |
+| `CI-01` | `GOV-PR-TIMELINE-02` | `arbiter:ci-actions` | `veto` | Attempted deletion of mandatory governance, workflow, or CODEOWNERS guard file. | تلاش برای حذف فایل‌های الزامی حاکمیتی، ورک‌فلو یا CODEOWNERS. |
+| `CI-02` | `GOV-PR-TIMELINE-02` | `arbiter:ci-actions` | `veto` | Workflow introduces forbidden `secrets: inherit` directive. | ورک‌فلو از دستور ممنوعه `secrets: inherit` استفاده کرده است. |
+| `CI-03` | `GOV-PR-TIMELINE-02` | `arbiter:ci-actions` | `veto` | Workflow references a third-party GitHub Action without a 40-char commit SHA pin. | ورک‌فلو بدون پین ۴۰ کاراکتری Commit SHA به اکشن شخص ثالث ارجاع داده است. |
+| `CI-04` | `GOV-PR-TIMELINE-02` | `arbiter:ci-actions` | `veto` | Runtime code introduces forbidden inline SAST or secret-scanner Zero-Override bypass annotation. | کد اجرایی شامل حاشیه‌نویسی ممنوعه دور زدن اسکنر امنیتی (Zero-Override) است. |
+| `CI-PASS` | `GOV-PR-TIMELINE-02` | `arbiter:ci-actions` | `pass` | Workflow integrity, 40-char SHA pinning, and Zero-Override non-bypass invariants verified. | سلامت ورک‌فلو، پین SHA و پایبندی کامل به Zero-Override تایید شد. |
+| `TOPO-01` | `GOV-CONSUMER-05` | `arbiter:repo-topology-code-graph` | `veto` | Deleted cross-repo contract or schema artifact without deprecation tombstone. | حذف قرارداد یا اسکیمای میان‌مخزنی بدون سنگ‌قبر منسوخ‌سازی (Deprecation Tombstone). |
+| `TOPO-02` | `GOV-CONSUMER-05` | `arbiter:repo-topology-code-graph` | `veto` | Contract-plane repository modified shared contracts without documenting cross-repo blast-radius parity. | تغییر قرارداد مشترک در مخزن قراردادی بدون مستندسازی شعاع انفجار و هم‌ترازی میان‌مخزنی. |
+| `CG-ALGO-01` | `GOV-ALGO-10` | `arbiter:repo-topology-code-graph` | `veto` | Registered core-algorithms file/symbol modified: emits Algorithm Impact Notice and casts VETO if an invariant-locked core algorithm is changed without automated test coverage. | تغییر در فایل/نماد ثبت‌شده در `core-algorithms`: اعلان اثر الگوریتمی صادر کرده و در صورت تغییر الگوریتم قفل‌ناورد بدون پوشش تست، وتو صادر می‌کند. |
+| `TOPO-PASS` | `GOV-CONSUMER-05` | `arbiter:repo-topology-code-graph` | `pass` | Cross-repo contract parity, blast-radius boundaries, and core algorithm invariants intact. | هم‌ترازی قراردادهای میان‌مخزنی، مرز شعاع انفجار و ناوردهای الگوریتم‌های هسته برقرار است. |
+| `AUD-01` | `GOV-REGTEST-03` | `arbiter:audit-engine` | `veto` | Automated test file deleted in PR, risking stability regression. | حذف فایل تست خودکار در PR و ایجاد ریسک افت پایداری. |
+| `AUD-02` | `GOV-REGTEST-03` | `arbiter:audit-engine` | `veto` | High net deletion of automated test lines (>=40) without documented replacement rationale. | حذف خالص گسترده خطوط تست (>=40) بدون توجیه مستند جایگزینی. |
+| `AUD-03` | `GOV-REGTEST-03` | `arbiter:audit-engine` | `veto` | Committed compiled binary artifact (`.pyc` / `__pycache__`) detected. | وجود آرتیفکت باینری کامپایل‌شده (`.pyc` / `__pycache__`) در PR. |
+| `AUD-04` | `GOV-REGTEST-03` | `arbiter:audit-engine` | `veto` | Non-docs bugfix PR modifies runtime code without adding or updating a regression test. | PR رفع باگ کد اجرایی را بدون افزودن یا به‌روزرسانی تست رگرسیون تغییر داده است. |
+| `AUD-PASS` | `GOV-REGTEST-03` | `arbiter:audit-engine` | `pass` | Zero stability regression, test deletion, missing regression test, or compiled artifact risk. | هیچ‌گونه ریسک افت پایداری، حذف تست یا باینری کامپایل‌شده مشاهده نشد. |
+| `DOC-01` | `GOV-DOCS-06` | `arbiter:metarang-media-docs` | `veto` | Monotonic `METARANG-DOC-REV` downgrade detected between base and head branch. | کاهش تک‌نوایی نسخه `METARANG-DOC-REV` میان شاخه پایه و شاخه PR. |
+| `DOC-02` | `GOV-DOCS-06` | `arbiter:metarang-media-docs` | `veto` | Attempted removal of constitutional GNU AGPL-3.0-only `LICENSE` file. | تلاش برای حذف فایل قانون اساسی لایسنس GNU AGPL-3.0-only (`LICENSE`). |
+| `DOC-03` | `GOV-DOCS-06` | `arbiter:metarang-media-docs` | `veto` | Diff patch strips or downgrades `METARANG-DOC-REV` token inside README files. | تغییرات Diff نشانگر `METARANG-DOC-REV` را در فایل‌های README حذف یا تنزل داده است. |
+| `DOC-PASS` | `GOV-DOCS-06` | `arbiter:metarang-media-docs` | `pass` | Constitutional license and monotonic `METARANG-DOC-REV` documentation invariants preserved. | لایسنس قانون اساسی و تک‌نوایی `METARANG-DOC-REV` کاملاً حفظ شده است. |
+| `CONS-01` | `GOV-CONSUMER-05` | `arbiter:consumer:<repo>` | `veto` | Breaking upstream API/schema/ABI/header delta without backward-compatible adapter or green LOCKSTEP companion PR. | تغییر ناسازگار قرارداد بالادستی بدون آداپتور سازگار یا PR همراه سبز در گروه LOCKSTEP. |
+| `LOCKSTEP_READY` | `GOV-CONSUMER-05` | `arbiter:consumer:<repo>` | `pass` | All required downstream companion PRs for the Lockstep-Group-UID are green and ready for parallel merge. | تمامی PRهای همراه مخازن مصرف‌کننده در گروه LOCKSTEP سبز و آماده ادغام موازی هستند. |
+| `CONS-PASS` | `GOV-CONSUMER-05` | `arbiter:consumer:<repo>` | `pass` | No breaking downstream consumer contract delta detected. | تغییر ناسازگار در قرارداد مخازن مصرف‌کننده مشاهده نشد. |
