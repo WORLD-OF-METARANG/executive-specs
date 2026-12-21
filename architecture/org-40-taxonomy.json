@@ -1,1 +1,289 @@
-{"task-hub":{"science_branch":"architecture-topology","execution_plane":"AI-Governance-Specs","criticality_tier":"Tier-0-Constitutional","primary_stack_detected":".md(131), .yml(30), .json(22), .py(14), .js(5), .sh(1), .mjs(1)","audit_readiness_pct":95},".github":{"science_branch":"devops-cybersecurity","execution_plane":"AI-Governance-Specs","criticality_tier":"Tier-0-Constitutional","primary_stack_detected":".md(13), .yml(3), .py(3), .json(2)","audit_readiness_pct":85},"ci-actions":{"science_branch":"devops-cybersecurity","execution_plane":"AI-Governance-Specs","criticality_tier":"Tier-0-Constitutional","primary_stack_detected":".yml(26), .md(22), .py(5), .json(3), .yaml(2)","audit_readiness_pct":81},"repo-topology":{"science_branch":"architecture-topology","execution_plane":"AI-Governance-Specs","criticality_tier":"Tier-0-Constitutional","primary_stack_detected":".json(85), .md(45), .py(5), .yml(2)","audit_readiness_pct":97},"core-algorithms":{"science_branch":"architecture-topology","execution_plane":"AI-Governance-Specs","criticality_tier":"Tier-1-Mission-Critical","primary_stack_detected":".md(10), .yml(3)","audit_readiness_pct":88},"shared-contracts":{"science_branch":"architecture-topology","execution_plane":"AI-Governance-Specs","criticality_tier":"Tier-0-Constitutional","primary_stack_detected":".proto(23), .json(20), .md(9), .yml(2), .yaml(2), .py(2)","audit_readiness_pct":74},"shared-sdk":{"science_branch":"frontend-engineering","execution_plane":"Web-Portal-SSR-SPA","criticality_tier":"Tier-1-Mission-Critical","primary_stack_detected":".ts(12), .md(10), .json(5), .mjs(2), .yml(1)","audit_readiness_pct":93},"executive-specs":{"science_branch":"architecture-topology","execution_plane":"AI-Governance-Specs","criticality_tier":"Tier-0-Constitutional","primary_stack_detected":".md(5), .yml(1), .json(1)","audit_readiness_pct":89},"code-graph":{"science_branch":"ai-agents-mcp","execution_plane":"Edge-Worker","criticality_tier":"Tier-1-Mission-Critical","primary_stack_detected":".md(16), .go(10), .ts(8), .json(5), .yml(5)","audit_readiness_pct":81},"github-bale-router":{"science_branch":"devops-cybersecurity","execution_plane":"Edge-Worker","criticality_tier":"Tier-1-Mission-Critical","primary_stack_detected":".md(15), .json(5), .mjs(2), .sh(1), .js(1), .yml(1)","audit_readiness_pct":90},"metarang-media":{"science_branch":"ai-agents-mcp","execution_plane":"AI-Governance-Specs","criticality_tier":"Tier-2-Core-Domain","primary_stack_detected":".json(28), .md(3), .mjs(2), .yml(1)","audit_readiness_pct":86},"web-nextjs":{"science_branch":"frontend-engineering","execution_plane":"Web-Portal-SSR-SPA","criticality_tier":"Tier-1-Mission-Critical","primary_stack_detected":".tsx(360), .ts(69), .md(19), .json(18), .js(15), .mjs(7), .yml(3)","audit_readiness_pct":85},"app-reactjs":{"science_branch":"frontend-engineering","execution_plane":"Web-Portal-SSR-SPA","criticality_tier":"Tier-1-Mission-Critical","primary_stack_detected":".js(33), .json(15), .md(6), .yml(3)","audit_readiness_pct":83},"sso-web":{"science_branch":"frontend-engineering","execution_plane":"Web-Portal-SSR-SPA","criticality_tier":"Tier-1-Mission-Critical","primary_stack_detected":".tsx(37), .ts(22), .md(10), .json(3), .yml(2), .mjs(1)","audit_readiness_pct":91},"shop-3d-web":{"science_branch":"frontend-engineering","execution_plane":"Web-Portal-SSR-SPA","criticality_tier":"Tier-2-Core-Domain","primary_stack_detected":".tsx(113), .ts(46), .md(7), .yml(4), .json(3), .mjs(2), .js(2)","audit_readiness_pct":85},"faqhub-web":{"science_branch":"frontend-engineering","execution_plane":"Web-Portal-SSR-SPA","criticality_tier":"Tier-3-Experience-Edge","primary_stack_detected":".tsx(69), .ts(27), .js(4), .md(4), .mjs(3), .json(3), .yml(2)","audit_readiness_pct":83},"map-web":{"science_branch":"3d-spatial-unity","execution_plane":"Spatial-Unity-GIS","criticality_tier":"Tier-2-Core-Domain","primary_stack_detected":".json(4), .yml(2), .md(1), .mjs(1), .js(1)","audit_readiness_pct":83},"ui-ux":{"science_branch":"ui-ux-design-systems","execution_plane":"Web-Portal-SSR-SPA","criticality_tier":"Tier-2-Core-Domain","primary_stack_detected":".md(53), .yml(6), .json(5)","audit_readiness_pct":88},"core-microservices":{"science_branch":"backend-distributed","execution_plane":"Backend-Go-Laravel","criticality_tier":"Tier-0-Constitutional","primary_stack_detected":".go(1027), .yaml(38), .md(27), .json(24), .yml(14), .proto(14), .sh(12)","audit_readiness_pct":95},"sso-core":{"science_branch":"backend-distributed","execution_plane":"Backend-Go-Laravel","criticality_tier":"Tier-0-Constitutional","primary_stack_detected":".go(144), .md(15), .json(3), .yaml(2), .yml(2), .js(2), .py(2)","audit_readiness_pct":83},"admin-panel":{"science_branch":"frontend-engineering","execution_plane":"Web-Portal-SSR-SPA","criticality_tier":"Tier-2-Core-Domain","primary_stack_detected":".php(621), .js(47), .md(11), .json(7), .yml(4), .sh(2), .yaml(1)","audit_readiness_pct":91},"shop-3d-api":{"science_branch":"backend-distributed","execution_plane":"Backend-Go-Laravel","criticality_tier":"Tier-2-Core-Domain","primary_stack_detected":".php(272), .md(6), .js(5), .json(4), .yml(3), .yaml(1), .sh(1)","audit_readiness_pct":89},"faqhub-api":{"science_branch":"backend-distributed","execution_plane":"Backend-Go-Laravel","criticality_tier":"Tier-3-Experience-Edge","primary_stack_detected":".php(225), .md(5), .sh(5), .json(4), .js(4), .yml(3)","audit_readiness_pct":89},"i18n-engine":{"science_branch":"ui-ux-design-systems","execution_plane":"AI-Governance-Specs","criticality_tier":"Tier-1-Mission-Critical","primary_stack_detected":".json(10), .md(9), .mjs(2), .yml(1)","audit_readiness_pct":89},"security-http3-api":{"science_branch":"devops-cybersecurity","execution_plane":"Edge-Worker","criticality_tier":"Tier-0-Constitutional","primary_stack_detected":".md(4), .json(3), .py(3), .yml(1)","audit_readiness_pct":78},"map-api":{"science_branch":"3d-spatial-unity","execution_plane":"Backend-Go-Laravel","criticality_tier":"Tier-2-Core-Domain","primary_stack_detected":".md(5), .json(3), .yml(2), .js(1)","audit_readiness_pct":83},"geo-maps":{"science_branch":"3d-spatial-unity","execution_plane":"Spatial-Unity-GIS","criticality_tier":"Tier-2-Core-Domain","primary_stack_detected":".md(1), .yml(1)","audit_readiness_pct":86},"world-3d-client":{"science_branch":"3d-spatial-unity","execution_plane":"Spatial-Unity-GIS","criticality_tier":"Tier-1-Mission-Critical","primary_stack_detected":".cs(935), .json(36), .md(28), .yml(1)","audit_readiness_pct":83},"world-3d-server":{"science_branch":"3d-spatial-unity","execution_plane":"Spatial-Unity-GIS","criticality_tier":"Tier-1-Mission-Critical","primary_stack_detected":".js(234), .md(29), .proto(7), .yaml(3), .json(3), .yml(2), .ts(1)","audit_readiness_pct":95},"assets-3d-models":{"science_branch":"3d-spatial-unity","execution_plane":"Spatial-Unity-GIS","criticality_tier":"Tier-2-Core-Domain","primary_stack_detected":".yml(14), .py(9), .md(8), .json(3), .sh(1)","audit_readiness_pct":91},"token-psc":{"science_branch":"blockchain-cryptography","execution_plane":"OnChain-Web3-Arbitrum","criticality_tier":"Tier-0-Constitutional","primary_stack_detected":".md(5), .sol(5), .json(1), .yml(1)","audit_readiness_pct":83},"token-psd":{"science_branch":"blockchain-cryptography","execution_plane":"OnChain-Web3-Arbitrum","criticality_tier":"Tier-0-Constitutional","primary_stack_detected":".md(3), .yml(2), .sol(1), .py(1)","audit_readiness_pct":92},"contracts-citizen-levels":{"science_branch":"blockchain-cryptography","execution_plane":"OnChain-Web3-Arbitrum","criticality_tier":"Tier-1-Mission-Critical","primary_stack_detected":".sol(20), .js(7), .md(3), .json(2), .yml(2), .sh(1), .py(1)","audit_readiness_pct":95},"contracts-sovereign-assets":{"science_branch":"blockchain-cryptography","execution_plane":"OnChain-Web3-Arbitrum","criticality_tier":"Tier-1-Mission-Critical","primary_stack_detected":".sol(930), .js(500), .json(61), .md(53), .yml(40), .sh(34), .py(5)","audit_readiness_pct":95},"defi-uniswap-liquidity":{"science_branch":"blockchain-cryptography","execution_plane":"OnChain-Web3-Arbitrum","criticality_tier":"Tier-1-Mission-Critical","primary_stack_detected":".js(6), .md(3), .yml(2), .sol(1), .py(1)","audit_readiness_pct":83},"blockchain-abi":{"science_branch":"blockchain-cryptography","execution_plane":"OnChain-Web3-Arbitrum","criticality_tier":"Tier-1-Mission-Critical","primary_stack_detected":".md(12), .json(2), .mjs(2), .yml(1)","audit_readiness_pct":89},"dao-governance":{"science_branch":"blockchain-cryptography","execution_plane":"OnChain-Web3-Arbitrum","criticality_tier":"Tier-1-Mission-Critical","primary_stack_detected":".md(2), .yml(2), .json(1), .ts(1)","audit_readiness_pct":80},"ai-mcp-server":{"science_branch":"ai-agents-mcp","execution_plane":"Edge-Worker","criticality_tier":"Tier-1-Mission-Critical","primary_stack_detected":".ts(10), .md(6), .json(5), .yml(2), .mjs(2), .sh(1)","audit_readiness_pct":93},"ai-npc-engine":{"science_branch":"ai-agents-mcp","execution_plane":"Backend-Go-Laravel","criticality_tier":"Tier-2-Core-Domain","primary_stack_detected":".py(91), .js(20), .yaml(9), .md(8), .yml(4), .sh(4), .json(3)","audit_readiness_pct":77},"audit-engine":{"science_branch":"devops-cybersecurity","execution_plane":"AI-Governance-Specs","criticality_tier":"Tier-0-Constitutional","primary_stack_detected":".md(10), .py(9), .json(4), .yml(2)","audit_readiness_pct":87}}
+{
+  "task-hub": {
+    "science_branch": "architecture-topology",
+    "execution_plane": "AI-Governance-Specs",
+    "criticality_tier": "Tier-0-Constitutional",
+    "primary_stack_detected": ".md(131), .yml(30), .json(22), .py(14), .js(5), .sh(1), .mjs(1)",
+    "audit_readiness_pct": 95
+  },
+  ".github": {
+    "science_branch": "devops-cybersecurity",
+    "execution_plane": "AI-Governance-Specs",
+    "criticality_tier": "Tier-0-Constitutional",
+    "primary_stack_detected": ".md(13), .yml(3), .py(3), .json(2)",
+    "audit_readiness_pct": 85
+  },
+  "ci-actions": {
+    "science_branch": "devops-cybersecurity",
+    "execution_plane": "AI-Governance-Specs",
+    "criticality_tier": "Tier-0-Constitutional",
+    "primary_stack_detected": ".yml(26), .md(22), .py(5), .json(3), .yaml(2)",
+    "audit_readiness_pct": 81
+  },
+  "repo-topology": {
+    "science_branch": "architecture-topology",
+    "execution_plane": "AI-Governance-Specs",
+    "criticality_tier": "Tier-0-Constitutional",
+    "primary_stack_detected": ".json(85), .md(45), .py(5), .yml(2)",
+    "audit_readiness_pct": 97
+  },
+  "core-algorithms": {
+    "science_branch": "architecture-topology",
+    "execution_plane": "AI-Governance-Specs",
+    "criticality_tier": "Tier-1-Mission-Critical",
+    "primary_stack_detected": ".md(10), .yml(3)",
+    "audit_readiness_pct": 88
+  },
+  "shared-contracts": {
+    "science_branch": "architecture-topology",
+    "execution_plane": "AI-Governance-Specs",
+    "criticality_tier": "Tier-0-Constitutional",
+    "primary_stack_detected": ".proto(23), .json(20), .md(9), .yml(2), .yaml(2), .py(2)",
+    "audit_readiness_pct": 74
+  },
+  "shared-sdk": {
+    "science_branch": "frontend-engineering",
+    "execution_plane": "Web-Portal-SSR-SPA",
+    "criticality_tier": "Tier-1-Mission-Critical",
+    "primary_stack_detected": ".ts(12), .md(10), .json(5), .mjs(2), .yml(1)",
+    "audit_readiness_pct": 93
+  },
+  "executive-specs": {
+    "science_branch": "architecture-topology",
+    "execution_plane": "AI-Governance-Specs",
+    "criticality_tier": "Tier-0-Constitutional",
+    "primary_stack_detected": ".md(5), .yml(1), .json(1)",
+    "audit_readiness_pct": 89
+  },
+  "code-graph": {
+    "science_branch": "ai-agents-mcp",
+    "execution_plane": "Edge-Worker",
+    "criticality_tier": "Tier-1-Mission-Critical",
+    "primary_stack_detected": ".md(16), .go(10), .ts(8), .json(5), .yml(5)",
+    "audit_readiness_pct": 81
+  },
+  "github-bale-router": {
+    "science_branch": "devops-cybersecurity",
+    "execution_plane": "Edge-Worker",
+    "criticality_tier": "Tier-1-Mission-Critical",
+    "primary_stack_detected": ".md(15), .json(5), .mjs(2), .sh(1), .js(1), .yml(1)",
+    "audit_readiness_pct": 90
+  },
+  "metarang-media": {
+    "science_branch": "ai-agents-mcp",
+    "execution_plane": "AI-Governance-Specs",
+    "criticality_tier": "Tier-2-Core-Domain",
+    "primary_stack_detected": ".json(28), .md(3), .mjs(2), .yml(1)",
+    "audit_readiness_pct": 86
+  },
+  "web-nextjs": {
+    "science_branch": "frontend-engineering",
+    "execution_plane": "Web-Portal-SSR-SPA",
+    "criticality_tier": "Tier-1-Mission-Critical",
+    "primary_stack_detected": ".tsx(360), .ts(69), .md(19), .json(18), .js(15), .mjs(7), .yml(3)",
+    "audit_readiness_pct": 85
+  },
+  "app-reactjs": {
+    "science_branch": "frontend-engineering",
+    "execution_plane": "Web-Portal-SSR-SPA",
+    "criticality_tier": "Tier-1-Mission-Critical",
+    "primary_stack_detected": ".js(33), .json(15), .md(6), .yml(3)",
+    "audit_readiness_pct": 83
+  },
+  "sso-web": {
+    "science_branch": "frontend-engineering",
+    "execution_plane": "Web-Portal-SSR-SPA",
+    "criticality_tier": "Tier-1-Mission-Critical",
+    "primary_stack_detected": ".tsx(37), .ts(22), .md(10), .json(3), .yml(2), .mjs(1)",
+    "audit_readiness_pct": 91
+  },
+  "shop-3d-web": {
+    "science_branch": "frontend-engineering",
+    "execution_plane": "Web-Portal-SSR-SPA",
+    "criticality_tier": "Tier-2-Core-Domain",
+    "primary_stack_detected": ".tsx(113), .ts(46), .md(7), .yml(4), .json(3), .mjs(2), .js(2)",
+    "audit_readiness_pct": 85
+  },
+  "faqhub-web": {
+    "science_branch": "frontend-engineering",
+    "execution_plane": "Web-Portal-SSR-SPA",
+    "criticality_tier": "Tier-3-Experience-Edge",
+    "primary_stack_detected": ".tsx(69), .ts(27), .js(4), .md(4), .mjs(3), .json(3), .yml(2)",
+    "audit_readiness_pct": 83
+  },
+  "map-web": {
+    "science_branch": "3d-spatial-unity",
+    "execution_plane": "Spatial-Unity-GIS",
+    "criticality_tier": "Tier-2-Core-Domain",
+    "primary_stack_detected": ".json(4), .yml(2), .md(1), .mjs(1), .js(1)",
+    "audit_readiness_pct": 83
+  },
+  "ui-ux": {
+    "science_branch": "ui-ux-design-systems",
+    "execution_plane": "Web-Portal-SSR-SPA",
+    "criticality_tier": "Tier-2-Core-Domain",
+    "primary_stack_detected": ".md(53), .yml(6), .json(5)",
+    "audit_readiness_pct": 88
+  },
+  "core-microservices": {
+    "science_branch": "backend-distributed",
+    "execution_plane": "Backend-Go-Laravel",
+    "criticality_tier": "Tier-0-Constitutional",
+    "primary_stack_detected": ".go(1027), .yaml(38), .md(27), .json(24), .yml(14), .proto(14), .sh(12)",
+    "audit_readiness_pct": 95
+  },
+  "sso-core": {
+    "science_branch": "backend-distributed",
+    "execution_plane": "Backend-Go-Laravel",
+    "criticality_tier": "Tier-0-Constitutional",
+    "primary_stack_detected": ".go(144), .md(15), .json(3), .yaml(2), .yml(2), .js(2), .py(2)",
+    "audit_readiness_pct": 83
+  },
+  "admin-panel": {
+    "science_branch": "frontend-engineering",
+    "execution_plane": "Web-Portal-SSR-SPA",
+    "criticality_tier": "Tier-2-Core-Domain",
+    "primary_stack_detected": ".php(621), .js(47), .md(11), .json(7), .yml(4), .sh(2), .yaml(1)",
+    "audit_readiness_pct": 91
+  },
+  "shop-3d-api": {
+    "science_branch": "backend-distributed",
+    "execution_plane": "Backend-Go-Laravel",
+    "criticality_tier": "Tier-2-Core-Domain",
+    "primary_stack_detected": ".php(272), .md(6), .js(5), .json(4), .yml(3), .yaml(1), .sh(1)",
+    "audit_readiness_pct": 89
+  },
+  "faqhub-api": {
+    "science_branch": "backend-distributed",
+    "execution_plane": "Backend-Go-Laravel",
+    "criticality_tier": "Tier-3-Experience-Edge",
+    "primary_stack_detected": ".php(225), .md(5), .sh(5), .json(4), .js(4), .yml(3)",
+    "audit_readiness_pct": 89
+  },
+  "i18n-engine": {
+    "science_branch": "ui-ux-design-systems",
+    "execution_plane": "AI-Governance-Specs",
+    "criticality_tier": "Tier-1-Mission-Critical",
+    "primary_stack_detected": ".json(10), .md(9), .mjs(2), .yml(1)",
+    "audit_readiness_pct": 89
+  },
+  "security-http3-api": {
+    "science_branch": "devops-cybersecurity",
+    "execution_plane": "Edge-Worker",
+    "criticality_tier": "Tier-0-Constitutional",
+    "primary_stack_detected": ".md(4), .json(3), .py(3), .yml(1)",
+    "audit_readiness_pct": 78
+  },
+  "map-api": {
+    "science_branch": "3d-spatial-unity",
+    "execution_plane": "Backend-Go-Laravel",
+    "criticality_tier": "Tier-2-Core-Domain",
+    "primary_stack_detected": ".md(5), .json(3), .yml(2), .js(1)",
+    "audit_readiness_pct": 83
+  },
+  "geo-maps": {
+    "science_branch": "3d-spatial-unity",
+    "execution_plane": "Spatial-Unity-GIS",
+    "criticality_tier": "Tier-2-Core-Domain",
+    "primary_stack_detected": ".md(1), .yml(1)",
+    "audit_readiness_pct": 86
+  },
+  "world-3d-client": {
+    "science_branch": "3d-spatial-unity",
+    "execution_plane": "Spatial-Unity-GIS",
+    "criticality_tier": "Tier-1-Mission-Critical",
+    "primary_stack_detected": ".cs(935), .json(36), .md(28), .yml(1)",
+    "audit_readiness_pct": 83
+  },
+  "world-3d-server": {
+    "science_branch": "3d-spatial-unity",
+    "execution_plane": "Spatial-Unity-GIS",
+    "criticality_tier": "Tier-1-Mission-Critical",
+    "primary_stack_detected": ".js(234), .md(29), .proto(7), .yaml(3), .json(3), .yml(2), .ts(1)",
+    "audit_readiness_pct": 95
+  },
+  "assets-3d-models": {
+    "science_branch": "3d-spatial-unity",
+    "execution_plane": "Spatial-Unity-GIS",
+    "criticality_tier": "Tier-2-Core-Domain",
+    "primary_stack_detected": ".yml(14), .py(9), .md(8), .json(3), .sh(1)",
+    "audit_readiness_pct": 91
+  },
+  "token-psc": {
+    "science_branch": "blockchain-cryptography",
+    "execution_plane": "OnChain-Web3-Arbitrum",
+    "criticality_tier": "Tier-0-Constitutional",
+    "primary_stack_detected": ".md(5), .sol(5), .json(1), .yml(1)",
+    "audit_readiness_pct": 83
+  },
+  "token-psd": {
+    "science_branch": "blockchain-cryptography",
+    "execution_plane": "OnChain-Web3-Arbitrum",
+    "criticality_tier": "Tier-0-Constitutional",
+    "primary_stack_detected": ".md(3), .yml(2), .sol(1), .py(1)",
+    "audit_readiness_pct": 92
+  },
+  "contracts-citizen-levels": {
+    "science_branch": "blockchain-cryptography",
+    "execution_plane": "OnChain-Web3-Arbitrum",
+    "criticality_tier": "Tier-1-Mission-Critical",
+    "primary_stack_detected": ".sol(20), .js(7), .md(3), .json(2), .yml(2), .sh(1), .py(1)",
+    "audit_readiness_pct": 95
+  },
+  "contracts-sovereign-assets": {
+    "science_branch": "blockchain-cryptography",
+    "execution_plane": "OnChain-Web3-Arbitrum",
+    "criticality_tier": "Tier-1-Mission-Critical",
+    "primary_stack_detected": ".sol(930), .js(500), .json(61), .md(53), .yml(40), .sh(34), .py(5)",
+    "audit_readiness_pct": 95
+  },
+  "defi-uniswap-liquidity": {
+    "science_branch": "blockchain-cryptography",
+    "execution_plane": "OnChain-Web3-Arbitrum",
+    "criticality_tier": "Tier-1-Mission-Critical",
+    "primary_stack_detected": ".js(6), .md(3), .yml(2), .sol(1), .py(1)",
+    "audit_readiness_pct": 83
+  },
+  "blockchain-abi": {
+    "science_branch": "blockchain-cryptography",
+    "execution_plane": "OnChain-Web3-Arbitrum",
+    "criticality_tier": "Tier-1-Mission-Critical",
+    "primary_stack_detected": ".md(12), .json(2), .mjs(2), .yml(1)",
+    "audit_readiness_pct": 89
+  },
+  "dao-governance": {
+    "science_branch": "blockchain-cryptography",
+    "execution_plane": "OnChain-Web3-Arbitrum",
+    "criticality_tier": "Tier-1-Mission-Critical",
+    "primary_stack_detected": ".md(2), .yml(2), .json(1), .ts(1)",
+    "audit_readiness_pct": 80
+  },
+  "ai-mcp-server": {
+    "science_branch": "ai-agents-mcp",
+    "execution_plane": "Edge-Worker",
+    "criticality_tier": "Tier-1-Mission-Critical",
+    "primary_stack_detected": ".ts(10), .md(6), .json(5), .yml(2), .mjs(2), .sh(1)",
+    "audit_readiness_pct": 93
+  },
+  "ai-npc-engine": {
+    "science_branch": "ai-agents-mcp",
+    "execution_plane": "Backend-Go-Laravel",
+    "criticality_tier": "Tier-2-Core-Domain",
+    "primary_stack_detected": ".py(91), .js(20), .yaml(9), .md(8), .yml(4), .sh(4), .json(3)",
+    "audit_readiness_pct": 77
+  },
+  "audit-engine": {
+    "science_branch": "devops-cybersecurity",
+    "execution_plane": "AI-Governance-Specs",
+    "criticality_tier": "Tier-0-Constitutional",
+    "primary_stack_detected": ".md(10), .py(9), .json(4), .yml(2)",
+    "audit_readiness_pct": 87
+  },
+  "multiverse-foundation": {
+    "science_branch": "ai-agents-mcp",
+    "execution_plane": "Compiler-IoT-Mesh",
+    "criticality_tier": "Tier-1-Mission-Critical",
+    "audit_readiness_pct": 96,
+    "primary_stack_detected": ".py(9), .md(10), .json(3), .yml(1), .mfl(1)"
+  }
+}
