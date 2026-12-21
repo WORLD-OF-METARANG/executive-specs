@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0.0",
-  "constitution_version": "2.0.0",
-  "effective_date_utc": "2026-12-21T14:00:00Z",
+  "constitution_version": "2.1.0",
+  "effective_date_utc": "2026-12-21T21:30:00Z",
   "organization": "WORLD-OF-METARANG",
-  "task_uid": "MR-STAGE2-LIVING-CONSTITUTION-AND-CORE-ALGORITHMS",
+  "task_uid": "MR-PATH1-STEP1-KV-SHIELD-AND-GOV-STAGE11",
   "repo_registry_source": {
     "repository": "WORLD-OF-METARANG/task-hub",
     "path": "schema/repo-registry.json",
@@ -283,6 +283,35 @@
         "https://github.com/WORLD-OF-METARANG/core-algorithms/blob/main/catalog/algorithms-registry.json",
         "https://github.com/WORLD-OF-METARANG/core-algorithms/blob/main/.github/workflows/auto-sync-algorithms.yml"
       ]
+    },
+    {
+      "law_id": "GOV-STAGE-11",
+      "title_en": "Dokploy Stage-First Runtime Bugfix Routing, Stage-Verified Promotion & Pre-Merge Auth Contract Guard",
+      "title_fa": "مسیریابی پیش‌فرض باگ‌فیکس‌های اجرایی به شاخه staging (Dokploy)، ارتقای تأییدشده به main و گیت پیش‌ادغام قرارداد احراز هویت",
+      "severity": "CRITICAL",
+      "enforcement_plane": "task-hub + ci-actions + audit-engine",
+      "enforcing_arbiters": ["arbiter:task-hub", "arbiter:audit-engine", "arbiter:ci-actions"],
+      "enforced_rule_codes": ["TH-05", "AUD-05", "CI-05"],
+      "summary_en": "On Dokploy runtime repositories (`dokploy_stage_enabled: true` resolved dynamically from `task-hub/schema/repo-registry.json`), non-bot runtime bugfix PRs MUST target `stage_branch` (`staging`) first (`TH-05`) unless labeled `hotfix:emergency-main` or opened as an official stage promotion PR. Merging into `staging` keeps the linked bug issue open under `stage:staging-qa` and defers XP settlement until a stage-verified promotion PR (`staging -> main` or isolated `promote/<TASK-UID> -> main`) passes Stage CI + Grafana `k6` evidence (`<!-- METARANG-STAGE-K6-EVIDENCE {...} -->`, `AUD-05`). All auth/SSO/session runtime changes are additionally guarded pre-merge by `CI-05` (`auth_contract_gate.py` + Semgrep AST rules).",
+      "summary_fa": "در مخازن اجرایی Dokploy (`dokploy_stage_enabled: true` استخراج‌شده به‌صورت پویا از `task-hub/schema/repo-registry.json`)، تمامی PRهای رفع باگ اجرایی غیررباتی باید ابتدا شاخه `stage_branch` (`staging`) را هدف بگیرند (`TH-05`) مگر آنکه برچسب `hotfix:emergency-main` داشته باشند یا PR رسمی ارتقا باشند. ادغام در `staging` ایشوی باگ را با برچسب `stage:staging-qa` باز نگه داشته و تسویه XP را تا ادغام PR ارتقای تأییدشده با شواهد `k6` (`AUD-05`) به تعویق می‌اندازد. همچنین تغییرات احراز هویت و نشست پیش از ادغام با گیت `CI-05` کنترل می‌شوند.",
+      "invariants": [
+        "Non-bot runtime bugfix PRs on `dokploy_stage_enabled: true` repositories MUST target `stage_branch` (`staging`) rather than `main` (`TH-05`); docs/CI/governance PRs and non-Dokploy repositories are never blocked.",
+        "Official stage promotion PRs (`staging -> main` or isolated `promote/<TASK-UID> -> main`) are protected from auto-closure in `TH-04` and require verified Stage CI plus `<!-- METARANG-STAGE-K6-EVIDENCE {...} -->` (`thresholds_passed: true`, `unexpected_403: 0`, `unexpected_5xx: 0`) under `AUD-05`.",
+        "Pre-merge Auth Contract Gate (`CI-05`) blocks `AUTH-REDIRECT-EXACT`, `AUTH-COOKIE-PATH`, `AUTH-SILENT-CATCH`, and `AUTH-CITIZEN-ID-CASE` regressions across Go/TS/PHP runtime code."
+      ],
+      "verification_hooks": [
+        "ci-actions/scripts/auth_contract_gate.py",
+        "ci-actions/configs/semgrep-custom-rules.yml",
+        "ci-actions/scripts/arbitration_quorum_gate.py",
+        "audit-engine/perf_k6/scripts/auth-sso-redirect-and-session.k6.js",
+        "task-hub/worker/src/arbitration-council.js",
+        "task-hub/schema/repo-registry.json"
+      ],
+      "references": [
+        "https://github.com/WORLD-OF-METARANG/ci-actions/blob/main/scripts/auth_contract_gate.py",
+        "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/perf_k6/scripts/auth-sso-redirect-and-session.k6.js",
+        "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/schema/repo-registry.json"
+      ]
     }
   ],
   "arbiter_rule_registry": [
@@ -509,6 +538,30 @@
       "outcome_type": "pass",
       "description_en": "No breaking downstream consumer contract delta detected.",
       "description_fa": "تغییر ناسازگار در قرارداد مخازن مصرف‌کننده مشاهده نشد."
+    },
+    {
+      "rule_code": "TH-05",
+      "law_id": "GOV-STAGE-11",
+      "arbiter": "arbiter:task-hub",
+      "outcome_type": "veto",
+      "description_en": "Non-bot runtime bugfix PR on a Dokploy stage-enabled repository targeted `main` instead of `stage_branch` (`staging`) without `hotfix:emergency-main` or official promotion workflow.",
+      "description_fa": "PR رفع باگ اجرایی در مخزن Dokploy دارای `staging` به‌جای هدف گرفتن شاخه `staging` مستقیماً شاخه `main` را بدون برچسب اضطراری `hotfix:emergency-main` هدف گرفته است."
+    },
+    {
+      "rule_code": "AUD-05",
+      "law_id": "GOV-STAGE-11",
+      "arbiter": "arbiter:audit-engine",
+      "outcome_type": "veto",
+      "description_en": "Official stage-to-main promotion PR (`staging -> main` or isolated `promote/<TASK-UID> -> main`) lacks verified Stage CI or valid `<!-- METARANG-STAGE-K6-EVIDENCE {...} -->` (`thresholds_passed: true`, `unexpected_403: 0`, `unexpected_5xx: 0`, matching `staging` SHA).",
+      "description_fa": "PR رسمی ارتقا به `main` (`staging -> main` یا `promote/<TASK-UID> -> main`) فاقد تأییدیه CI شاخه `staging` یا شواهد معتبر `k6` (`METARANG-STAGE-K6-EVIDENCE` با صفر خطای 403/5xx) است."
+    },
+    {
+      "rule_code": "CI-05",
+      "law_id": "GOV-STAGE-11",
+      "arbiter": "arbiter:ci-actions",
+      "outcome_type": "veto",
+      "description_en": "Pre-merge Auth Contract Gate (`auth_contract_gate.py`) detected an auth/SSO/session contract violation (`AUTH-REDIRECT-EXACT`, `AUTH-COOKIE-PATH`, `AUTH-SILENT-CATCH`, or `AUTH-CITIZEN-ID-CASE`).",
+      "description_fa": "گیت پیش‌ادغام قرارداد احراز هویت (`CI-05`) تخلفی در منطق ریدایرکت، مسیر کوکی، بلعیدن خطای لاگین یا حساسیت حروف شناسه شهروندی کشف کرده است."
     }
   ]
 }

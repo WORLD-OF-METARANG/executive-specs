@@ -22,13 +22,14 @@ EXPECTED_LAW_IDS = [
     "GOV-EDGE-08",
     "GOV-LEDGER-09",
     "GOV-ALGO-10",
+    "GOV-STAGE-11",
 ]
 
 REQUIRED_RULE_CODES = {
-    "TH-01", "TH-02", "TH-03", "TH-04", "TH-04-LEASE", "TH-04-QUEUED", "TH-PASS",
-    "CI-01", "CI-02", "CI-03", "CI-04", "CI-PASS",
+    "TH-01", "TH-02", "TH-03", "TH-04", "TH-04-LEASE", "TH-04-QUEUED", "TH-05", "TH-PASS",
+    "CI-01", "CI-02", "CI-03", "CI-04", "CI-05", "CI-PASS",
     "TOPO-01", "TOPO-02", "CG-ALGO-01", "TOPO-PASS",
-    "AUD-01", "AUD-02", "AUD-03", "AUD-04", "AUD-PASS",
+    "AUD-01", "AUD-02", "AUD-03", "AUD-04", "AUD-05", "AUD-PASS",
     "DOC-01", "DOC-02", "DOC-03", "DOC-PASS",
     "CONS-01", "LOCKSTEP_READY", "CONS-PASS",
 }

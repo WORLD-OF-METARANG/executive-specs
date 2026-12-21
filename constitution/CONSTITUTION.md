@@ -1,7 +1,7 @@
-<!-- METARANG-CONSTITUTION-REV 2.0.0 sha256:92ec945e3ba61356 -->
+<!-- METARANG-CONSTITUTION-REV 2.1.0 sha256:3db1680828a20a38 -->
 # WORLD-OF-METARANG — Living Governance Constitution (قانون اساسی زنده حاکمیتی)
 
-> **Version:** `v2.0.0` · **Effective:** `2026-12-21T14:00:00Z` · **Canonical JSON:** [`constitution/governance-constitution.json`](./governance-constitution.json) · **Digest SHA-256:** `92ec945e3ba61356fab452dca0210395a1d2e6014aec11eb71fe607cddea570b`
+> **Version:** `v2.1.0` · **Effective:** `2026-12-21T21:30:00Z` · **Canonical JSON:** [`constitution/governance-constitution.json`](./governance-constitution.json) · **Digest SHA-256:** `3db1680828a20a3833fad9ab53000404218fead64181766559e48b675b5ec078`
 > **Dynamic Repository Resolution:** Always resolve active repositories dynamically from [`WORLD-OF-METARANG/task-hub/schema/repo-registry.json`](https://github.com/WORLD-OF-METARANG/task-hub/blob/main/schema/repo-registry.json) — never hardcode repository counts.
 
 ---
@@ -25,7 +25,7 @@ python3 task-hub/scripts/metarang_preflight.py --repos <slug1,slug2>
 
 ---
 
-## 2. Constitutional Laws (`GOV-ISSUE-01` .. `GOV-ALGO-10`)
+## 2. Constitutional Laws (`GOV-ISSUE-01` .. `GOV-STAGE-11`)
 
 | Law ID | Severity | Plane | Arbiters | Rule Codes | Summary (EN / FA) |
 | :--- | :---: | :--- | :--- | :--- | :--- |
@@ -39,6 +39,7 @@ python3 task-hub/scripts/metarang_preflight.py --repos <slug1,slug2>
 | **`GOV-EDGE-08`** | `HIGH` | `task-hub + github-bale-router + ai-mcp-server + code-graph` | `arbiter:audit-engine`, `arbiter:ci-actions` | `AUD-PASS`, `CI-PASS` | **SafeKV Fail-Open LRU Quota Shield on Edge Workers** — سپر سهمیه SafeKV با حافظه LRU و صفر نوشتن KV در وب‌هوک‌های غیرمرج |
 | **`GOV-LEDGER-09`** | `HIGH` | `task-hub` | `arbiter:task-hub`, `arbiter:audit-engine` | `TH-PASS`, `AUD-04` | **Flat Citizen Profiles, +20% Supervisor Credit, 75% Self-Remediation & Appeals** — پروفایل تک‌حسابی شهروندان، پاداش ۲۰٪ ناظر، بخشش ۷۵٪ خوداصلاحی و اعتراض احرازهویت‌شده |
 | **`GOV-ALGO-10`** | `CRITICAL` | `core-algorithms + ci-actions + task-hub` | `arbiter:repo-topology-code-graph` | `CG-ALGO-01` | **Mandatory Core Algorithm Registry & Automated Post-Merge Drift Sync** — ثبت الزامی الگوریتم‌های هسته و همگام‌سازی خودکار انحراف پس از ادغام در core-algorithms |
+| **`GOV-STAGE-11`** | `CRITICAL` | `task-hub + ci-actions + audit-engine` | `arbiter:task-hub`, `arbiter:audit-engine`, `arbiter:ci-actions` | `TH-05`, `AUD-05`, `CI-05` | **Dokploy Stage-First Runtime Bugfix Routing, Stage-Verified Promotion & Pre-Merge Auth Contract Guard** — مسیریابی پیش‌فرض باگ‌فیکس‌های اجرایی به شاخه staging (Dokploy)، ارتقای تأییدشده به main و گیت پیش‌ادغام قرارداد احراز هویت |
 
 ### `GOV-ISSUE-01` — Pre-Push Task-Hub Master Issue & Native Sub-Issues Linkage
 <div dir="rtl"><strong>ثبت پیش‌پرواز ایشو در task-hub و اتصال بومی زیر-ایشوها با برچسب‌های استاندارد</strong> — هر تغییر مهندسی (انسانی یا هوش مصنوعی) باید پیش از پوش کد، یک ایشوی مادر در `WORLD-OF-METARANG/task-hub` با برچسب‌های تاکسونومی استاندارد ثبت کرده، زیر-ایشوهای مخازن مقصد را از طریق API بومی Sub-Issues متصل کند و `Task-UID`، `Citizen-ID` و ارجاع معتبر `Refs`/`Closes` را در متن PR درج نماید.</div>
@@ -151,6 +152,17 @@ python3 task-hub/scripts/metarang_preflight.py --repos <slug1,slug2>
   - Modifying an invariant-locked core algorithm without accompanying automated test coverage triggers `CG-ALGO-01` VETO in `arbiter:repo-topology-code-graph`.
   - Post-merge pushes touching registered or newly added algorithms emit `repository_dispatch` (`algorithm-registry-sync`) to `WORLD-OF-METARANG/core-algorithms`.
 
+### `GOV-STAGE-11` — Dokploy Stage-First Runtime Bugfix Routing, Stage-Verified Promotion & Pre-Merge Auth Contract Guard
+<div dir="rtl"><strong>مسیریابی پیش‌فرض باگ‌فیکس‌های اجرایی به شاخه staging (Dokploy)، ارتقای تأییدشده به main و گیت پیش‌ادغام قرارداد احراز هویت</strong> — در مخازن اجرایی Dokploy (`dokploy_stage_enabled: true` استخراج‌شده به‌صورت پویا از `task-hub/schema/repo-registry.json`)، تمامی PRهای رفع باگ اجرایی غیررباتی باید ابتدا شاخه `stage_branch` (`staging`) را هدف بگیرند (`TH-05`) مگر آنکه برچسب `hotfix:emergency-main` داشته باشند یا PR رسمی ارتقا باشند. ادغام در `staging` ایشوی باگ را با برچسب `stage:staging-qa` باز نگه داشته و تسویه XP را تا ادغام PR ارتقای تأییدشده با شواهد `k6` (`AUD-05`) به تعویق می‌اندازد. همچنین تغییرات احراز هویت و نشست پیش از ادغام با گیت `CI-05` کنترل می‌شوند.</div>
+
+- **English:** On Dokploy runtime repositories (`dokploy_stage_enabled: true` resolved dynamically from `task-hub/schema/repo-registry.json`), non-bot runtime bugfix PRs MUST target `stage_branch` (`staging`) first (`TH-05`) unless labeled `hotfix:emergency-main` or opened as an official stage promotion PR. Merging into `staging` keeps the linked bug issue open under `stage:staging-qa` and defers XP settlement until a stage-verified promotion PR (`staging -> main` or isolated `promote/<TASK-UID> -> main`) passes Stage CI + Grafana `k6` evidence (`<!-- METARANG-STAGE-K6-EVIDENCE {...} -->`, `AUD-05`). All auth/SSO/session runtime changes are additionally guarded pre-merge by `CI-05` (`auth_contract_gate.py` + Semgrep AST rules).
+- **Enforcing Arbiters:** `arbiter:task-hub`, `arbiter:audit-engine`, `arbiter:ci-actions`
+- **Rule Codes:** `TH-05`, `AUD-05`, `CI-05`
+- **Invariants:**
+  - Non-bot runtime bugfix PRs on `dokploy_stage_enabled: true` repositories MUST target `stage_branch` (`staging`) rather than `main` (`TH-05`); docs/CI/governance PRs and non-Dokploy repositories are never blocked.
+  - Official stage promotion PRs (`staging -> main` or isolated `promote/<TASK-UID> -> main`) are protected from auto-closure in `TH-04` and require verified Stage CI plus `<!-- METARANG-STAGE-K6-EVIDENCE {...} -->` (`thresholds_passed: true`, `unexpected_403: 0`, `unexpected_5xx: 0`) under `AUD-05`.
+  - Pre-merge Auth Contract Gate (`CI-05`) blocks `AUTH-REDIRECT-EXACT`, `AUTH-COOKIE-PATH`, `AUTH-SILENT-CATCH`, and `AUTH-CITIZEN-ID-CASE` regressions across Go/TS/PHP runtime code.
+
 ---
 
 ## 3. Authoritative Arbiter Rule Registry (جدول قطعی کدهای داوری)
@@ -185,3 +197,6 @@ python3 task-hub/scripts/metarang_preflight.py --repos <slug1,slug2>
 | `CONS-01` | `GOV-CONSUMER-05` | `arbiter:consumer:<repo>` | `veto` | Breaking upstream API/schema/ABI/header delta without backward-compatible adapter or green LOCKSTEP companion PR. | تغییر ناسازگار قرارداد بالادستی بدون آداپتور سازگار یا PR همراه سبز در گروه LOCKSTEP. |
 | `LOCKSTEP_READY` | `GOV-CONSUMER-05` | `arbiter:consumer:<repo>` | `pass` | All required downstream companion PRs for the Lockstep-Group-UID are green and ready for parallel merge. | تمامی PRهای همراه مخازن مصرف‌کننده در گروه LOCKSTEP سبز و آماده ادغام موازی هستند. |
 | `CONS-PASS` | `GOV-CONSUMER-05` | `arbiter:consumer:<repo>` | `pass` | No breaking downstream consumer contract delta detected. | تغییر ناسازگار در قرارداد مخازن مصرف‌کننده مشاهده نشد. |
+| `TH-05` | `GOV-STAGE-11` | `arbiter:task-hub` | `veto` | Non-bot runtime bugfix PR on a Dokploy stage-enabled repository targeted `main` instead of `stage_branch` (`staging`) without `hotfix:emergency-main` or official promotion workflow. | PR رفع باگ اجرایی در مخزن Dokploy دارای `staging` به‌جای هدف گرفتن شاخه `staging` مستقیماً شاخه `main` را بدون برچسب اضطراری `hotfix:emergency-main` هدف گرفته است. |
+| `AUD-05` | `GOV-STAGE-11` | `arbiter:audit-engine` | `veto` | Official stage-to-main promotion PR (`staging -> main` or isolated `promote/<TASK-UID> -> main`) lacks verified Stage CI or valid `<!-- METARANG-STAGE-K6-EVIDENCE {...} -->` (`thresholds_passed: true`, `unexpected_403: 0`, `unexpected_5xx: 0`, matching `staging` SHA). | PR رسمی ارتقا به `main` (`staging -> main` یا `promote/<TASK-UID> -> main`) فاقد تأییدیه CI شاخه `staging` یا شواهد معتبر `k6` (`METARANG-STAGE-K6-EVIDENCE` با صفر خطای 403/5xx) است. |
+| `CI-05` | `GOV-STAGE-11` | `arbiter:ci-actions` | `veto` | Pre-merge Auth Contract Gate (`auth_contract_gate.py`) detected an auth/SSO/session contract violation (`AUTH-REDIRECT-EXACT`, `AUTH-COOKIE-PATH`, `AUTH-SILENT-CATCH`, or `AUTH-CITIZEN-ID-CASE`). | گیت پیش‌ادغام قرارداد احراز هویت (`CI-05`) تخلفی در منطق ریدایرکت، مسیر کوکی، بلعیدن خطای لاگین یا حساسیت حروف شناسه شهروندی کشف کرده است. |
