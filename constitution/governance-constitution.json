@@ -355,8 +355,8 @@
       "law_id": "GOV-PR-TIMELINE-02",
       "arbiter": "arbiter:ci-actions",
       "outcome_type": "veto",
-      "description_en": "Workflow introduces forbidden `secrets: inherit` directive.",
-      "description_fa": "ورک‌فلو از دستور ممنوعه `secrets: inherit` استفاده کرده است."
+      "description_en": "Workflow introduces forbidden implicit secret-inheritance directive instead of explicit secret passing.",
+      "description_fa": "ورک‌فلو از دستور ممنوعه وراثت ضمنی کلیدهای محرمانه به‌جای ارسال صریح استفاده کرده است."
     },
     {
       "rule_code": "CI-03",

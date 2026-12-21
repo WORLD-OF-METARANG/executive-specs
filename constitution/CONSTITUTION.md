@@ -1,7 +1,7 @@
-<!-- METARANG-CONSTITUTION-REV 2.0.0 sha256:f84c3631a566ced7 -->
+<!-- METARANG-CONSTITUTION-REV 2.0.0 sha256:92ec945e3ba61356 -->
 # WORLD-OF-METARANG — Living Governance Constitution (قانون اساسی زنده حاکمیتی)
 
-> **Version:** `v2.0.0` · **Effective:** `2026-12-21T14:00:00Z` · **Canonical JSON:** [`constitution/governance-constitution.json`](./governance-constitution.json) · **Digest SHA-256:** `f84c3631a566ced7b8830fd0d95be9a50042eacc979904d61704038cdd0cdda5`
+> **Version:** `v2.0.0` · **Effective:** `2026-12-21T14:00:00Z` · **Canonical JSON:** [`constitution/governance-constitution.json`](./governance-constitution.json) · **Digest SHA-256:** `92ec945e3ba61356fab452dca0210395a1d2e6014aec11eb71fe607cddea570b`
 > **Dynamic Repository Resolution:** Always resolve active repositories dynamically from [`WORLD-OF-METARANG/task-hub/schema/repo-registry.json`](https://github.com/WORLD-OF-METARANG/task-hub/blob/main/schema/repo-registry.json) — never hardcode repository counts.
 
 ---
@@ -165,7 +165,7 @@ python3 task-hub/scripts/metarang_preflight.py --repos <slug1,slug2>
 | `TH-04-QUEUED` | `GOV-LEASE-04` | `arbiter:task-hub` | `veto` | PR is deterministically queued behind an active higher-priority Lease-Holder PR on overlapping files. | این PR به‌صورت قطعی پشت سر PR دارنده مجوز فعال روی فایل‌های هم‌پوشان در صف انتظار قرار دارد. |
 | `TH-PASS` | `GOV-ISSUE-01` | `arbiter:task-hub` | `pass` | Task-UID scope, issue linkage, and concurrent-PR isolation verified with zero blockers. | هم‌ترازی Task-UID، ارجاع ایشو و ایزوله‌سازی هم‌زمان بدون مانع تایید شد. |
 | `CI-01` | `GOV-PR-TIMELINE-02` | `arbiter:ci-actions` | `veto` | Attempted deletion of mandatory governance, workflow, or CODEOWNERS guard file. | تلاش برای حذف فایل‌های الزامی حاکمیتی، ورک‌فلو یا CODEOWNERS. |
-| `CI-02` | `GOV-PR-TIMELINE-02` | `arbiter:ci-actions` | `veto` | Workflow introduces forbidden `secrets: inherit` directive. | ورک‌فلو از دستور ممنوعه `secrets: inherit` استفاده کرده است. |
+| `CI-02` | `GOV-PR-TIMELINE-02` | `arbiter:ci-actions` | `veto` | Workflow introduces forbidden implicit secret-inheritance directive instead of explicit secret passing. | ورک‌فلو از دستور ممنوعه وراثت ضمنی کلیدهای محرمانه به‌جای ارسال صریح استفاده کرده است. |
 | `CI-03` | `GOV-PR-TIMELINE-02` | `arbiter:ci-actions` | `veto` | Workflow references a third-party GitHub Action without a 40-char commit SHA pin. | ورک‌فلو بدون پین ۴۰ کاراکتری Commit SHA به اکشن شخص ثالث ارجاع داده است. |
 | `CI-04` | `GOV-PR-TIMELINE-02` | `arbiter:ci-actions` | `veto` | Runtime code introduces forbidden inline SAST or secret-scanner Zero-Override bypass annotation. | کد اجرایی شامل حاشیه‌نویسی ممنوعه دور زدن اسکنر امنیتی (Zero-Override) است. |
 | `CI-PASS` | `GOV-PR-TIMELINE-02` | `arbiter:ci-actions` | `pass` | Workflow integrity, 40-char SHA pinning, and Zero-Override non-bypass invariants verified. | سلامت ورک‌فلو، پین SHA و پایبندی کامل به Zero-Override تایید شد. |
