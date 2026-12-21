@@ -82,3 +82,5 @@ Classified across **8 Science Branches** and **4 Operational Dimensions** (`Exec
 | `REPO-018` | [`ui-ux`](https://github.com/WORLD-OF-METARANG/ui-ux) | `Web-Portal-SSR-SPA` | `Tier-2-Core-Domain` | `.md(53), .yml(6), .json(5)` | **`88%`** |
 | `REPO-024` | [`i18n-engine`](https://github.com/WORLD-OF-METARANG/i18n-engine) | `AI-Governance-Specs` | `Tier-1-Mission-Critical` | `.json(10), .md(9), .mjs(2), .yml(1)` | **`89%`** |
 
+
+| `REPO-041` | `WORLD-OF-METARANG/multiverse-foundation` | `ai-mcp-graph` | `Tier-1-Mission-Critical` | `96%` | [`multiverse-foundation-charter.md`](./dossiers/ai-mcp-graph/multiverse-foundation-charter.md) |
