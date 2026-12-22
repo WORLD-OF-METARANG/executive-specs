@@ -23,6 +23,7 @@ EXPECTED_LAW_IDS = [
     "GOV-LEDGER-09",
     "GOV-ALGO-10",
     "GOV-STAGE-11",
+    "GOV-RCA-12",
 ]
 
 REQUIRED_RULE_CODES = {
@@ -32,6 +33,7 @@ REQUIRED_RULE_CODES = {
     "AUD-01", "AUD-02", "AUD-03", "AUD-04", "AUD-05", "AUD-PASS",
     "DOC-01", "DOC-02", "DOC-03", "DOC-PASS",
     "CONS-01", "LOCKSTEP_READY", "CONS-PASS",
+    "RCA-INV-01", "RCA-INV-02", "RCA-INV-03", "RCA-INV-04", "RCA-INV-05",
 }
 
 
@@ -41,10 +43,11 @@ class TestLivingGovernanceConstitution(unittest.TestCase):
             self.assertTrue(fp.is_file(), f"Missing required file: {fp}")
             self.assertNotIn(b"\r\n", fp.read_bytes(), f"CRLF forbidden in {fp}")
 
-    def test_constitution_contains_all_ten_laws_and_rule_codes(self):
+    def test_constitution_contains_all_twelve_laws_and_rule_codes(self):
         doc = json.loads(CONST_JSON.read_text(encoding="utf-8"))
         schema = json.loads(CONST_SCHEMA.read_text(encoding="utf-8"))
 
+        self.assertEqual(doc["constitution_version"], "2.2.0")
         for req_key in schema["required"]:
             self.assertIn(req_key, doc, f"Missing required top-level key: {req_key}")
 
