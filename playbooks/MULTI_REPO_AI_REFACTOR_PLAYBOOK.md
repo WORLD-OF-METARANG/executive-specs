@@ -1,6 +1,6 @@
 # Machine-Readable Multi-Repository AI Refactoring Playbook
 
-This playbook defines the deterministic 6-step execution protocol for AI engineering agents (`Gemini CLI` for horizontal batch operations across all 39 repos; `Google Antigravity` for vertical interactive multi-file refactoring).
+This playbook defines the deterministic 6-step execution protocol for AI engineering agents (`Gemini CLI` for horizontal batch operations across all active repositories governed dynamically via `task-hub/schema/repo-registry.json` (currently 41); `Google Antigravity` for vertical interactive multi-file refactoring).
 
 ## Execution Sequence
 1. **Baseline Lock:** Verify or create an immutable annotated Git tag (`vX.Y.Z-pre-refactor`) on every target repository before modifying core contracts.
