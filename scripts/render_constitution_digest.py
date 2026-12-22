@@ -26,6 +26,8 @@ def render_digest(doc: dict) -> str:
     pf = doc.get("preflight_contract") or {}
     cp = ", ".join(f"`{r}`" for r in (doc.get("control_plane_repos") or []))
 
+    first_law = laws[0]["law_id"] if laws else "GOV-ISSUE-01"
+    last_law = laws[-1]["law_id"] if laws else "GOV-STAGE-11"
     lines: list[str] = [
         f"<!-- METARANG-CONSTITUTION-REV {doc['constitution_version']} sha256:{digest_sha[:16]} -->",
         "# WORLD-OF-METARANG — Living Governance Constitution (قانون اساسی زنده حاکمیتی)",
@@ -54,7 +56,7 @@ def render_digest(doc: dict) -> str:
         "",
         "---",
         "",
-        "## 2. Constitutional Laws (`GOV-ISSUE-01` .. `GOV-ALGO-10`)",
+        f"## 2. Constitutional Laws (`{first_law}` .. `{last_law}`)",
         "",
         "| Law ID | Severity | Plane | Arbiters | Rule Codes | Summary (EN / FA) |",
         "| :--- | :---: | :--- | :--- | :--- | :--- |",
