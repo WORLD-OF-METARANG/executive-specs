@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0.0",
-  "constitution_version": "2.2.0",
-  "effective_date_utc": "2026-12-22T06:45:00Z",
+  "constitution_version": "2.3.0",
+  "effective_date_utc": "2026-12-22T08:00:00Z",
   "organization": "WORLD-OF-METARANG",
-  "task_uid": "MR-PATH1-STEP2-RCA-COMMENT-TO-MILESTONE-ENGINE",
+  "task_uid": "MR-PATH1-STEP3-ZERO-HARDCODE-10TAB-SHEETS-AND-ABOUT-SCHEMA",
   "repo_registry_source": {
     "repository": "WORLD-OF-METARANG/task-hub",
     "path": "schema/repo-registry.json",
@@ -30,6 +30,7 @@
     "digest_url": "https://github.com/WORLD-OF-METARANG/executive-specs/blob/main/constitution/CONSTITUTION.md",
     "required_sources": [
       "executive-specs/constitution/governance-constitution.json",
+      "executive-specs/constitution/ratified-domain-parameters.json",
       "task-hub/schema/repo-registry.json",
       "repo-topology/topology/edges.json",
       "code-graph/snapshots/repos/<slug>.symbols.json",
@@ -192,16 +193,20 @@
       "severity": "HIGH",
       "enforcement_plane": "task-hub + repo-topology + audit-engine",
       "enforcing_arbiters": ["arbiter:repo-topology-code-graph", "arbiter:audit-engine"],
-      "enforced_rule_codes": ["TOPO-02", "AUD-PASS"],
-      "summary_en": "Automation scripts, schemas, and workers MUST resolve active organization repositories dynamically from `WORLD-OF-METARANG/task-hub/schema/repo-registry.json` rather than hardcoding repository counts or static repo lists. New modules must follow single-responsibility design with clean unit test coverage.",
-      "summary_fa": "تمامی اسکریپت‌ها، اسکیماها و ورکرها باید فهرست و تعداد مخازن فعال سازمان را به‌صورت پویا از `task-hub/schema/repo-registry.json` بخوانند و از هاردکد کردن تعداد مخازن خودداری کنند. هر ماژول جدید باید تک‌مسئولیتی و دارای تست واحد باشد.",
+      "enforced_rule_codes": ["TOPO-02", "AUD-PASS", "AE-MOD-01", "AE-HC-02", "AE-ISO-03", "AE-SIM-04"],
+      "summary_en": "Automation scripts, schemas, and workers MUST resolve active organization repositories dynamically from `WORLD-OF-METARANG/task-hub/schema/repo-registry.json` rather than hardcoding repository counts, static repo-slug arrays, or sheet column maps outside `schema/`. New Apps Script `.gs` modules MUST stay `<= 140 LOC` and newly added operational scripts `<= 300 LOC` unless decomposed into single-responsibility modules with blast-radius isolation and mandatory Node `vm` `SpreadsheetApp` simulator tests.",
+      "summary_fa": "تمامی اسکریپت‌ها، اسکیماها و ورکرها باید فهرست و تعداد مخازن فعال سازمان را به‌صورت پویا از `task-hub/schema/repo-registry.json` بخوانند و از هاردکد کردن تعداد مخازن، آرایه‌های ایستا یا نگاشت ستون‌های شیت خارج از `schema/` خودداری کنند. ماژول‌های `.gs` باید حداکثر `140` خط و اسکریپت‌های عملیاتی جدید حداکثر `300` خط بوده و همراه با تست شبیه‌ساز `SpreadsheetApp` در Node `vm` باشند.",
       "invariants": [
-        "Zero hardcoded repository counts or static repo slug allowlists in new governance scripts and workers.",
-        "Single-responsibility modular decomposition with dedicated automated test suites.",
-        "All generated JSON/YAML/Markdown files use strict LF line endings and deterministic SHA-256 digests (`hashlib.sha256` / `crypto.subtle`)."
+        "AE-MOD-01: Each `.gs` module MUST be `<= 140 LOC`; newly added operational scripts MUST be `<= 300 LOC` unless decomposed into single-responsibility sub-modules.",
+        "AE-HC-02: Zero hardcoded org repository counts (`40`/`41`), static repo-slug arrays, or hardcoded sheet column maps outside `schema/`.",
+        "AE-ISO-03: Enforce single-responsibility blast-radius isolation so one script/module failure cannot corrupt unrelated tabs or subsystems.",
+        "AE-SIM-04: Every `.gs` or sheet-contract edit MUST include/pass a Node `vm` `SpreadsheetApp` simulator test suite."
       ],
       "verification_hooks": [
-        "task-hub/tests/test_mr_gov_dynamic_n_01.py",
+        "audit-engine/engine/modular_anti_hardcode_auditor.py",
+        "ci-actions/scripts/arbitration_quorum_gate.py",
+        "task-hub/worker/src/arbitration-council.js",
+        "task-hub/worker/test/sheets-modules-simulator.test.mjs",
         "task-hub/schema/repo-registry.json"
       ],
       "references": [
@@ -634,6 +639,38 @@
       "outcome_type": "veto",
       "description_en": "Idempotent Anti-Spam & Bot-Issue Shield: skips un-pinged bot-dispatched `[SEC-*]`/`[ARCH-*]`/`[MR-*]` issues, caps escalations at `MAX_ESCALATIONS_PER_RUN = 3`, and enforces `<!-- METARANG-RCA-ID:<sha256> -->` deduplication with `0` duplicates.",
       "description_fa": "ناورد ضداسپم و سپر ایشوهای رباتی: ایشوهای `[SEC-*]`/`[ARCH-*]`/`[MR-*]` بدون پیگیری انسانی رد می‌شوند، سقف `MAX_ESCALATIONS_PER_RUN = 3` اعمال شده و نشانگر `<!-- METARANG-RCA-ID:<sha256> -->` مانع هرگونه تکرار می‌شود."
+    },
+    {
+      "rule_code": "AE-MOD-01",
+      "law_id": "GOV-MODULAR-07",
+      "arbiter": "arbiter:audit-engine",
+      "outcome_type": "veto",
+      "description_en": "Modular LOC Ceiling: Apps Script `.gs` modules MUST stay `<= 140 LOC` and newly added operational scripts MUST stay `<= 300 LOC` unless decomposed into single-responsibility sub-modules.",
+      "description_fa": "سقف ماژولاریت خطوط کد: هر ماژول `.gs` حداکثر `140` خط و هر اسکریپت عملیاتی جدید حداکثر `300` خط مجاز است مگر آنکه به زیرماژول‌های تک‌مسئولیتی تفکیک شود."
+    },
+    {
+      "rule_code": "AE-HC-02",
+      "law_id": "GOV-MODULAR-07",
+      "arbiter": "arbiter:audit-engine",
+      "outcome_type": "veto",
+      "description_en": "Anti-Hardcode Guard: vetoes hardcoded org repo counts (`40`/`41`), static repo-slug arrays, or hardcoded sheet column maps placed outside `schema/`.",
+      "description_fa": "گارد ضدهاردکد: هرگونه عدد ثابت تعداد مخازن (`40`/`41`)، آرایه ایستا از اسلاگ مخازن یا نگاشت ثابت ستون‌های شیت خارج از `schema/` را وتو می‌کند."
+    },
+    {
+      "rule_code": "AE-ISO-03",
+      "law_id": "GOV-MODULAR-07",
+      "arbiter": "arbiter:audit-engine",
+      "outcome_type": "veto",
+      "description_en": "Single-Responsibility Blast-Radius Isolation: rejects monolithic multi-tab/multi-domain imperative script blocks lacking per-unit fault isolation.",
+      "description_fa": "ایزوله‌سازی شعاع انفجار و تک‌مسئولیتی: از ادغام چند دامنه یا چند تب در یک بلوک اجرایی یکپارچه بدون ایزوله‌سازی خطا جلوگیری می‌کند."
+    },
+    {
+      "rule_code": "AE-SIM-04",
+      "law_id": "GOV-MODULAR-07",
+      "arbiter": "arbiter:audit-engine",
+      "outcome_type": "veto",
+      "description_en": "Mandatory Node `vm` `SpreadsheetApp` Simulator Gate: every `.gs` or sheet-contract edit MUST be verified by a passing Node `vm` `SpreadsheetApp` simulator test suite.",
+      "description_fa": "الزام شبیه‌ساز `SpreadsheetApp` در Node `vm`: هرگونه ویرایش فایل‌های `.gs` یا قرارداد شیت نیازمند پاس شدن تست شبیه‌ساز `SpreadsheetApp` است."
     }
   ]
 }
