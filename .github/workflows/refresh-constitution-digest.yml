@@ -10,19 +10,32 @@ on:
     types: [constitution-refresh]
   workflow_dispatch:
 
+concurrency:
+  group: executive-specs-refresh-digest
+  cancel-in-progress: false
+
 permissions:
   contents: write
+  pull-requests: write
 
 jobs:
   refresh-digest:
     name: "Render & Verify Living Constitution Digest"
-    if: github.event_name != 'push' || !contains(github.event.head_commit.message, '[skip-doc-sync]')
+    if: github.event_name != 'push' || (!contains(github.event.head_commit.message, '[skip-doc-sync]') && !contains(github.event.head_commit.message, '[skip ci]'))
     runs-on: ubuntu-latest
     steps:
+      - name: Mint Short-Lived Governance App Token
+        id: app-token
+        continue-on-error: true
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ secrets.GOVERNANCE_APP_ID }}
+          private-key: ${{ secrets.GOVERNANCE_APP_PRIVATE_KEY }}
+
       - name: Checkout executive-specs
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          token: ${{ secrets.GOVERNANCE_SYNC_TOKEN || secrets.GITHUB_TOKEN }}
+          token: ${{ steps.app-token.outputs.token || secrets.GOVERNANCE_SYNC_TOKEN || github.token }}
 
       - name: Setup Python 3.12
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -34,14 +47,73 @@ jobs:
           python3 scripts/render_constitution_digest.py
           python3 -m unittest discover -s tests -v
 
-      - name: Commit refreshed digest if changed
+      - name: Commit & push refreshed digest (with GH006 fallback PR)
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token || secrets.GOVERNANCE_SYNC_TOKEN || github.token }}
         run: |
-          if [ -n "$(git status --porcelain constitution/CONSTITUTION.md)" ]; then
-            git config user.name "metarang-governance[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add constitution/CONSTITUTION.md
-            git commit -s -m "docs(constitution): auto-refresh living constitution digest [skip-doc-sync] [skip ci]"
-            git push origin HEAD:main
-          else
+          set -euo pipefail
+          if [ -z "$(git status --porcelain constitution/CONSTITUTION.md)" ]; then
             echo "Living constitution digest is already up to date."
+            exit 0
           fi
+
+          git config user.name "world-of-metarang-governance-app[bot]"
+          git config user.email "6097802+world-of-metarang-governance-app[bot]@users.noreply.github.com"
+          git add constitution/CONSTITUTION.md
+          if git diff --cached --quiet; then
+            echo "No staged changes in constitution/CONSTITUTION.md."
+            exit 0
+          fi
+
+          git commit -s -m "docs(constitution): auto-refresh living constitution digest [skip-doc-sync] [skip ci]"
+
+          set +e
+          PUSH_OUT=$(git push origin HEAD:main 2>&1)
+          PUSH_RC=$?
+          set -e
+          echo "${PUSH_OUT}"
+
+          if [ "${PUSH_RC}" -eq 0 ]; then
+            echo "Successfully pushed refreshed constitution digest to main."
+            exit 0
+          fi
+
+          if echo "${PUSH_OUT}" | grep -qiE "GH006|protected branch|required status checks"; then
+            BRANCH="chore/auto-refresh-constitution-digest"
+            echo "::notice::Direct push to main rejected by branch protection (GH006); opening/updating fallback PR on ${BRANCH}."
+            git push --force origin "HEAD:refs/heads/${BRANCH}"
+            EXISTING_NUM=$(gh pr list --repo "${GITHUB_REPOSITORY}" --head "${BRANCH}" --base main --state open --json number --jq '.[0].number // empty')
+            PR_TITLE="docs(constitution): auto-refresh living constitution digest"
+            PR_BODY=$(cat <<'EOF'
+          - **Task-UID:** `MR-PATH1-GOV-CLOSURE-WAVE-A`
+          - **Citizen-ID:** `HM-2000001`
+          - Refs WORLD-OF-METARANG/task-hub#163
+          - Refs WORLD-OF-METARANG/executive-specs#23
+
+          Automated `refresh-constitution-digest.yml` fallback PR triggered because direct push to protected `main` was declined (`GH006`).
+
+          - [x] **DCO Sign-Off:** I certify under the Developer Certificate of Origin (DCO 1.1) that this digest is deterministically rendered from `constitution/governance-constitution.json`.
+          - [x] **License Agreement:** Contributions are licensed under `AGPL-3.0-only`.
+          EOF
+            )
+            if [ -n "${EXISTING_NUM}" ]; then
+              echo "Updated existing constitution digest fallback PR #${EXISTING_NUM} on branch ${BRANCH}."
+            else
+              gh pr create \
+                --repo "${GITHUB_REPOSITORY}" \
+                --base main \
+                --head "${BRANCH}" \
+                --title "${PR_TITLE}" \
+                --body "${PR_BODY}" \
+                --label "automation:auto-merge" || gh pr create \
+                --repo "${GITHUB_REPOSITORY}" \
+                --base main \
+                --head "${BRANCH}" \
+                --title "${PR_TITLE}" \
+                --body "${PR_BODY}"
+            fi
+            exit 0
+          fi
+
+          echo "::error::Failed to push refreshed constitution digest (rc=${PUSH_RC})."
+          exit "${PUSH_RC}"

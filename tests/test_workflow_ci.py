@@ -20,6 +20,21 @@ class TestMetarangCoreWorkflowInvariants(unittest.TestCase):
         self.assertIn("types: [opened, reopened]", text)
         self.assertEqual(text.count("${{ secrets.GEMINI_API_KEY }}"), 2)
 
+    def test_refresh_constitution_digest_workflow_hardening(self):
+        refresh_wf = REPO_ROOT / ".github" / "workflows" / "refresh-constitution-digest.yml"
+        self.assertTrue(refresh_wf.is_file(), f"Missing {refresh_wf}")
+        raw = refresh_wf.read_bytes()
+        self.assertNotIn(b"\r\n", raw, "CRLF forbidden in refresh-constitution-digest.yml")
+        text = raw.decode("utf-8")
+        self.assertIn("group: executive-specs-refresh-digest", text)
+        self.assertIn("cancel-in-progress: false", text)
+        self.assertIn("client-id: ${{ secrets.GOVERNANCE_APP_ID }}", text)
+        self.assertNotIn("app-id:", text)
+        self.assertIn("git commit -s -m", text)
+        self.assertIn("[skip ci]", text)
+        self.assertIn("chore/auto-refresh-constitution-digest", text)
+        self.assertIn("GH006", text)
+
 
 if __name__ == "__main__":
     unittest.main()
