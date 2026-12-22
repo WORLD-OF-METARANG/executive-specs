@@ -5,7 +5,7 @@
 - **Bound Repositories:** `dao-governance`, `executive-specs`, `task-hub`, `ci-actions`
 
 ## Context
-`WORLD-OF-METARANG` operates as a self-evolving 39-repository open-source mesh where architectural or tokenomic breaking changes require transparent public deliberation and deterministic execution.
+`WORLD-OF-METARANG` operates as a self-evolving 41-repository open-source mesh (governed dynamically via `task-hub/schema/repo-registry.json`) where architectural or tokenomic breaking changes require transparent public deliberation and deterministic execution.
 
 ## Decision
 1. **Deliberation (`dao-governance`):** Breaking cross-repo proposals or core algorithm revisions (`core-algorithms`) enter via Public Decision Discussions and are evaluated by `ImpactEngineDO`.
