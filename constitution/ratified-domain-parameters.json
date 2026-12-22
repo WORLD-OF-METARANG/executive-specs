@@ -1,0 +1,243 @@
+{
+  "schema_version": "1.0.0",
+  "ratification_version": "1.0.0",
+  "ratified_by": {
+    "role": "Chief Architect",
+    "github": "hosseinqadiri",
+    "citizen_id": "HM-2000001"
+  },
+  "ratified_at_utc": "2026-12-22T08:00:00Z",
+  "organization": "WORLD-OF-METARANG",
+  "task_uid": "MR-PATH1-STEP3-ZERO-HARDCODE-10TAB-SHEETS-AND-ABOUT-SCHEMA",
+  "parameters": [
+    {
+      "param_id": "B2-01",
+      "domain": "tokenomics-psd",
+      "target_repos": ["token-psd", "blockchain-abi", "shared-contracts", "shared-sdk"],
+      "status": "RATIFIED",
+      "title_en": "PSDToken Maximum Supply & Precision",
+      "title_fa": "سقف عرضه کل و اعشار توکن PSD",
+      "values": {
+        "contract": "PSDToken",
+        "max_supply": "2000000000",
+        "decimals": 18,
+        "max_supply_wei": "2000000000000000000000000000"
+      },
+      "invariants": [
+        "PSDToken.MAX_SUPPLY MUST equal exactly 2000000000 tokens with 18 decimals.",
+        "No mint path may exceed MAX_SUPPLY."
+      ]
+    },
+    {
+      "param_id": "B2-02",
+      "domain": "tokenomics-psc-defi",
+      "target_repos": ["token-psc", "defi-uniswap-liquidity", "blockchain-abi", "shared-contracts", "shared-sdk"],
+      "status": "RATIFIED",
+      "title_en": "PSCToken Supply, 10% Annual Decay & Uniswap V3 Phase-A Liquidity Bounds",
+      "title_fa": "سقف عرضه PSC، میرایی سالانه ۱۰٪ و پارامترهای نقدینگی یونی‌سواپ V3 فاز A",
+      "values": {
+        "contract": "PSCToken",
+        "max_supply": "200000000",
+        "decimals": 18,
+        "annual_decay_pct": 10,
+        "phase_a_pool_protocol": "UniswapV3",
+        "phase_a_psc_amount": "4000000",
+        "phase_a_eth_amount": "3.0",
+        "slippage_bps_min": 1,
+        "slippage_bps_max": 500,
+        "slippage_bps_default": 50,
+        "retire_uniswap_v2_abis": true
+      },
+      "invariants": [
+        "PSCToken.MAX_SUPPLY MUST equal 200000000 with 10% annual release decay.",
+        "Phase-A Uniswap V3 pool initializes at 4,000,000 PSC : 3.0 ETH with SLIPPAGE_BPS in [1..500] (default 50).",
+        "Legacy Uniswap V2 ABIs MUST be retired from active contract planes."
+      ]
+    },
+    {
+      "param_id": "B2-03",
+      "domain": "dao-governance",
+      "target_repos": ["dao-governance", "contracts-citizen-levels", "core-algorithms"],
+      "status": "RATIFIED",
+      "title_en": "HadETasar Tier-13 Capacity, ERC20Votes Snapshot & Treasury Multisig Quorum",
+      "title_fa": "ظرفیت ذاتی سطح ۱۳ حد تأثیر، رأی‌گیری وزن‌دار ERC20Votes و خزانه چندامضایی",
+      "values": {
+        "had_e_tasar_tier_13_intrinsic_capacity": 16896,
+        "voting_mechanism": "ERC20Votes",
+        "snapshot_weighted": true,
+        "base_quorum_min_bps": 400,
+        "eth_withdrawal_recipient_policy": "non_zero_treasuryMultisig_only"
+      },
+      "invariants": [
+        "HadETasar Tier-13 intrinsic capacity MUST equal 16896.",
+        "Governance voting MUST use weighted ERC20Votes snapshots with baseQuorum >= 400 bps.",
+        "ETH withdrawals MUST be restricted exclusively to a non-zero treasuryMultisig address."
+      ]
+    },
+    {
+      "param_id": "B2-04",
+      "domain": "sovereign-assets-rental",
+      "target_repos": ["contracts-sovereign-assets", "blockchain-abi", "shared-contracts"],
+      "status": "RATIFIED",
+      "title_en": "AryanaIsland & MiddleTower Rental Duration Bounds and Oracle Rate Freshness",
+      "title_fa": "محدوده روزهای اجاره جزیره آریانا و برج میانی با بررسی تازگی نرخ اوراکل/خزانه",
+      "values": {
+        "contracts": ["AryanaIsland", "MiddleTower"],
+        "rental_days_min": 1,
+        "rental_days_max": 365,
+        "require_fresh_nonzero_oracle_or_treasury_rate": true
+      },
+      "invariants": [
+        "AryanaIsland and MiddleTower rental durations MUST be strictly bounded to [1..365] days.",
+        "Rental settlement MUST verify a fresh, non-zero oracle or treasury rate before execution."
+      ]
+    },
+    {
+      "param_id": "B2-05",
+      "domain": "abi-contract-plane",
+      "target_repos": ["blockchain-abi", "shared-contracts", "shared-sdk", "token-psc"],
+      "status": "RATIFIED",
+      "title_en": "PSCToken vs PSCVesting ABI Split Across 11 Canonical Contracts",
+      "title_fa": "تفکیک ABI توکن PSC از قرارداد وستینگ در ۱۱ قرارداد استاندارد زنجیره‌ای",
+      "values": {
+        "erc20_abi_file": "PSCToken.abi.json",
+        "vesting_abi_file": "PSCVesting.abi.json",
+        "canonical_contract_count": 11,
+        "propagation_pipeline": ["blockchain-abi", "shared-contracts", "shared-sdk"]
+      },
+      "invariants": [
+        "PSCToken.abi.json (ERC-20) MUST be cleanly split from PSCVesting.abi.json.",
+        "All 11 canonical contracts MUST propagate atomically along blockchain-abi -> shared-contracts -> shared-sdk."
+      ]
+    },
+    {
+      "param_id": "B2-06",
+      "domain": "core-algorithms-precision",
+      "target_repos": ["core-algorithms", "dao-governance", "contracts-citizen-levels"],
+      "status": "RATIFIED",
+      "title_en": "BigInt Fixed-Point WAD/PPM Arithmetic Aligned with HadETasarEngine v2.4",
+      "title_fa": "محاسبات ممیز ثابت BigInt با مقیاس WAD/PPM هم‌راستا با HadETasarEngine v2.4",
+      "values": {
+        "numeric_type": "BigInt",
+        "wad_scale": "1000000000000000000",
+        "wad_notation": "1e18",
+        "ppm_scale": "1000000",
+        "ppm_notation": "1e6",
+        "reference_engine": "HadETasarEngine v2.4"
+      },
+      "invariants": [
+        "Financial and influence formulas in core-algorithms MUST use BigInt fixed-point 1e18 (WAD) and 1e6 (PPM).",
+        "Outputs MUST maintain bit-exact parity with HadETasarEngine v2.4."
+      ]
+    },
+    {
+      "param_id": "B2-07",
+      "domain": "governance-schemas",
+      "target_repos": ["executive-specs", "task-hub", "ci-actions"],
+      "status": "RATIFIED",
+      "title_en": "Canonical Alphanumeric Epic-UID Pattern",
+      "title_fa": "الگوی رسمی و الفبایی-عددی شناسه اپیک (epic_uid)",
+      "values": {
+        "field": "epic_uid",
+        "regex": "^EP-[A-Z0-9-]{2,}$"
+      },
+      "invariants": [
+        "All schema validators and governance gates MUST accept epic_uid matching ^EP-[A-Z0-9-]{2,}$."
+      ]
+    },
+    {
+      "param_id": "B2-08",
+      "domain": "ui-ux-accessibility",
+      "target_repos": ["ui-ux", "web-nextjs", "app-reactjs", "sso-web", "admin-panel", "shop-3d-web", "faqhub-web"],
+      "status": "RATIFIED",
+      "title_en": "WCAG 2.1 AA Contrast Token Floor in ui-ux",
+      "title_fa": "حداقل نسبت کنتراست استاندارد WCAG 2.1 AA در توکن‌های ui-ux",
+      "values": {
+        "standard": "WCAG 2.1 AA",
+        "normal_text_min_contrast_ratio": "4.5:1",
+        "ui_component_min_contrast_ratio": "3.0:1"
+      },
+      "invariants": [
+        "All text color tokens in ui-ux MUST satisfy >= 4.5:1 contrast against their surface.",
+        "All interactive UI component and focus-ring tokens MUST satisfy >= 3.0:1 contrast."
+      ]
+    },
+    {
+      "param_id": "B2-09",
+      "domain": "i18n-localization-parity",
+      "target_repos": ["i18n-engine", "shared-contracts", "shared-sdk"],
+      "status": "RATIFIED",
+      "title_en": "Complete Persian Key Parity (30 Missing Keys incl. 1000) & Atomic bundle_sha256",
+      "title_fa": "تکمیل ۳۰ کلید فارسی جامانده (شامل کلید 1000) و همگام‌سازی اتمی bundle_sha256",
+      "values": {
+        "missing_persian_keys_to_complete": 30,
+        "mandatory_key_ids": ["1000"],
+        "integrity_digest_field": "bundle_sha256",
+        "atomic_sync_required": true
+      },
+      "invariants": [
+        "All 30 missing Persian localization keys including key \"1000\" MUST be translated across all 7 locales.",
+        "Any dictionary update MUST atomically update bundle_sha256 across i18n-engine, shared-contracts, and shared-sdk."
+      ]
+    },
+    {
+      "param_id": "B2-10",
+      "domain": "gis-spatial-projection",
+      "target_repos": ["geo-maps", "map-api", "map-web"],
+      "status": "RATIFIED",
+      "title_en": "WGS84 Canonical Storage & EPSG:3857 Offline Vector Tiles to Zoom 20",
+      "title_fa": "ذخیره‌سازی استاندارد WGS84 و تایل‌های برداری آفلاین EPSG:3857 تا زوم ۲۰",
+      "values": {
+        "canonical_storage_crs": "EPSG:4326",
+        "canonical_storage_datum": "WGS84",
+        "coordinate_order": ["lon", "lat"],
+        "tile_projection_crs": "EPSG:3857",
+        "tile_format": "offline_vector_tiles",
+        "max_zoom": 20
+      },
+      "invariants": [
+        "Canonical geospatial geometry storage MUST use WGS84 (EPSG:4326) with [lon, lat] coordinate order.",
+        "Offline vector tile pipelines MUST project to EPSG:3857 cleanly up to zoom level 20."
+      ]
+    },
+    {
+      "param_id": "B2-11",
+      "domain": "spatial-3d-xr-audio",
+      "target_repos": ["assets-3d-models", "world-3d-client", "world-3d-server", "shop-3d-web"],
+      "status": "RATIFIED",
+      "title_en": "GLB + 7-Tier KTX2/BasisU Runtime Pipeline & Meta XR Audio SDK on Dual-Plane VME2",
+      "title_fa": "خط لوله اجرایی GLB با ۷ سطح KTX2/BasisU و صوت فضایی Meta XR Audio تحت VME2 دوسطحی",
+      "values": {
+        "mesh_runtime_format": "GLB",
+        "texture_compression": "KTX2/BasisU",
+        "texture_lod_tiers": 7,
+        "spatial_audio_sdk": "Meta XR Audio SDK",
+        "execution_architecture": "dual-plane VME2"
+      },
+      "invariants": [
+        "3D runtime assets MUST ship as GLB with 7-tier KTX2/BasisU texture pyramids.",
+        "Spatial audio MUST standardize on Meta XR Audio SDK operating under dual-plane VME2."
+      ]
+    },
+    {
+      "param_id": "B2-12",
+      "domain": "web3-portal-baseline",
+      "target_repos": ["sso-web", "web-nextjs", "app-reactjs", "shared-sdk", "ui-ux"],
+      "status": "RATIFIED",
+      "title_en": "Arbitrum One (42161) SIWE & Dark Mode / fa-IR RTL Portal Baseline",
+      "title_fa": "ورود SIWE روی شبکه Arbitrum One (42161) و استاندارد پایه حالت تاریک و راست‌به‌چپ فارسی",
+      "values": {
+        "chain_name": "Arbitrum One",
+        "chain_id": 42161,
+        "wallet_auth_standard": "EIP-4361 (SIWE)",
+        "default_theme": "dark",
+        "default_locale": "fa-IR",
+        "default_direction": "rtl"
+      },
+      "invariants": [
+        "All wallet authentication flows MUST target Arbitrum One (chainId 42161) using domain-bound EIP-4361 (SIWE).",
+        "All web portals MUST ship with Dark Mode + fa-IR RTL as the default baseline while cleanly supporting Light Mode and all 7 locales."
+      ]
+    }
+  ]
+}

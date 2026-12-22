@@ -9,6 +9,8 @@ REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 CONST_JSON = REPO_ROOT / "constitution" / "governance-constitution.json"
 CONST_SCHEMA = REPO_ROOT / "constitution" / "governance-constitution.schema.json"
 CONST_MD = REPO_ROOT / "constitution" / "CONSTITUTION.md"
+PARAMS_JSON = REPO_ROOT / "constitution" / "ratified-domain-parameters.json"
+PARAMS_SCHEMA = REPO_ROOT / "constitution" / "ratified-domain-parameters.schema.json"
 GEMINI_MD = REPO_ROOT / "GEMINI.md"
 
 EXPECTED_LAW_IDS = [
@@ -34,12 +36,15 @@ REQUIRED_RULE_CODES = {
     "DOC-01", "DOC-02", "DOC-03", "DOC-PASS",
     "CONS-01", "LOCKSTEP_READY", "CONS-PASS",
     "RCA-INV-01", "RCA-INV-02", "RCA-INV-03", "RCA-INV-04", "RCA-INV-05",
+    "AE-MOD-01", "AE-HC-02", "AE-ISO-03", "AE-SIM-04",
 }
+
+EXPECTED_BUCKET2_IDS = [f"B2-{i:02d}" for i in range(1, 13)]
 
 
 class TestLivingGovernanceConstitution(unittest.TestCase):
     def test_files_exist_and_use_lf_line_endings(self):
-        for fp in (CONST_JSON, CONST_SCHEMA, CONST_MD, GEMINI_MD):
+        for fp in (CONST_JSON, CONST_SCHEMA, CONST_MD, PARAMS_JSON, PARAMS_SCHEMA, GEMINI_MD):
             self.assertTrue(fp.is_file(), f"Missing required file: {fp}")
             self.assertNotIn(b"\r\n", fp.read_bytes(), f"CRLF forbidden in {fp}")
 
@@ -47,7 +52,7 @@ class TestLivingGovernanceConstitution(unittest.TestCase):
         doc = json.loads(CONST_JSON.read_text(encoding="utf-8"))
         schema = json.loads(CONST_SCHEMA.read_text(encoding="utf-8"))
 
-        self.assertEqual(doc["constitution_version"], "2.2.0")
+        self.assertEqual(doc["constitution_version"], "2.3.0")
         for req_key in schema["required"]:
             self.assertIn(req_key, doc, f"Missing required top-level key: {req_key}")
 
@@ -60,6 +65,39 @@ class TestLivingGovernanceConstitution(unittest.TestCase):
 
         for rule in doc["arbiter_rule_registry"]:
             self.assertIn(rule["law_id"], EXPECTED_LAW_IDS)
+
+        self.assertIn(
+            "executive-specs/constitution/ratified-domain-parameters.json",
+            doc["preflight_contract"]["required_sources"],
+        )
+
+    def test_ratified_domain_parameters_b2_01_to_b2_12(self):
+        doc = json.loads(PARAMS_JSON.read_text(encoding="utf-8"))
+        schema = json.loads(PARAMS_SCHEMA.read_text(encoding="utf-8"))
+        for req_key in schema["required"]:
+            self.assertIn(req_key, doc, f"Missing top-level key in ratified params: {req_key}")
+        self.assertEqual(doc["organization"], "WORLD-OF-METARANG")
+        self.assertEqual(doc["ratified_by"]["citizen_id"], "HM-2000001")
+
+        params = doc["parameters"]
+        ids = [p["param_id"] for p in params]
+        self.assertEqual(ids, EXPECTED_BUCKET2_IDS)
+
+        by_id = {p["param_id"]: p for p in params}
+        self.assertEqual(by_id["B2-01"]["values"]["max_supply"], "2000000000")
+        self.assertEqual(by_id["B2-02"]["values"]["max_supply"], "200000000")
+        self.assertEqual(by_id["B2-02"]["values"]["slippage_bps_default"], 50)
+        self.assertEqual(by_id["B2-03"]["values"]["had_e_tasar_tier_13_intrinsic_capacity"], 16896)
+        self.assertGreaterEqual(by_id["B2-03"]["values"]["base_quorum_min_bps"], 400)
+        self.assertEqual(by_id["B2-04"]["values"]["rental_days_max"], 365)
+        self.assertEqual(by_id["B2-05"]["values"]["canonical_contract_count"], 11)
+        self.assertEqual(by_id["B2-06"]["values"]["wad_notation"], "1e18")
+        self.assertEqual(by_id["B2-07"]["values"]["regex"], "^EP-[A-Z0-9-]{2,}$")
+        self.assertEqual(by_id["B2-08"]["values"]["normal_text_min_contrast_ratio"], "4.5:1")
+        self.assertEqual(by_id["B2-09"]["values"]["missing_persian_keys_to_complete"], 30)
+        self.assertEqual(by_id["B2-10"]["values"]["canonical_storage_crs"], "EPSG:4326")
+        self.assertEqual(by_id["B2-11"]["values"]["texture_lod_tiers"], 7)
+        self.assertEqual(by_id["B2-12"]["values"]["chain_id"], 42161)
 
     def test_no_hardcoded_repository_counts_in_constitution(self):
         text = CONST_JSON.read_text(encoding="utf-8")
