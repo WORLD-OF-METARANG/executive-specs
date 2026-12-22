@@ -1,7 +1,7 @@
-<!-- METARANG-CONSTITUTION-REV 2.3.0 sha256:f089e83fd2af0dc2 -->
+<!-- METARANG-CONSTITUTION-REV 2.3.0 sha256:f4f769e3039c58c1 -->
 # WORLD-OF-METARANG — Living Governance Constitution (قانون اساسی زنده حاکمیتی)
 
-> **Version:** `v2.3.0` · **Effective:** `2026-12-22T08:00:00Z` · **Canonical JSON:** [`constitution/governance-constitution.json`](./governance-constitution.json) · **Digest SHA-256:** `f089e83fd2af0dc2e43e01e4a8acf3bd0d9efb9e4766b01106398891d51265d9`
+> **Version:** `v2.3.0` · **Effective:** `2026-12-22T08:00:00Z` · **Canonical JSON:** [`constitution/governance-constitution.json`](./governance-constitution.json) · **Digest SHA-256:** `f4f769e3039c58c1be2a5519de75122b733d390957dea827a30ebd7096269ec5`
 > **Dynamic Repository Resolution:** Always resolve active repositories dynamically from [`WORLD-OF-METARANG/task-hub/schema/repo-registry.json`](https://github.com/WORLD-OF-METARANG/task-hub/blob/main/schema/repo-registry.json) — never hardcode repository counts.
 
 ---
@@ -34,7 +34,7 @@ python3 task-hub/scripts/metarang_preflight.py --repos <slug1,slug2>
 | **`GOV-REGTEST-03`** | `CRITICAL` | `audit-engine + ci-actions + task-hub` | `arbiter:audit-engine` | `AUD-01`, `AUD-02`, `AUD-03`, `AUD-04`, `AUD-PASS` | **Mandatory Automated Regression Test on Non-Docs Bugfix PRs** — الزام تست رگرسیون خودکار در تمامی PRهای رفع باگ غیرمستندی |
 | **`GOV-LEASE-04`** | `CRITICAL` | `task-hub + ci-actions` | `arbiter:task-hub` | `TH-04`, `TH-04-LEASE`, `TH-04-QUEUED` | **TH-04 Deterministic Priority-Lease & Post-Merge Auto-Unblock** — صف اولویت‌دار قطعی TH-04 (تک‌اجاره‌دار) و بازگشایی خودکار پس از ادغام |
 | **`GOV-CONSUMER-05`** | `CRITICAL` | `task-hub + ci-actions + repo-topology + code-graph` | `arbiter:repo-topology-code-graph`, `arbiter:consumer:<repo>` | `TOPO-01`, `TOPO-02`, `TOPO-PASS`, `CONS-01`, `LOCKSTEP_READY`, `CONS-PASS` | **Cross-Repo Consumer Contract Arbiters & Lockstep Parallel Merge** — داورهای قرارداد مخازن مصرف‌کننده و ادغام موازی هماهنگ (LOCKSTEP) |
-| **`GOV-DOCS-06`** | `HIGH` | `ci-actions + executive-specs + metarang-media` | `arbiter:executive-specs-docs`, `arbiter:metarang-media-docs` | `DOC-01`, `DOC-02`, `DOC-03`, `DOC-PASS` | **Monotonic METARANG-DOC-REV, Isolated PR Handoffs & 7-Language Parity** — تک‌نوایی نسخه مستندات (METARANG-DOC-REV)، گزارش‌های ایزوله PR و هم‌ترازی ۷ زبانه |
+| **`GOV-DOCS-06`** | `HIGH` | `ci-actions + executive-specs + metarang-media` | `arbiter:executive-specs-docs` | `DOC-01`, `DOC-02`, `DOC-03`, `DOC-PASS` | **Monotonic METARANG-DOC-REV, Isolated PR Handoffs & 7-Language Parity** — تک‌نوایی نسخه مستندات (METARANG-DOC-REV)، گزارش‌های ایزوله PR و هم‌ترازی ۷ زبانه |
 | **`GOV-MODULAR-07`** | `HIGH` | `task-hub + repo-topology + audit-engine` | `arbiter:repo-topology-code-graph`, `arbiter:audit-engine` | `TOPO-02`, `AUD-PASS`, `AE-MOD-01`, `AE-HC-02`, `AE-ISO-03`, `AE-SIM-04` | **Dynamic Repo Registry Resolution & Modular Script Architecture** — حل پویا از رجیستری مخازن (بدون عدد ثابت) و معماری ماژولار اسکریپت‌ها |
 | **`GOV-EDGE-08`** | `HIGH` | `task-hub + github-bale-router + ai-mcp-server + code-graph` | `arbiter:audit-engine`, `arbiter:ci-actions` | `AUD-PASS`, `CI-PASS` | **SafeKV Fail-Open LRU Quota Shield on Edge Workers** — سپر سهمیه SafeKV با حافظه LRU و صفر نوشتن KV در وب‌هوک‌های غیرمرج |
 | **`GOV-LEDGER-09`** | `HIGH` | `task-hub` | `arbiter:task-hub`, `arbiter:audit-engine` | `TH-PASS`, `AUD-04` | **Flat Citizen Profiles, +20% Supervisor Credit, 75% Self-Remediation & Appeals** — پروفایل تک‌حسابی شهروندان، پاداش ۲۰٪ ناظر، بخشش ۷۵٪ خوداصلاحی و اعتراض احرازهویت‌شده |
@@ -102,7 +102,7 @@ python3 task-hub/scripts/metarang_preflight.py --repos <slug1,slug2>
 <div dir="rtl"><strong>تک‌نوایی نسخه مستندات (METARANG-DOC-REV)، گزارش‌های ایزوله PR و هم‌ترازی ۷ زبانه</strong> — PRهای فیچر خروجی خود را در مسیر ایزوله `docs/tasks/<TASK-UID>/README.md` مستند می‌کنند و مجاز به کاهش `METARANG-DOC-REV` یا حذف `LICENSE` نیستند. همگام‌سازی ۷ زبانه بخش‌های خودکار `README.md` پس از ادغام و با محافظ ضدحلقه `[skip-doc-sync]` انجام می‌شود.</div>
 
 - **English:** Feature PRs document task deliverables in isolated bilingual `docs/tasks/<TASK-UID>/README.md` handoffs without regressing `METARANG-DOC-REV` or removing `LICENSE`. Post-merge `reusable-post-merge-doc-sync.yml` refreshes bounded auto-sections across `README.md` and the 7-language parity set (`en, fa, ar, ru, zh, tr, ja` with `dir="rtl"` for `fa`/`ar`) using `[skip-doc-sync]` loop protection.
-- **Enforcing Arbiters:** `arbiter:executive-specs-docs`, `arbiter:metarang-media-docs`
+- **Enforcing Arbiters:** `arbiter:executive-specs-docs`
 - **Rule Codes:** `DOC-01`, `DOC-02`, `DOC-03`, `DOC-PASS`
 - **Invariants:**
   - Monotonic `METARANG-DOC-REV` downgrades or stripping are vetoed (`DOC-01` / `DOC-03`).
@@ -205,10 +205,10 @@ python3 task-hub/scripts/metarang_preflight.py --repos <slug1,slug2>
 | `AUD-03` | `GOV-REGTEST-03` | `arbiter:audit-engine` | `veto` | Committed compiled binary artifact (`.pyc` / `__pycache__`) detected. | وجود آرتیفکت باینری کامپایل‌شده (`.pyc` / `__pycache__`) در PR. |
 | `AUD-04` | `GOV-REGTEST-03` | `arbiter:audit-engine` | `veto` | Non-docs bugfix PR modifies runtime code without adding or updating a regression test. | PR رفع باگ کد اجرایی را بدون افزودن یا به‌روزرسانی تست رگرسیون تغییر داده است. |
 | `AUD-PASS` | `GOV-REGTEST-03` | `arbiter:audit-engine` | `pass` | Zero stability regression, test deletion, missing regression test, or compiled artifact risk. | هیچ‌گونه ریسک افت پایداری، حذف تست یا باینری کامپایل‌شده مشاهده نشد. |
-| `DOC-01` | `GOV-DOCS-06` | `arbiter:metarang-media-docs` | `veto` | Monotonic `METARANG-DOC-REV` downgrade detected between base and head branch. | کاهش تک‌نوایی نسخه `METARANG-DOC-REV` میان شاخه پایه و شاخه PR. |
-| `DOC-02` | `GOV-DOCS-06` | `arbiter:metarang-media-docs` | `veto` | Attempted removal of constitutional GNU AGPL-3.0-only `LICENSE` file. | تلاش برای حذف فایل قانون اساسی لایسنس GNU AGPL-3.0-only (`LICENSE`). |
-| `DOC-03` | `GOV-DOCS-06` | `arbiter:metarang-media-docs` | `veto` | Diff patch strips or downgrades `METARANG-DOC-REV` token inside README files. | تغییرات Diff نشانگر `METARANG-DOC-REV` را در فایل‌های README حذف یا تنزل داده است. |
-| `DOC-PASS` | `GOV-DOCS-06` | `arbiter:metarang-media-docs` | `pass` | Constitutional license and monotonic `METARANG-DOC-REV` documentation invariants preserved. | لایسنس قانون اساسی و تک‌نوایی `METARANG-DOC-REV` کاملاً حفظ شده است. |
+| `DOC-01` | `GOV-DOCS-06` | `arbiter:executive-specs-docs` | `veto` | Monotonic `METARANG-DOC-REV` downgrade detected between base and head branch. | کاهش تک‌نوایی نسخه `METARANG-DOC-REV` میان شاخه پایه و شاخه PR. |
+| `DOC-02` | `GOV-DOCS-06` | `arbiter:executive-specs-docs` | `veto` | Attempted removal of constitutional GNU AGPL-3.0-only `LICENSE` file. | تلاش برای حذف فایل قانون اساسی لایسنس GNU AGPL-3.0-only (`LICENSE`). |
+| `DOC-03` | `GOV-DOCS-06` | `arbiter:executive-specs-docs` | `veto` | Diff patch strips or downgrades `METARANG-DOC-REV` token inside README files. | تغییرات Diff نشانگر `METARANG-DOC-REV` را در فایل‌های README حذف یا تنزل داده است. |
+| `DOC-PASS` | `GOV-DOCS-06` | `arbiter:executive-specs-docs` | `pass` | Constitutional license and monotonic `METARANG-DOC-REV` documentation invariants preserved. | لایسنس قانون اساسی و تک‌نوایی `METARANG-DOC-REV` کاملاً حفظ شده است. |
 | `CONS-01` | `GOV-CONSUMER-05` | `arbiter:consumer:<repo>` | `veto` | Breaking upstream API/schema/ABI/header delta without backward-compatible adapter or green LOCKSTEP companion PR. | تغییر ناسازگار قرارداد بالادستی بدون آداپتور سازگار یا PR همراه سبز در گروه LOCKSTEP. |
 | `LOCKSTEP_READY` | `GOV-CONSUMER-05` | `arbiter:consumer:<repo>` | `pass` | All required downstream companion PRs for the Lockstep-Group-UID are green and ready for parallel merge. | تمامی PRهای همراه مخازن مصرف‌کننده در گروه LOCKSTEP سبز و آماده ادغام موازی هستند. |
 | `CONS-PASS` | `GOV-CONSUMER-05` | `arbiter:consumer:<repo>` | `pass` | No breaking downstream consumer contract delta detected. | تغییر ناسازگار در قرارداد مخازن مصرف‌کننده مشاهده نشد. |

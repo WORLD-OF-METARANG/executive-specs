@@ -168,7 +168,7 @@
       "title_fa": "تک‌نوایی نسخه مستندات (METARANG-DOC-REV)، گزارش‌های ایزوله PR و هم‌ترازی ۷ زبانه",
       "severity": "HIGH",
       "enforcement_plane": "ci-actions + executive-specs + metarang-media",
-      "enforcing_arbiters": ["arbiter:executive-specs-docs", "arbiter:metarang-media-docs"],
+      "enforcing_arbiters": ["arbiter:executive-specs-docs"],
       "enforced_rule_codes": ["DOC-01", "DOC-02", "DOC-03", "DOC-PASS"],
       "summary_en": "Feature PRs document task deliverables in isolated bilingual `docs/tasks/<TASK-UID>/README.md` handoffs without regressing `METARANG-DOC-REV` or removing `LICENSE`. Post-merge `reusable-post-merge-doc-sync.yml` refreshes bounded auto-sections across `README.md` and the 7-language parity set (`en, fa, ar, ru, zh, tr, ja` with `dir=\"rtl\"` for `fa`/`ar`) using `[skip-doc-sync]` loop protection.",
       "summary_fa": "PRهای فیچر خروجی خود را در مسیر ایزوله `docs/tasks/<TASK-UID>/README.md` مستند می‌کنند و مجاز به کاهش `METARANG-DOC-REV` یا حذف `LICENSE` نیستند. همگام‌سازی ۷ زبانه بخش‌های خودکار `README.md` پس از ادغام و با محافظ ضدحلقه `[skip-doc-sync]` انجام می‌شود.",
@@ -523,7 +523,7 @@
     {
       "rule_code": "DOC-01",
       "law_id": "GOV-DOCS-06",
-      "arbiter": "arbiter:metarang-media-docs",
+      "arbiter": "arbiter:executive-specs-docs",
       "outcome_type": "veto",
       "description_en": "Monotonic `METARANG-DOC-REV` downgrade detected between base and head branch.",
       "description_fa": "کاهش تک‌نوایی نسخه `METARANG-DOC-REV` میان شاخه پایه و شاخه PR."
@@ -531,7 +531,7 @@
     {
       "rule_code": "DOC-02",
       "law_id": "GOV-DOCS-06",
-      "arbiter": "arbiter:metarang-media-docs",
+      "arbiter": "arbiter:executive-specs-docs",
       "outcome_type": "veto",
       "description_en": "Attempted removal of constitutional GNU AGPL-3.0-only `LICENSE` file.",
       "description_fa": "تلاش برای حذف فایل قانون اساسی لایسنس GNU AGPL-3.0-only (`LICENSE`)."
@@ -539,7 +539,7 @@
     {
       "rule_code": "DOC-03",
       "law_id": "GOV-DOCS-06",
-      "arbiter": "arbiter:metarang-media-docs",
+      "arbiter": "arbiter:executive-specs-docs",
       "outcome_type": "veto",
       "description_en": "Diff patch strips or downgrades `METARANG-DOC-REV` token inside README files.",
       "description_fa": "تغییرات Diff نشانگر `METARANG-DOC-REV` را در فایل‌های README حذف یا تنزل داده است."
@@ -547,7 +547,7 @@
     {
       "rule_code": "DOC-PASS",
       "law_id": "GOV-DOCS-06",
-      "arbiter": "arbiter:metarang-media-docs",
+      "arbiter": "arbiter:executive-specs-docs",
       "outcome_type": "pass",
       "description_en": "Constitutional license and monotonic `METARANG-DOC-REV` documentation invariants preserved.",
       "description_fa": "لایسنس قانون اساسی و تک‌نوایی `METARANG-DOC-REV` کاملاً حفظ شده است."

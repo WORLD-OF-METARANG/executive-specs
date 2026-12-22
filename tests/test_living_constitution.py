@@ -120,6 +120,16 @@ class TestLivingGovernanceConstitution(unittest.TestCase):
         self.assertIn("metarang_preflight.py", text)
         self.assertIn("metarang_get_live_governance_context", text)
 
+    def test_doc_rules_aligned_to_executive_specs_docs(self):
+        doc = json.loads(CONST_JSON.read_text(encoding="utf-8"))
+        by_code = {r["rule_code"]: r for r in doc["arbiter_rule_registry"]}
+        for code in ("DOC-01", "DOC-02", "DOC-03", "DOC-PASS"):
+            self.assertEqual(
+                by_code[code]["arbiter"],
+                "arbiter:executive-specs-docs",
+                f"{code} must align to arbiter:executive-specs-docs",
+            )
+
 
 if __name__ == "__main__":
     unittest.main()
