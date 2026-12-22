@@ -1,7 +1,7 @@
-<!-- METARANG-CONSTITUTION-REV 2.1.0 sha256:3db1680828a20a38 -->
+<!-- METARANG-CONSTITUTION-REV 2.2.0 sha256:8afa4dae2356273b -->
 # WORLD-OF-METARANG — Living Governance Constitution (قانون اساسی زنده حاکمیتی)
 
-> **Version:** `v2.1.0` · **Effective:** `2026-12-21T21:30:00Z` · **Canonical JSON:** [`constitution/governance-constitution.json`](./governance-constitution.json) · **Digest SHA-256:** `3db1680828a20a3833fad9ab53000404218fead64181766559e48b675b5ec078`
+> **Version:** `v2.2.0` · **Effective:** `2026-12-22T06:45:00Z` · **Canonical JSON:** [`constitution/governance-constitution.json`](./governance-constitution.json) · **Digest SHA-256:** `8afa4dae2356273bc3086b86fbcf944d537b6e9cee82544927f71bfa41dd26ac`
 > **Dynamic Repository Resolution:** Always resolve active repositories dynamically from [`WORLD-OF-METARANG/task-hub/schema/repo-registry.json`](https://github.com/WORLD-OF-METARANG/task-hub/blob/main/schema/repo-registry.json) — never hardcode repository counts.
 
 ---
@@ -25,7 +25,7 @@ python3 task-hub/scripts/metarang_preflight.py --repos <slug1,slug2>
 
 ---
 
-## 2. Constitutional Laws (`GOV-ISSUE-01` .. `GOV-STAGE-11`)
+## 2. Constitutional Laws (`GOV-ISSUE-01` .. `GOV-RCA-12`)
 
 | Law ID | Severity | Plane | Arbiters | Rule Codes | Summary (EN / FA) |
 | :--- | :---: | :--- | :--- | :--- | :--- |
@@ -40,6 +40,7 @@ python3 task-hub/scripts/metarang_preflight.py --repos <slug1,slug2>
 | **`GOV-LEDGER-09`** | `HIGH` | `task-hub` | `arbiter:task-hub`, `arbiter:audit-engine` | `TH-PASS`, `AUD-04` | **Flat Citizen Profiles, +20% Supervisor Credit, 75% Self-Remediation & Appeals** — پروفایل تک‌حسابی شهروندان، پاداش ۲۰٪ ناظر، بخشش ۷۵٪ خوداصلاحی و اعتراض احرازهویت‌شده |
 | **`GOV-ALGO-10`** | `CRITICAL` | `core-algorithms + ci-actions + task-hub` | `arbiter:repo-topology-code-graph` | `CG-ALGO-01` | **Mandatory Core Algorithm Registry & Automated Post-Merge Drift Sync** — ثبت الزامی الگوریتم‌های هسته و همگام‌سازی خودکار انحراف پس از ادغام در core-algorithms |
 | **`GOV-STAGE-11`** | `CRITICAL` | `task-hub + ci-actions + audit-engine` | `arbiter:task-hub`, `arbiter:audit-engine`, `arbiter:ci-actions` | `TH-05`, `AUD-05`, `CI-05` | **Dokploy Stage-First Runtime Bugfix Routing, Stage-Verified Promotion & Pre-Merge Auth Contract Guard** — مسیریابی پیش‌فرض باگ‌فیکس‌های اجرایی به شاخه staging (Dokploy)، ارتقای تأییدشده به main و گیت پیش‌ادغام قرارداد احراز هویت |
+| **`GOV-RCA-12`** | `CRITICAL` | `task-hub + executive-specs + repo-topology + code-graph` | `arbiter:task-hub`, `arbiter:audit-engine`, `arbiter:repo-topology-code-graph` | `RCA-INV-01`, `RCA-INV-02`, `RCA-INV-03`, `RCA-INV-04`, `RCA-INV-05` | **Autonomous Comment Root-Cause Analysis, Stage-First Milestone Task Synthesis & Privacy-Safe Citizen Roster Verification** — تحلیل خودکار ریشه‌یابی دیدگاه‌ها (RCA)، سنتز تسک و مایلستون با اولویت staging و احراز هویت ایمن فهرست شهروندی |
 
 ### `GOV-ISSUE-01` — Pre-Push Task-Hub Master Issue & Native Sub-Issues Linkage
 <div dir="rtl"><strong>ثبت پیش‌پرواز ایشو در task-hub و اتصال بومی زیر-ایشوها با برچسب‌های استاندارد</strong> — هر تغییر مهندسی (انسانی یا هوش مصنوعی) باید پیش از پوش کد، یک ایشوی مادر در `WORLD-OF-METARANG/task-hub` با برچسب‌های تاکسونومی استاندارد ثبت کرده، زیر-ایشوهای مخازن مقصد را از طریق API بومی Sub-Issues متصل کند و `Task-UID`، `Citizen-ID` و ارجاع معتبر `Refs`/`Closes` را در متن PR درج نماید.</div>
@@ -163,6 +164,19 @@ python3 task-hub/scripts/metarang_preflight.py --repos <slug1,slug2>
   - Official stage promotion PRs (`staging -> main` or isolated `promote/<TASK-UID> -> main`) are protected from auto-closure in `TH-04` and require verified Stage CI plus `<!-- METARANG-STAGE-K6-EVIDENCE {...} -->` (`thresholds_passed: true`, `unexpected_403: 0`, `unexpected_5xx: 0`) under `AUD-05`.
   - Pre-merge Auth Contract Gate (`CI-05`) blocks `AUTH-REDIRECT-EXACT`, `AUTH-COOKIE-PATH`, `AUTH-SILENT-CATCH`, and `AUTH-CITIZEN-ID-CASE` regressions across Go/TS/PHP runtime code.
 
+### `GOV-RCA-12` — Autonomous Comment Root-Cause Analysis, Stage-First Milestone Task Synthesis & Privacy-Safe Citizen Roster Verification
+<div dir="rtl"><strong>تحلیل خودکار ریشه‌یابی دیدگاه‌ها (RCA)، سنتز تسک و مایلستون با اولویت staging و احراز هویت ایمن فهرست شهروندی</strong> — گزارش‌های باگ انسانی، پیگیری‌های متنی و خطاهای تکرارشونده میان‌مخزنی در تمامی مخازن فعال رجیستری باید به‌صورت خودکار و با صفر عملیات خواندن/نوشتن Cloudflare KV به تسک‌های ریشه‌یابی (RCA) در `task-hub`، زیر-ایشوهای بومی و مایلستون‌های دارای SLA تبدیل شوند. اولویت گزارش‌دهنده و جلوگیری از جعل `Citizen-ID` از طریق فهرست ایمن و بدون PII (`schema/citizen-roster.json`) انجام می‌شود و هر رفع باگ اجرایی به چرخه `GOV-STAGE-11` متصل بوده و ایشوی گزارش‌دهنده را تا ارتقای کامل به `main` باز نگه می‌دارد.</div>
+
+- **English:** Human bug reports, follow-up pings, and cross-repo recurring symptoms across all dynamically registered repositories MUST be triaged autonomously into structured Root-Cause Analysis (RCA) Master Issues in `WORLD-OF-METARANG/task-hub`, native GitHub Sub-Issues, and SLA-bound GitHub Milestones with zero Cloudflare KV reads/writes. Reporter priority and anti-spoof Citizen-ID verification resolve against privacy-safe `task-hub/schema/citizen-roster.json` (zero PII, zero wallet/phone/email, never renaming unclaimed profile files). Every runtime RCA fix binds to `GOV-STAGE-11` (`staging + CI-05` -> `Dokploy Stage + k6 AUD-05` -> `main Promotion & Reporter Verification Reply`) while keeping the reporter's issue open until production promotion completes.
+- **Enforcing Arbiters:** `arbiter:task-hub`, `arbiter:audit-engine`, `arbiter:repo-topology-code-graph`
+- **Rule Codes:** `RCA-INV-01`, `RCA-INV-02`, `RCA-INV-03`, `RCA-INV-04`, `RCA-INV-05`
+- **Invariants:**
+  - RCA-INV-01 (Zero-KV Budget): All RCA cursor and triage state MUST reside strictly in Git (`task-hub/ledger/rca-triage-cursor.json`, `task-hub/ledger/rca-triage-ledger.json`) plus GitHub Issues/Milestones with `0` Cloudflare KV reads/writes.
+  - RCA-INV-02 (No Silent Archival Drop): Cross-repo symptom recurrence spanning `legacy:archived`/closed and open issues MUST auto-escalate with explicit `Supersedes:` historical linkage rather than silently dropping legacy reports.
+  - RCA-INV-03 (Upstream-Before-Downstream LOCKSTEP & Repository Boundary Check): Every synthesized RCA task MUST name implicated upstream/downstream repositories from `repo-topology/topology/edges.json` and `code-graph` snapshots, state whether existing boundaries suffice or an `IDEA-RFC` new repo/module is required, and declare non-regression guardrails.
+  - RCA-INV-04 (Stage-First GOV-STAGE-11 & Regression Gate Binding): Runtime fixes on `dokploy_stage_enabled` repositories MUST schedule `M1: staging + CI-05` -> `M2: Dokploy Stage + k6 AUD-05` -> `M3: main Promotion & Reporter Verification Reply`, keeping the reporter issue OPEN until `main` promotion completes.
+  - RCA-INV-05 (Idempotent Anti-Spam & Bot-Issue Shield): Skip bot-dispatched `[SEC-*]`/`[ARCH-*]`/`[MR-*]` issues unless a human posts an escalation follow-up comment; enforce `MAX_ESCALATIONS_PER_RUN = 3` and `<!-- METARANG-RCA-ID:<sha256> -->` deduplication with `0` duplicate issues or comments.
+
 ---
 
 ## 3. Authoritative Arbiter Rule Registry (جدول قطعی کدهای داوری)
@@ -200,3 +214,8 @@ python3 task-hub/scripts/metarang_preflight.py --repos <slug1,slug2>
 | `TH-05` | `GOV-STAGE-11` | `arbiter:task-hub` | `veto` | Non-bot runtime bugfix PR on a Dokploy stage-enabled repository targeted `main` instead of `stage_branch` (`staging`) without `hotfix:emergency-main` or official promotion workflow. | PR رفع باگ اجرایی در مخزن Dokploy دارای `staging` به‌جای هدف گرفتن شاخه `staging` مستقیماً شاخه `main` را بدون برچسب اضطراری `hotfix:emergency-main` هدف گرفته است. |
 | `AUD-05` | `GOV-STAGE-11` | `arbiter:audit-engine` | `veto` | Official stage-to-main promotion PR (`staging -> main` or isolated `promote/<TASK-UID> -> main`) lacks verified Stage CI or valid `<!-- METARANG-STAGE-K6-EVIDENCE {...} -->` (`thresholds_passed: true`, `unexpected_403: 0`, `unexpected_5xx: 0`, matching `staging` SHA). | PR رسمی ارتقا به `main` (`staging -> main` یا `promote/<TASK-UID> -> main`) فاقد تأییدیه CI شاخه `staging` یا شواهد معتبر `k6` (`METARANG-STAGE-K6-EVIDENCE` با صفر خطای 403/5xx) است. |
 | `CI-05` | `GOV-STAGE-11` | `arbiter:ci-actions` | `veto` | Pre-merge Auth Contract Gate (`auth_contract_gate.py`) detected an auth/SSO/session contract violation (`AUTH-REDIRECT-EXACT`, `AUTH-COOKIE-PATH`, `AUTH-SILENT-CATCH`, or `AUTH-CITIZEN-ID-CASE`). | گیت پیش‌ادغام قرارداد احراز هویت (`CI-05`) تخلفی در منطق ریدایرکت، مسیر کوکی، بلعیدن خطای لاگین یا حساسیت حروف شناسه شهروندی کشف کرده است. |
+| `RCA-INV-01` | `GOV-RCA-12` | `arbiter:task-hub` | `veto` | Zero-KV Budget invariant: RCA triage state MUST be persisted strictly in Git (`task-hub/ledger/rca-triage-ledger.json` and `rca-triage-cursor.json`) plus GitHub Issues/Milestones with `0` Cloudflare KV reads or writes. | ناورد بودجه صفر KV: وضعیت ریشه‌یابی و تریاژ باید صرفاً در Git (`ledger/rca-triage-ledger.json`) و ایشو/مایلستون‌های گیت‌هاب ذخیره شود با صفر خواندن/نوشتن Cloudflare KV. |
+| `RCA-INV-02` | `GOV-RCA-12` | `arbiter:audit-engine` | `advisory` | No Silent Archival Drop invariant: cross-repo symptom recurrence across `legacy:archived`/closed and open issues auto-escalates with explicit `Supersedes:` historical linkage. | ناورد منع حذف خاموش آرشیو: تکرار نشانه‌های باگ در ایشوهای `legacy:archived`/بسته‌شده و ایشوهای باز به‌صورت خودکار با پیوند تاریخی `Supersedes:` تشدید می‌شود. |
+| `RCA-INV-03` | `GOV-RCA-12` | `arbiter:repo-topology-code-graph` | `advisory` | Upstream-Before-Downstream LOCKSTEP and Repository Boundary Check: synthesized RCA tasks declare implicated upstream/downstream repos, existing-boundary vs `IDEA-RFC` new-repo decision, and non-regression guardrails. | ناورد تقدم بالادستی بر پایین‌دستی (LOCKSTEP) و مرز مخزن: هر تسک RCA مخازن درگیر، تصمیم مرز موجود در برابر `IDEA-RFC` و گاردهای عدم رگرسیون را مشخص می‌کند. |
+| `RCA-INV-04` | `GOV-RCA-12` | `arbiter:task-hub` | `advisory` | Stage-First `GOV-STAGE-11` & Regression Gate Binding: runtime fixes on `dokploy_stage_enabled` repos schedule `M1: staging + CI-05` -> `M2: Dokploy Stage + k6 AUD-05` -> `M3: main Promotion & Reporter Verification Reply`. | ناورد اتصال اولویت staging (`GOV-STAGE-11`): رفع باگ‌های اجرایی در مخازن `dokploy_stage_enabled` در سه مایلستون `M1` تا `M3` زمان‌بندی شده و ایشوی گزارش‌دهنده تا ارتقای `main` باز می‌ماند. |
+| `RCA-INV-05` | `GOV-RCA-12` | `arbiter:task-hub` | `veto` | Idempotent Anti-Spam & Bot-Issue Shield: skips un-pinged bot-dispatched `[SEC-*]`/`[ARCH-*]`/`[MR-*]` issues, caps escalations at `MAX_ESCALATIONS_PER_RUN = 3`, and enforces `<!-- METARANG-RCA-ID:<sha256> -->` deduplication with `0` duplicates. | ناورد ضداسپم و سپر ایشوهای رباتی: ایشوهای `[SEC-*]`/`[ARCH-*]`/`[MR-*]` بدون پیگیری انسانی رد می‌شوند، سقف `MAX_ESCALATIONS_PER_RUN = 3` اعمال شده و نشانگر `<!-- METARANG-RCA-ID:<sha256> -->` مانع هرگونه تکرار می‌شود. |

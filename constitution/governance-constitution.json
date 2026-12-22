@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0.0",
-  "constitution_version": "2.1.0",
-  "effective_date_utc": "2026-12-21T21:30:00Z",
+  "constitution_version": "2.2.0",
+  "effective_date_utc": "2026-12-22T06:45:00Z",
   "organization": "WORLD-OF-METARANG",
-  "task_uid": "MR-PATH1-STEP1-KV-SHIELD-AND-GOV-STAGE11",
+  "task_uid": "MR-PATH1-STEP2-RCA-COMMENT-TO-MILESTONE-ENGINE",
   "repo_registry_source": {
     "repository": "WORLD-OF-METARANG/task-hub",
     "path": "schema/repo-registry.json",
@@ -312,6 +312,38 @@
         "https://github.com/WORLD-OF-METARANG/audit-engine/blob/main/perf_k6/scripts/auth-sso-redirect-and-session.k6.js",
         "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/schema/repo-registry.json"
       ]
+    },
+    {
+      "law_id": "GOV-RCA-12",
+      "title_en": "Autonomous Comment Root-Cause Analysis, Stage-First Milestone Task Synthesis & Privacy-Safe Citizen Roster Verification",
+      "title_fa": "تحلیل خودکار ریشه‌یابی دیدگاه‌ها (RCA)، سنتز تسک و مایلستون با اولویت staging و احراز هویت ایمن فهرست شهروندی",
+      "severity": "CRITICAL",
+      "enforcement_plane": "task-hub + executive-specs + repo-topology + code-graph",
+      "enforcing_arbiters": ["arbiter:task-hub", "arbiter:audit-engine", "arbiter:repo-topology-code-graph"],
+      "enforced_rule_codes": ["RCA-INV-01", "RCA-INV-02", "RCA-INV-03", "RCA-INV-04", "RCA-INV-05"],
+      "summary_en": "Human bug reports, follow-up pings, and cross-repo recurring symptoms across all dynamically registered repositories MUST be triaged autonomously into structured Root-Cause Analysis (RCA) Master Issues in `WORLD-OF-METARANG/task-hub`, native GitHub Sub-Issues, and SLA-bound GitHub Milestones with zero Cloudflare KV reads/writes. Reporter priority and anti-spoof Citizen-ID verification resolve against privacy-safe `task-hub/schema/citizen-roster.json` (zero PII, zero wallet/phone/email, never renaming unclaimed profile files). Every runtime RCA fix binds to `GOV-STAGE-11` (`staging + CI-05` -> `Dokploy Stage + k6 AUD-05` -> `main Promotion & Reporter Verification Reply`) while keeping the reporter's issue open until production promotion completes.",
+      "summary_fa": "گزارش‌های باگ انسانی، پیگیری‌های متنی و خطاهای تکرارشونده میان‌مخزنی در تمامی مخازن فعال رجیستری باید به‌صورت خودکار و با صفر عملیات خواندن/نوشتن Cloudflare KV به تسک‌های ریشه‌یابی (RCA) در `task-hub`، زیر-ایشوهای بومی و مایلستون‌های دارای SLA تبدیل شوند. اولویت گزارش‌دهنده و جلوگیری از جعل `Citizen-ID` از طریق فهرست ایمن و بدون PII (`schema/citizen-roster.json`) انجام می‌شود و هر رفع باگ اجرایی به چرخه `GOV-STAGE-11` متصل بوده و ایشوی گزارش‌دهنده را تا ارتقای کامل به `main` باز نگه می‌دارد.",
+      "invariants": [
+        "RCA-INV-01 (Zero-KV Budget): All RCA cursor and triage state MUST reside strictly in Git (`task-hub/ledger/rca-triage-cursor.json`, `task-hub/ledger/rca-triage-ledger.json`) plus GitHub Issues/Milestones with `0` Cloudflare KV reads/writes.",
+        "RCA-INV-02 (No Silent Archival Drop): Cross-repo symptom recurrence spanning `legacy:archived`/closed and open issues MUST auto-escalate with explicit `Supersedes:` historical linkage rather than silently dropping legacy reports.",
+        "RCA-INV-03 (Upstream-Before-Downstream LOCKSTEP & Repository Boundary Check): Every synthesized RCA task MUST name implicated upstream/downstream repositories from `repo-topology/topology/edges.json` and `code-graph` snapshots, state whether existing boundaries suffice or an `IDEA-RFC` new repo/module is required, and declare non-regression guardrails.",
+        "RCA-INV-04 (Stage-First GOV-STAGE-11 & Regression Gate Binding): Runtime fixes on `dokploy_stage_enabled` repositories MUST schedule `M1: staging + CI-05` -> `M2: Dokploy Stage + k6 AUD-05` -> `M3: main Promotion & Reporter Verification Reply`, keeping the reporter issue OPEN until `main` promotion completes.",
+        "RCA-INV-05 (Idempotent Anti-Spam & Bot-Issue Shield): Skip bot-dispatched `[SEC-*]`/`[ARCH-*]`/`[MR-*]` issues unless a human posts an escalation follow-up comment; enforce `MAX_ESCALATIONS_PER_RUN = 3` and `<!-- METARANG-RCA-ID:<sha256> -->` deduplication with `0` duplicate issues or comments."
+      ],
+      "verification_hooks": [
+        "task-hub/scripts/rca_engine/signal_collector.py",
+        "task-hub/scripts/rca_engine/recurrence_detector.py",
+        "task-hub/scripts/rca_engine/cross_repo_correlator.py",
+        "task-hub/scripts/rca_engine/milestone_scheduler.py",
+        "task-hub/schema/citizen-roster.json",
+        "task-hub/.github/workflows/rca-comment-to-milestone.yml",
+        "task-hub/tests/test_rca_comment_to_milestone_engine.py"
+      ],
+      "references": [
+        "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/schema/citizen-roster.json",
+        "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/.github/workflows/rca-comment-to-milestone.yml",
+        "https://github.com/WORLD-OF-METARANG/repo-topology/blob/main/topology/edges.json"
+      ]
     }
   ],
   "arbiter_rule_registry": [
@@ -562,6 +594,46 @@
       "outcome_type": "veto",
       "description_en": "Pre-merge Auth Contract Gate (`auth_contract_gate.py`) detected an auth/SSO/session contract violation (`AUTH-REDIRECT-EXACT`, `AUTH-COOKIE-PATH`, `AUTH-SILENT-CATCH`, or `AUTH-CITIZEN-ID-CASE`).",
       "description_fa": "گیت پیش‌ادغام قرارداد احراز هویت (`CI-05`) تخلفی در منطق ریدایرکت، مسیر کوکی، بلعیدن خطای لاگین یا حساسیت حروف شناسه شهروندی کشف کرده است."
+    },
+    {
+      "rule_code": "RCA-INV-01",
+      "law_id": "GOV-RCA-12",
+      "arbiter": "arbiter:task-hub",
+      "outcome_type": "veto",
+      "description_en": "Zero-KV Budget invariant: RCA triage state MUST be persisted strictly in Git (`task-hub/ledger/rca-triage-ledger.json` and `rca-triage-cursor.json`) plus GitHub Issues/Milestones with `0` Cloudflare KV reads or writes.",
+      "description_fa": "ناورد بودجه صفر KV: وضعیت ریشه‌یابی و تریاژ باید صرفاً در Git (`ledger/rca-triage-ledger.json`) و ایشو/مایلستون‌های گیت‌هاب ذخیره شود با صفر خواندن/نوشتن Cloudflare KV."
+    },
+    {
+      "rule_code": "RCA-INV-02",
+      "law_id": "GOV-RCA-12",
+      "arbiter": "arbiter:audit-engine",
+      "outcome_type": "advisory",
+      "description_en": "No Silent Archival Drop invariant: cross-repo symptom recurrence across `legacy:archived`/closed and open issues auto-escalates with explicit `Supersedes:` historical linkage.",
+      "description_fa": "ناورد منع حذف خاموش آرشیو: تکرار نشانه‌های باگ در ایشوهای `legacy:archived`/بسته‌شده و ایشوهای باز به‌صورت خودکار با پیوند تاریخی `Supersedes:` تشدید می‌شود."
+    },
+    {
+      "rule_code": "RCA-INV-03",
+      "law_id": "GOV-RCA-12",
+      "arbiter": "arbiter:repo-topology-code-graph",
+      "outcome_type": "advisory",
+      "description_en": "Upstream-Before-Downstream LOCKSTEP and Repository Boundary Check: synthesized RCA tasks declare implicated upstream/downstream repos, existing-boundary vs `IDEA-RFC` new-repo decision, and non-regression guardrails.",
+      "description_fa": "ناورد تقدم بالادستی بر پایین‌دستی (LOCKSTEP) و مرز مخزن: هر تسک RCA مخازن درگیر، تصمیم مرز موجود در برابر `IDEA-RFC` و گاردهای عدم رگرسیون را مشخص می‌کند."
+    },
+    {
+      "rule_code": "RCA-INV-04",
+      "law_id": "GOV-RCA-12",
+      "arbiter": "arbiter:task-hub",
+      "outcome_type": "advisory",
+      "description_en": "Stage-First `GOV-STAGE-11` & Regression Gate Binding: runtime fixes on `dokploy_stage_enabled` repos schedule `M1: staging + CI-05` -> `M2: Dokploy Stage + k6 AUD-05` -> `M3: main Promotion & Reporter Verification Reply`.",
+      "description_fa": "ناورد اتصال اولویت staging (`GOV-STAGE-11`): رفع باگ‌های اجرایی در مخازن `dokploy_stage_enabled` در سه مایلستون `M1` تا `M3` زمان‌بندی شده و ایشوی گزارش‌دهنده تا ارتقای `main` باز می‌ماند."
+    },
+    {
+      "rule_code": "RCA-INV-05",
+      "law_id": "GOV-RCA-12",
+      "arbiter": "arbiter:task-hub",
+      "outcome_type": "veto",
+      "description_en": "Idempotent Anti-Spam & Bot-Issue Shield: skips un-pinged bot-dispatched `[SEC-*]`/`[ARCH-*]`/`[MR-*]` issues, caps escalations at `MAX_ESCALATIONS_PER_RUN = 3`, and enforces `<!-- METARANG-RCA-ID:<sha256> -->` deduplication with `0` duplicates.",
+      "description_fa": "ناورد ضداسپم و سپر ایشوهای رباتی: ایشوهای `[SEC-*]`/`[ARCH-*]`/`[MR-*]` بدون پیگیری انسانی رد می‌شوند، سقف `MAX_ESCALATIONS_PER_RUN = 3` اعمال شده و نشانگر `<!-- METARANG-RCA-ID:<sha256> -->` مانع هرگونه تکرار می‌شود."
     }
   ]
 }
