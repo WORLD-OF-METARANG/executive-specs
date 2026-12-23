@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0.0",
-  "constitution_version": "2.3.0",
-  "effective_date_utc": "2026-12-22T08:00:00Z",
+  "constitution_version": "2.4.0",
+  "effective_date_utc": "2026-12-23T08:00:00Z",
   "organization": "WORLD-OF-METARANG",
-  "task_uid": "MR-PATH1-STEP3-ZERO-HARDCODE-10TAB-SHEETS-AND-ABOUT-SCHEMA",
+  "task_uid": "MR-GOV-PRIV13-ARB-DEDUP-PR242",
   "repo_registry_source": {
     "repository": "WORLD-OF-METARANG/task-hub",
     "path": "schema/repo-registry.json",
@@ -349,6 +349,36 @@
         "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/.github/workflows/rca-comment-to-milestone.yml",
         "https://github.com/WORLD-OF-METARANG/repo-topology/blob/main/topology/edges.json"
       ]
+    },
+    {
+      "law_id": "GOV-PRIV-13",
+      "title_en": "Zero Unauthorized Admin/Super-Admin Panel Access & Citizen Database Privilege Escalation",
+      "title_fa": "ممنوعیت مطلق دسترسی غیرمجاز ادمین/سوپرادمین به پنل‌ها و ارتقای دسترسی در دیتابیس شهروندان",
+      "severity": "CONSTITUTIONAL",
+      "enforcement_plane": "executive-specs + ci-actions + task-hub",
+      "enforcing_arbiters": ["arbiter:ci-actions", "arbiter:task-hub"],
+      "enforced_rule_codes": ["PRIV-01", "PRIV-02", "PRIV-03", "PRIV-04"],
+      "summary_en": "Binds every human specialist, contributor, CI workflow, and autonomous bot (`BOT-1001`, Antigravity, MCP tools, scripts) across all active repositories resolved dynamically from `task-hub/schema/repo-registry.json`: strictly prohibits granting, seeding, or injecting `Super Admin` (`super_admin`, `super-admin`, `supper_admin`, `root`, `owner`, `system_admin`) or `Admin` (`admin`, `administrator`, `panel_admin`) access into `admin-panel` or any ecosystem panel/service, and strictly prohibits modifying user or citizen (`HM-*`) accounts or attaching roles/permissions in any database via migrations, seeders, CLI/Artisan/tinker commands, ORM hooks, or raw SQL. Read-only authorization guards returning `401`/`403` and isolated unit-test mocks under `tests/` remain valid. Any violation triggers immediate `ZERO_OVERRIDE` VETO plus P0 Cyber-Security alert dispatch to Bale channel `5598386950` mentioning `[مدیریت گیت](uid:1296860573)`.",
+      "summary_fa": "تمامی متخصصان انسانی، مشارکت‌کنندگان، ورک‌فلوهای CI و ربات‌های خودکار (`BOT-1001`، آنتی‌گراویتی، ابزارهای MCP و اسکریپت‌ها) در کل مخازن فعال رجیستری مشمول این قانون عالی هستند: اعطا، سیدینگ یا تزریق دسترسی `Super Admin` یا `Admin` در `admin-panel` یا هر پنل و سرویس دیگر متارنگ و نیز هرگونه ویرایش حساب‌های کاربری یا شهروندی (`HM-*`) یا اتصال نقش/مجوز در دیتابیس از طریق مایگریشن، سیدر، دستورات CLI/Artisan/tinker، هوک ORM یا SQL خام مطلقاً ممنوع است. گاردهای فقط‌خواندنی احراز مجوز (بازگرداندن `401`/`403`) و موک‌های ایزوله تست زیر `tests/` مجاز می‌مانند. هر تخلف موجب وتوی فوری `ZERO_OVERRIDE` و ارسال هشدار P0 امنیت سایبری به کانال بله `5598386950` با منشن `[مدیریت گیت](uid:1296860573)` می‌شود.",
+      "invariants": [
+        "PRIV-01: Strictly bans granting, seeding, or injecting `super_admin`/`super-admin`/`supper_admin`/`admin`/`root`/`owner`/`system_admin`/`panel_admin` privileges, JWT/OAuth admin claim injections, or hardcoded `HM-*`/email/user-ID privilege bypasses across `admin-panel` and all ecosystem panels/services.",
+        "PRIV-02: Strictly bans modifying user or citizen (`HM-*`) accounts or attaching roles/permissions in any database via SQL migrations, `DatabaseSeeder`s, CLI commands (`php artisan`, `tinker`, `assignRole`, `syncRoles`, `givePermissionTo`, `attachRole`, Go/Python CLI), ORM hooks, or raw SQL (`UPDATE users/citizens/admins`, `INSERT INTO model_has_roles/role_user/model_has_permissions/admins`); read-only `401`/`403` authorization guards and isolated `tests/` mocks remain permitted.",
+        "PRIV-03: Permanently prohibits bots (`BOT-1001`), AI agents, CI workflows, and MCP tools from generating, executing, or approving any DB/CLI account or role mutation command, locking identity/RBAC tables and admin guards out of autonomous modification.",
+        "PRIV-04: Every `PRIV-01..03` violation enforces an immediate `ZERO_OVERRIDE` VETO and dispatches a deduplicated P0 Cyber-Security alert via `BaleRouterRPC` to Bale channel `5598386950` (`امنیت سایبری و دروازه امنیتی`) mentioning `[مدیریت گیت](uid:1296860573)`."
+      ],
+      "verification_hooks": [
+        "ci-actions/scripts/privilege_escalation_gate.py",
+        "ci-actions/.github/workflows/reusable-security-gate.yml",
+        "ci-actions/.github/workflows/reusable-ai-spec-gate.yml",
+        "ci-actions/scripts/arbitration_quorum_gate.py",
+        "task-hub/worker/src/privilege-escalation-guard.js",
+        "task-hub/worker/src/arbitration-council.js"
+      ],
+      "references": [
+        "https://github.com/WORLD-OF-METARANG/ci-actions/blob/main/scripts/privilege_escalation_gate.py",
+        "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/worker/src/privilege-escalation-guard.js",
+        "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/worker/src/arbitration-council.js"
+      ]
     }
   ],
   "arbiter_rule_registry": [
@@ -671,6 +701,38 @@
       "outcome_type": "veto",
       "description_en": "Mandatory Node `vm` `SpreadsheetApp` Simulator Gate: every `.gs` or sheet-contract edit MUST be verified by a passing Node `vm` `SpreadsheetApp` simulator test suite.",
       "description_fa": "الزام شبیه‌ساز `SpreadsheetApp` در Node `vm`: هرگونه ویرایش فایل‌های `.gs` یا قرارداد شیت نیازمند پاس شدن تست شبیه‌ساز `SpreadsheetApp` است."
+    },
+    {
+      "rule_code": "PRIV-01",
+      "law_id": "GOV-PRIV-13",
+      "arbiter": "arbiter:ci-actions",
+      "outcome_type": "veto",
+      "description_en": "Prohibits adding/granting `super_admin`/`super-admin`/`supper_admin`/`admin`/`root`/`owner`/`system_admin`/`panel_admin` panel privileges, JWT/OAuth admin claim injections, or hardcoded `HM-*`/email/user-ID privilege bypasses across `admin-panel` and all ecosystem panels (enforced in parity by `arbiter:ci-actions` and `arbiter:task-hub`).",
+      "description_fa": "ممنوعیت افزودن یا اعطای دسترسی `super_admin`/`admin`/`root`/`system_admin`، تزریق Claim ادمین در JWT/OAuth یا دور زدن مجوز با `HM-*`/ایمیل/شناسه هاردکدشده در `admin-panel` و تمامی پنل‌های متارنگ (اجرای هم‌تراز توسط `arbiter:ci-actions` و `arbiter:task-hub`)."
+    },
+    {
+      "rule_code": "PRIV-02",
+      "law_id": "GOV-PRIV-13",
+      "arbiter": "arbiter:ci-actions",
+      "outcome_type": "veto",
+      "description_en": "Prohibits modifying user or citizen (`HM-*`) accounts or attaching roles/permissions in any database via SQL migrations, seeders (`DatabaseSeeder`), CLI commands (`php artisan`, `tinker`, `assignRole`, `syncRoles`, `givePermissionTo`, Go/Python CLI), ORM hooks, or raw SQL (`UPDATE users/citizens`, `INSERT INTO model_has_roles/role_user/admins/permissions`); read-only `401`/`403` authorization guards and isolated `tests/` mocks remain valid (enforced in parity by `arbiter:ci-actions` and `arbiter:task-hub`).",
+      "description_fa": "ممنوعیت تغییر حساب‌های کاربری یا شهروندی (`HM-*`) یا اتصال نقش/مجوز در دیتابیس از طریق مایگریشن SQL، سیدر (`DatabaseSeeder`)، دستورات CLI (`php artisan`، `tinker`، `assignRole`، `syncRoles`، `givePermissionTo`)، هوک ORM یا SQL خام؛ گاردهای فقط‌خواندنی `401`/`403` و موک‌های ایزوله `tests/` مجازند (اجرای هم‌تراز توسط `arbiter:ci-actions` و `arbiter:task-hub`)."
+    },
+    {
+      "rule_code": "PRIV-03",
+      "law_id": "GOV-PRIV-13",
+      "arbiter": "arbiter:task-hub",
+      "outcome_type": "veto",
+      "description_en": "Prohibits bots (`BOT-1001`), AI agents, CI workflows, and MCP tools from executing any DB/CLI account or role mutation command, permanently locking identity/RBAC tables and admin guards out of autonomous modification.",
+      "description_fa": "ممنوعیت اجرای هرگونه دستور تغییر حساب یا نقش دیتابیسی/CLI توسط ربات‌ها (`BOT-1001`)، ایجنت‌های هوش مصنوعی، ورک‌فلوهای CI و ابزارهای MCP و قفل دائمی جداول هویت/RBAC و گاردهای ادمین در برابر تغییر خودکار."
+    },
+    {
+      "rule_code": "PRIV-04",
+      "law_id": "GOV-PRIV-13",
+      "arbiter": "arbiter:task-hub",
+      "outcome_type": "veto",
+      "description_en": "Mandates immediate `ZERO_OVERRIDE` block plus P0 Cyber-Security alert dispatch to Bale channel `5598386950` (`امنیت سایبری و دروازه امنیتی`) mentioning `[مدیریت گیت](uid:1296860573)` on any `PRIV-01..03` violation.",
+      "description_fa": "الزام مسدودسازی فوری `ZERO_OVERRIDE` به همراه ارسال هشدار P0 امنیت سایبری به کانال بله `5598386950` (`امنیت سایبری و دروازه امنیتی`) با منشن `[مدیریت گیت](uid:1296860573)` در صورت کشف هرگونه تخلف `PRIV-01..03`."
     }
   ]
 }
