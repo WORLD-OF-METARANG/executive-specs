@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0.0",
-  "constitution_version": "2.4.0",
-  "effective_date_utc": "2026-12-23T08:00:00Z",
+  "constitution_version": "2.5.0",
+  "effective_date_utc": "2026-12-23T09:00:00Z",
   "organization": "WORLD-OF-METARANG",
-  "task_uid": "MR-GOV-PRIV13-ARB-DEDUP-PR242",
+  "task_uid": "MR-AUTON-W2-GOV-DATA-14-AND-SECURITY-HARDENING",
   "repo_registry_source": {
     "repository": "WORLD-OF-METARANG/task-hub",
     "path": "schema/repo-registry.json",
@@ -379,6 +379,35 @@
         "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/worker/src/privilege-escalation-guard.js",
         "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/worker/src/arbitration-council.js"
       ]
+    },
+    {
+      "law_id": "GOV-DATA-14",
+      "title_en": "Sovereign Citizen Level, Digital Asset, Valuation, Content & Central Database Evolution Governance",
+      "title_fa": "حاکمیت مستقل بر سطوح شهروندی، دارایی‌های دیجیتال، ارزش‌گذاری، محتوا و تکامل دیتابیس مرکزی",
+      "severity": "CONSTITUTIONAL",
+      "enforcement_plane": "executive-specs + ci-actions + task-hub",
+      "enforcing_arbiters": ["arbiter:ci-actions", "arbiter:task-hub"],
+      "enforced_rule_codes": ["DATA-01", "DATA-02", "DATA-03", "DATA-04"],
+      "summary_en": "Binds every human specialist, contributor, CI workflow, and autonomous bot (`BOT-1001`, Antigravity, MCP tools, scripts) across all active repositories resolved dynamically from `task-hub/schema/repo-registry.json`: strictly prohibits granting or mutating citizen levels (`1..13`), points/score/XP/RGB, wallets, `PSC`/`PSD` token balances, VOD, parcels, ERC-721/ERC-1155 holdings, Merkle snapshots, or any digital asset through code, migrations, seeders, CLI commands, or bots; strictly prohibits mutating or deleting `admin-panel` asset valuation, pricing, treasury, or pool parameters and registered editorial/platform content; locks every destructive or data-mutating central database schema evolution behind a personal `APPROVED` GitHub PR review by the Chief Architect `hosseinqadiri` (`HM-2000001`) on the exact current `head_sha` containing `[ARCHITECT-DATA-APPROVED: HM-2000001]` (`HOLD: ARCHITECT_DATA_ARBITRATION_REQUIRED`, label `arbitration:architect-data-review`); and mandates a deterministic `<!-- METARANG-DATA-IMPACT-MANIFEST -->` for every PR touching SQL, migrations, seeders, ORM schema models, or central JSON ledgers. Non-destructive additive nullable/defaulted `ADD COLUMN` and `CREATE INDEX` remain permitted when `DATA-04` passes. Any `DATA-01`/`DATA-02` veto or `DATA-03` lock dispatches a Bale notification mentioning `[مدیریت گیت](uid:1296860573)`.",
+      "summary_fa": "تمامی متخصصان انسانی، مشارکت‌کنندگان، ورک‌فلوهای CI و ربات‌های خودکار (`BOT-1001`، آنتی‌گراویتی، ابزارهای MCP و اسکریپت‌ها) در کل مخازن فعال رجیستری (`task-hub/schema/repo-registry.json`) مشمول این قانون عالی هستند: اعطا یا تغییر سطح شهروندی (`1..13`)، امتیاز/XP/RGB، کیف پول، موجودی توکن `PSC`/`PSD`، VOD، پارسل، دارایی‌های ERC-721/ERC-1155، اسنپ‌شات مرکل یا هر دارایی دیجیتال از طریق کد، مایگریشن، سیدر، دستورات CLI یا ربات‌ها مطلقاً ممنوع است؛ تغییر یا حذف پارامترهای ارزش‌گذاری، قیمت‌گذاری، خزانه و استخر دارایی در `admin-panel` و محتوای ثبت‌شده تحریریه/پلتفرم ممنوع است؛ هرگونه تکامل مخرب یا تغییردهنده داده در دیتابیس مرکزی تا ثبت بازبینی `APPROVED` شخصی معمار ارشد `hosseinqadiri` (`HM-2000001`) روی `head_sha` جاری حاوی `[ARCHITECT-DATA-APPROVED: HM-2000001]` قفل می‌شود (`HOLD: ARCHITECT_DATA_ARBITRATION_REQUIRED`، برچسب `arbitration:architect-data-review`)؛ و هر PR که SQL، مایگریشن، سیدر، مدل‌های اسکیمای ORM یا لجرهای JSON مرکزی را لمس کند ملزم به درج مانیفست قطعی `<!-- METARANG-DATA-IMPACT-MANIFEST -->` است. افزودن ستون غیرمخرب nullable/دارای مقدار پیش‌فرض (`ADD COLUMN`) و `CREATE INDEX` در صورت پاس شدن `DATA-04` مجاز است. هر وتوی `DATA-01`/`DATA-02` یا قفل `DATA-03` موجب ارسال اعلان بله با منشن `[مدیریت گیت](uid:1296860573)` می‌شود.",
+      "invariants": [
+        "DATA-01: Hard VETO on granting or mutating citizen levels (`1..13`), points/score/XP/RGB, wallets, `PSC`/`PSD` token balances, VOD, parcels, ERC-721/ERC-1155 holdings, Merkle snapshots, or any digital-asset grant/mutation in application code, SQL migrations, seeders, CLI commands, ORM hooks, or bots; isolated `tests/` mocks remain permitted.",
+        "DATA-02: Hard VETO on mutating or deleting `admin-panel` asset valuation, pricing, treasury, or pool parameters, or registered editorial/platform content (news, articles, events, FAQHub posts, 3D shop catalog/categories, map parcel records, citizen bios) via code, migrations, seeders, CLI commands, or bots.",
+        "DATA-03: `CREATE TABLE`, `DROP TABLE`/`RENAME TABLE`, column drops or destructive `ALTER`s, row `DELETE`/`TRUNCATE`, and data-mutating `INSERT`/`UPDATE` in migrations, seeders, or hooks are held at `HOLD: ARCHITECT_DATA_ARBITRATION_REQUIRED` (label `arbitration:architect-data-review`) until a GitHub PR review with state `APPROVED` authored personally by `hosseinqadiri` (`HM-2000001`) on the exact current `head_sha` containing `[ARCHITECT-DATA-APPROVED: HM-2000001]` exists; bot `APPROVE` and auto-merge are suppressed even on staging branches. Non-destructive additive nullable/defaulted `ADD COLUMN` and `CREATE INDEX` are permitted when `DATA-04` passes.",
+        "DATA-04: Every PR touching SQL, migrations, seeders, ORM schema models, or central JSON ledgers MUST embed a deterministic `<!-- METARANG-DATA-IMPACT-MANIFEST -->` declaring `tables_added`, `tables_removed_or_renamed`, `columns_added_additive`, `columns_dropped_or_altered`, `central_rows_inserted_updated_deleted`, `rollback_reversibility`, `data_impact_digest`; any `DATA-01`/`DATA-02` veto or `DATA-03` lock dispatches a deduplicated Bale notification via `BaleRouterRPC` mentioning `[مدیریت گیت](uid:1296860573)`."
+      ],
+      "verification_hooks": [
+        "ci-actions/scripts/data_sovereignty_gate.py",
+        "ci-actions/.github/workflows/reusable-security-gate.yml",
+        "ci-actions/scripts/arbitration_quorum_gate.py",
+        "task-hub/worker/src/data-sovereignty-guard.js",
+        "task-hub/worker/src/arbitration-council.js"
+      ],
+      "references": [
+        "https://github.com/WORLD-OF-METARANG/ci-actions/blob/main/scripts/data_sovereignty_gate.py",
+        "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/worker/src/data-sovereignty-guard.js",
+        "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/worker/src/arbitration-council.js"
+      ]
     }
   ],
   "arbiter_rule_registry": [
@@ -733,6 +762,48 @@
       "outcome_type": "veto",
       "description_en": "Mandates immediate `ZERO_OVERRIDE` block plus P0 Cyber-Security alert dispatch to Bale channel `5598386950` (`امنیت سایبری و دروازه امنیتی`) mentioning `[مدیریت گیت](uid:1296860573)` on any `PRIV-01..03` violation.",
       "description_fa": "الزام مسدودسازی فوری `ZERO_OVERRIDE` به همراه ارسال هشدار P0 امنیت سایبری به کانال بله `5598386950` (`امنیت سایبری و دروازه امنیتی`) با منشن `[مدیریت گیت](uid:1296860573)` در صورت کشف هرگونه تخلف `PRIV-01..03`."
+    },
+    {
+      "rule_code": "DATA-01",
+      "law_id": "GOV-DATA-14",
+      "arbiter": "arbiter:ci-actions",
+      "outcome_type": "veto",
+      "description_en": "Hard VETO on citizen-level (`1..13`), points/score/XP/RGB, wallet, `PSC`/`PSD` token, VOD, parcel, ERC-721/ERC-1155, Merkle snapshot, or any digital-asset grant/mutation in code, migrations, seeders, CLI commands, or bots (enforced in parity by `arbiter:ci-actions` and `arbiter:task-hub`).",
+      "description_fa": "وتوی قطعی هرگونه اعطا یا تغییر سطح شهروندی (`1..13`)، امتیاز/XP/RGB، کیف پول، توکن `PSC`/`PSD`، VOD، پارسل، ERC-721/ERC-1155، اسنپ‌شات مرکل یا هر دارایی دیجیتال در کد، مایگریشن، سیدر، دستورات CLI یا ربات‌ها (اجرای هم‌تراز توسط `arbiter:ci-actions` و `arbiter:task-hub`)."
+    },
+    {
+      "rule_code": "DATA-02",
+      "law_id": "GOV-DATA-14",
+      "arbiter": "arbiter:ci-actions",
+      "outcome_type": "veto",
+      "description_en": "Hard VETO on mutating or deleting `admin-panel` asset valuation/pricing/treasury/pool parameters or registered editorial/platform content (news, articles, events, FAQHub posts, 3D shop catalog/categories, map parcel records, citizen bios) (enforced in parity by `arbiter:ci-actions` and `arbiter:task-hub`).",
+      "description_fa": "وتوی قطعی تغییر یا حذف پارامترهای ارزش‌گذاری/قیمت‌گذاری/خزانه/استخر دارایی در `admin-panel` یا محتوای ثبت‌شده تحریریه/پلتفرم (اخبار، مقالات، رویدادها، پست‌های FAQHub، کاتالوگ/دسته‌بندی فروشگاه سه‌بعدی، رکوردهای پارسل نقشه، بیوگرافی شهروندان) (اجرای هم‌تراز توسط `arbiter:ci-actions` و `arbiter:task-hub`)."
+    },
+    {
+      "rule_code": "DATA-03",
+      "law_id": "GOV-DATA-14",
+      "arbiter": "arbiter:task-hub",
+      "outcome_type": "veto",
+      "description_en": "Holds `CREATE TABLE`, `DROP`/`RENAME TABLE`, column drops/destructive `ALTER`s, row `DELETE`/`TRUNCATE`, and data-mutating `INSERT`/`UPDATE` in migrations/seeders/hooks at `HOLD: ARCHITECT_DATA_ARBITRATION_REQUIRED` (label `arbitration:architect-data-review`) until an `APPROVED` GitHub PR review authored personally by `hosseinqadiri` (`HM-2000001`) on the exact current `head_sha` contains `[ARCHITECT-DATA-APPROVED: HM-2000001]`; bot `APPROVE`/auto-merge suppressed even on staging; additive nullable/defaulted `ADD COLUMN` and `CREATE INDEX` permitted when `DATA-04` passes (enforced in parity by `arbiter:ci-actions` and `arbiter:task-hub`).",
+      "description_fa": "قفل `HOLD: ARCHITECT_DATA_ARBITRATION_REQUIRED` (برچسب `arbitration:architect-data-review`) روی `CREATE TABLE`، `DROP`/`RENAME TABLE`، حذف ستون/`ALTER` مخرب، `DELETE`/`TRUNCATE` ردیف‌ها و `INSERT`/`UPDATE` تغییردهنده داده در مایگریشن/سیدر/هوک تا ثبت بازبینی `APPROVED` شخصی `hosseinqadiri` (`HM-2000001`) روی `head_sha` جاری حاوی `[ARCHITECT-DATA-APPROVED: HM-2000001]`؛ تأیید رباتی و ادغام خودکار حتی در استیجینگ غیرفعال است؛ `ADD COLUMN` افزایشی nullable/دارای پیش‌فرض و `CREATE INDEX` با پاس شدن `DATA-04` مجاز است (اجرای هم‌تراز توسط `arbiter:ci-actions` و `arbiter:task-hub`)."
+    },
+    {
+      "rule_code": "DATA-04",
+      "law_id": "GOV-DATA-14",
+      "arbiter": "arbiter:task-hub",
+      "outcome_type": "veto",
+      "description_en": "Requires a deterministic `<!-- METARANG-DATA-IMPACT-MANIFEST -->` (`tables_added`, `tables_removed_or_renamed`, `columns_added_additive`, `columns_dropped_or_altered`, `central_rows_inserted_updated_deleted`, `rollback_reversibility`, `data_impact_digest`) for every PR touching SQL, migrations, seeders, ORM schema models, or central JSON ledgers, and dispatches a Bale notification mentioning `[مدیریت گیت](uid:1296860573)` whenever a `DATA-01`/`DATA-02` veto or `DATA-03` lock triggers (enforced in parity by `arbiter:ci-actions` and `arbiter:task-hub`).",
+      "description_fa": "الزام درج مانیفست قطعی `<!-- METARANG-DATA-IMPACT-MANIFEST -->` (`tables_added`, `tables_removed_or_renamed`, `columns_added_additive`, `columns_dropped_or_altered`, `central_rows_inserted_updated_deleted`, `rollback_reversibility`, `data_impact_digest`) در هر PR که SQL، مایگریشن، سیدر، مدل اسکیمای ORM یا لجرهای JSON مرکزی را لمس کند و ارسال اعلان بله با منشن `[مدیریت گیت](uid:1296860573)` هنگام وتوی `DATA-01`/`DATA-02` یا قفل `DATA-03` (اجرای هم‌تراز توسط `arbiter:ci-actions` و `arbiter:task-hub`)."
+    }
+  ],
+  "reserved_laws": [
+    {
+      "law_id": "GOV-AUTONOMY-15",
+      "status": "RESERVED",
+      "target_wave": "Wave 3",
+      "reserved_by_task_uid": "MR-AUTON-W2-GOV-DATA-14-AND-SECURITY-HARDENING",
+      "note_en": "Law slot reserved for Wave 3 autonomy governance; NOT ratified and carries no enforced rule codes until a future constitutional amendment.",
+      "note_fa": "جایگاه قانون برای حاکمیت خودمختاری موج سوم رزرو شده است؛ تا اصلاحیه آتی قانون اساسی تصویب‌نشده و فاقد کد داوری اجرایی است."
     }
   ]
 }
