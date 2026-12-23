@@ -30,6 +30,7 @@ EXPECTED_LAW_IDS = [
     "GOV-RCA-12",
     "GOV-PRIV-13",
     "GOV-DATA-14",
+    "GOV-AUTONOMY-15",
 ]
 
 REQUIRED_RULE_CODES = {
@@ -43,9 +44,11 @@ REQUIRED_RULE_CODES = {
     "AE-MOD-01", "AE-HC-02", "AE-ISO-03", "AE-SIM-04",
     "PRIV-01", "PRIV-02", "PRIV-03", "PRIV-04",
     "DATA-01", "DATA-02", "DATA-03", "DATA-04",
+    "AUTON-01", "AUTON-02", "AUTON-03", "AUTON-04", "AUTON-05", "AUTON-06",
 }
 
 DATA_RULE_CODES = ["DATA-01", "DATA-02", "DATA-03", "DATA-04"]
+AUTON_RULE_CODES = ["AUTON-01", "AUTON-02", "AUTON-03", "AUTON-04", "AUTON-05", "AUTON-06"]
 
 EXPECTED_BUCKET2_IDS = [f"B2-{i:02d}" for i in range(1, 13)]
 
@@ -56,23 +59,23 @@ class TestLivingGovernanceConstitution(unittest.TestCase):
             self.assertTrue(fp.is_file(), f"Missing required file: {fp}")
             self.assertNotIn(b"\r\n", fp.read_bytes(), f"CRLF forbidden in {fp}")
 
-    def test_constitution_contains_all_fourteen_laws_and_forty_eight_rule_codes(self):
+    def test_constitution_contains_all_fifteen_laws_and_fifty_four_rule_codes(self):
         doc = json.loads(CONST_JSON.read_text(encoding="utf-8"))
         schema = json.loads(CONST_SCHEMA.read_text(encoding="utf-8"))
 
-        self.assertEqual(doc["constitution_version"], "2.5.0")
-        self.assertEqual(doc["task_uid"], "MR-AUTON-W2-GOV-DATA-14-AND-SECURITY-HARDENING")
+        self.assertEqual(doc["constitution_version"], "2.6.0")
+        self.assertEqual(doc["task_uid"], "MR-AUTON-W3A-BOT1001-CONTROL-PLANE-AND-PR265-INSPECT")
         self.assertEqual(set(doc) - set(schema["properties"]), set(), "Unknown top-level keys")
         for req_key in schema["required"]:
             self.assertIn(req_key, doc, f"Missing required top-level key: {req_key}")
 
         law_ids = [law["law_id"] for law in doc["laws"]]
         self.assertEqual(law_ids, EXPECTED_LAW_IDS)
-        self.assertEqual(len(law_ids), 14)
+        self.assertEqual(len(law_ids), 15)
 
         rule_codes = {r["rule_code"] for r in doc["arbiter_rule_registry"]}
-        self.assertEqual(len(doc["arbiter_rule_registry"]), 48)
-        self.assertEqual(len(rule_codes), 48, "Arbiter rule codes must be distinct")
+        self.assertEqual(len(doc["arbiter_rule_registry"]), 54)
+        self.assertEqual(len(rule_codes), 54, "Arbiter rule codes must be distinct")
         missing = REQUIRED_RULE_CODES - rule_codes
         self.assertEqual(missing, set(), f"Missing arbiter rule codes: {missing}")
 
@@ -150,20 +153,33 @@ class TestLivingGovernanceConstitution(unittest.TestCase):
             self.assertIn(field, data04)
         self.assertIn("1296860573", data04)
 
-    def test_gov_autonomy_15_reserved_but_not_ratified(self):
+    def test_gov_autonomy_15_ratified_invariants(self):
         doc = json.loads(CONST_JSON.read_text(encoding="utf-8"))
-        reserved = {slot["law_id"]: slot for slot in doc.get("reserved_laws", [])}
-        self.assertIn("GOV-AUTONOMY-15", reserved)
-        self.assertEqual(reserved["GOV-AUTONOMY-15"]["status"], "RESERVED")
-        self.assertNotIn("GOV-AUTONOMY-15", [law["law_id"] for law in doc["laws"]])
-        self.assertNotIn("GOV-AUTONOMY-15", {r["law_id"] for r in doc["arbiter_rule_registry"]})
+        self.assertEqual(doc.get("reserved_laws", []), [])
+        laws_by_id = {law["law_id"]: law for law in doc["laws"]}
+        auton_law = laws_by_id["GOV-AUTONOMY-15"]
+        self.assertEqual(auton_law["severity"], "CONSTITUTIONAL")
+        self.assertEqual(auton_law["enforced_rule_codes"], AUTON_RULE_CODES)
+        self.assertEqual(sorted(auton_law["enforcing_arbiters"]), ["arbiter:ci-actions", "arbiter:task-hub"])
+        self.assertEqual(len(auton_law["invariants"]), 6)
+
+        rules_by_code = {r["rule_code"]: r for r in doc["arbiter_rule_registry"]}
+        for code in AUTON_RULE_CODES:
+            rule = rules_by_code[code]
+            self.assertEqual(rule["law_id"], "GOV-AUTONOMY-15")
+            self.assertEqual(rule["outcome_type"], "veto")
+        self.assertIn("6357994", rules_by_code["AUTON-01"]["description_en"])
+        self.assertIn("64%", rules_by_code["AUTON-04"]["description_en"])
+        self.assertIn("36%", rules_by_code["AUTON-04"]["description_en"])
+        self.assertIn("UNANSWERED_HUMAN_REVIEW_COMMENT", rules_by_code["AUTON-06"]["description_en"])
+        self.assertIn("[ARCHITECT-INFRA-COMPLETED: HM-2000001]", rules_by_code["AUTON-06"]["description_en"])
 
     def test_constitution_md_digest_matches_canonical_sha256(self):
         doc = json.loads(CONST_JSON.read_text(encoding="utf-8"))
         payload = json.dumps(doc, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
         digest = hashlib.sha256(payload).hexdigest()
         md = CONST_MD.read_text(encoding="utf-8")
-        self.assertTrue(md.startswith(f"<!-- METARANG-CONSTITUTION-REV 2.5.0 sha256:{digest[:16]} -->"))
+        self.assertTrue(md.startswith(f"<!-- METARANG-CONSTITUTION-REV 2.6.0 sha256:{digest[:16]} -->"))
         self.assertIn(f"**Digest SHA-256:** `{digest}`", md)
         self.assertIn("GOV-DATA-14", md)
         self.assertIn("GOV-AUTONOMY-15", md)
