@@ -26,6 +26,7 @@ EXPECTED_LAW_IDS = [
     "GOV-ALGO-10",
     "GOV-STAGE-11",
     "GOV-RCA-12",
+    "GOV-PRIV-13",
 ]
 
 REQUIRED_RULE_CODES = {
@@ -37,6 +38,7 @@ REQUIRED_RULE_CODES = {
     "CONS-01", "LOCKSTEP_READY", "CONS-PASS",
     "RCA-INV-01", "RCA-INV-02", "RCA-INV-03", "RCA-INV-04", "RCA-INV-05",
     "AE-MOD-01", "AE-HC-02", "AE-ISO-03", "AE-SIM-04",
+    "PRIV-01", "PRIV-02", "PRIV-03", "PRIV-04",
 }
 
 EXPECTED_BUCKET2_IDS = [f"B2-{i:02d}" for i in range(1, 13)]
@@ -48,18 +50,20 @@ class TestLivingGovernanceConstitution(unittest.TestCase):
             self.assertTrue(fp.is_file(), f"Missing required file: {fp}")
             self.assertNotIn(b"\r\n", fp.read_bytes(), f"CRLF forbidden in {fp}")
 
-    def test_constitution_contains_all_twelve_laws_and_rule_codes(self):
+    def test_constitution_contains_all_thirteen_laws_and_forty_four_rule_codes(self):
         doc = json.loads(CONST_JSON.read_text(encoding="utf-8"))
         schema = json.loads(CONST_SCHEMA.read_text(encoding="utf-8"))
 
-        self.assertEqual(doc["constitution_version"], "2.3.0")
+        self.assertEqual(doc["constitution_version"], "2.4.0")
         for req_key in schema["required"]:
             self.assertIn(req_key, doc, f"Missing required top-level key: {req_key}")
 
         law_ids = [law["law_id"] for law in doc["laws"]]
         self.assertEqual(law_ids, EXPECTED_LAW_IDS)
+        self.assertEqual(len(law_ids), 13)
 
         rule_codes = {r["rule_code"] for r in doc["arbiter_rule_registry"]}
+        self.assertEqual(len(doc["arbiter_rule_registry"]), 44)
         missing = REQUIRED_RULE_CODES - rule_codes
         self.assertEqual(missing, set(), f"Missing arbiter rule codes: {missing}")
 
@@ -70,6 +74,23 @@ class TestLivingGovernanceConstitution(unittest.TestCase):
             "executive-specs/constitution/ratified-domain-parameters.json",
             doc["preflight_contract"]["required_sources"],
         )
+
+    def test_gov_priv_13_anti_escalation_invariants(self):
+        doc = json.loads(CONST_JSON.read_text(encoding="utf-8"))
+        laws_by_id = {law["law_id"]: law for law in doc["laws"]}
+        priv_law = laws_by_id["GOV-PRIV-13"]
+        self.assertEqual(priv_law["severity"], "CONSTITUTIONAL")
+        self.assertEqual(priv_law["enforced_rule_codes"], ["PRIV-01", "PRIV-02", "PRIV-03", "PRIV-04"])
+        self.assertIn("arbiter:ci-actions", priv_law["enforcing_arbiters"])
+        self.assertIn("arbiter:task-hub", priv_law["enforcing_arbiters"])
+
+        rules_by_code = {r["rule_code"]: r for r in doc["arbiter_rule_registry"]}
+        for code in ("PRIV-01", "PRIV-02", "PRIV-03", "PRIV-04"):
+            self.assertEqual(rules_by_code[code]["law_id"], "GOV-PRIV-13")
+            self.assertEqual(rules_by_code[code]["outcome_type"], "veto")
+        self.assertIn("5598386950", rules_by_code["PRIV-04"]["description_en"])
+        self.assertIn("1296860573", rules_by_code["PRIV-04"]["description_en"])
+        self.assertIn("ZERO_OVERRIDE", rules_by_code["PRIV-04"]["description_en"])
 
     def test_ratified_domain_parameters_b2_01_to_b2_12(self):
         doc = json.loads(PARAMS_JSON.read_text(encoding="utf-8"))
