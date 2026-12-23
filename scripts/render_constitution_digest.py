@@ -97,6 +97,21 @@ def render_digest(doc: dict) -> str:
             f"| `{rule['rule_code']}` | `{rule['law_id']}` | `{rule['arbiter']}` | `{rule['outcome_type']}` | {rule['description_en']} | {rule['description_fa']} |"
         )
     lines.append("")
+    reserved = doc.get("reserved_laws") or []
+    if reserved:
+        lines.extend([
+            "---",
+            "",
+            "## 4. Reserved Law Slots — NOT Ratified (جایگاه‌های رزروشده قانون — تصویب‌نشده)",
+            "",
+            "| Law ID | Status | Target Wave | Reserved By | Note (EN) | توضیح (فارسی) |",
+            "| :--- | :---: | :--- | :--- | :--- | :--- |",
+        ])
+        for slot in reserved:
+            lines.append(
+                f"| `{slot['law_id']}` | `{slot['status']}` | {slot['target_wave']} | `{slot['reserved_by_task_uid']}` | {slot['note_en']} | {slot['note_fa']} |"
+            )
+        lines.append("")
     return "\n".join(lines)
 
 

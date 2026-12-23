@@ -11,7 +11,7 @@
   "properties": {
     "epic_uid": {
       "type": "string",
-      "pattern": "^EP-[0-9]{2,}$"
+      "pattern": "^(EP|MR)-[A-Z0-9-]{2,}$"
     },
     "adr_id": {
       "type": "string",
@@ -37,7 +37,8 @@
             "minimum": 1
           },
           "task_uid": {
-            "type": "string"
+            "type": "string",
+            "pattern": "^(EP|MR)-[A-Z0-9-]{2,}$"
           },
           "target_repo": {
             "type": "string"

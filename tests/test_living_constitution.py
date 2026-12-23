@@ -1,3 +1,4 @@
+import hashlib
 import json
 import pathlib
 import re
@@ -12,6 +13,7 @@ CONST_MD = REPO_ROOT / "constitution" / "CONSTITUTION.md"
 PARAMS_JSON = REPO_ROOT / "constitution" / "ratified-domain-parameters.json"
 PARAMS_SCHEMA = REPO_ROOT / "constitution" / "ratified-domain-parameters.schema.json"
 GEMINI_MD = REPO_ROOT / "GEMINI.md"
+REFACTOR_SCHEMA = REPO_ROOT / "playbooks" / "refactor-protocol.schema.json"
 
 EXPECTED_LAW_IDS = [
     "GOV-ISSUE-01",
@@ -27,6 +29,7 @@ EXPECTED_LAW_IDS = [
     "GOV-STAGE-11",
     "GOV-RCA-12",
     "GOV-PRIV-13",
+    "GOV-DATA-14",
 ]
 
 REQUIRED_RULE_CODES = {
@@ -39,31 +42,37 @@ REQUIRED_RULE_CODES = {
     "RCA-INV-01", "RCA-INV-02", "RCA-INV-03", "RCA-INV-04", "RCA-INV-05",
     "AE-MOD-01", "AE-HC-02", "AE-ISO-03", "AE-SIM-04",
     "PRIV-01", "PRIV-02", "PRIV-03", "PRIV-04",
+    "DATA-01", "DATA-02", "DATA-03", "DATA-04",
 }
+
+DATA_RULE_CODES = ["DATA-01", "DATA-02", "DATA-03", "DATA-04"]
 
 EXPECTED_BUCKET2_IDS = [f"B2-{i:02d}" for i in range(1, 13)]
 
 
 class TestLivingGovernanceConstitution(unittest.TestCase):
     def test_files_exist_and_use_lf_line_endings(self):
-        for fp in (CONST_JSON, CONST_SCHEMA, CONST_MD, PARAMS_JSON, PARAMS_SCHEMA, GEMINI_MD):
+        for fp in (CONST_JSON, CONST_SCHEMA, CONST_MD, PARAMS_JSON, PARAMS_SCHEMA, GEMINI_MD, REFACTOR_SCHEMA):
             self.assertTrue(fp.is_file(), f"Missing required file: {fp}")
             self.assertNotIn(b"\r\n", fp.read_bytes(), f"CRLF forbidden in {fp}")
 
-    def test_constitution_contains_all_thirteen_laws_and_forty_four_rule_codes(self):
+    def test_constitution_contains_all_fourteen_laws_and_forty_eight_rule_codes(self):
         doc = json.loads(CONST_JSON.read_text(encoding="utf-8"))
         schema = json.loads(CONST_SCHEMA.read_text(encoding="utf-8"))
 
-        self.assertEqual(doc["constitution_version"], "2.4.0")
+        self.assertEqual(doc["constitution_version"], "2.5.0")
+        self.assertEqual(doc["task_uid"], "MR-AUTON-W2-GOV-DATA-14-AND-SECURITY-HARDENING")
+        self.assertEqual(set(doc) - set(schema["properties"]), set(), "Unknown top-level keys")
         for req_key in schema["required"]:
             self.assertIn(req_key, doc, f"Missing required top-level key: {req_key}")
 
         law_ids = [law["law_id"] for law in doc["laws"]]
         self.assertEqual(law_ids, EXPECTED_LAW_IDS)
-        self.assertEqual(len(law_ids), 13)
+        self.assertEqual(len(law_ids), 14)
 
         rule_codes = {r["rule_code"] for r in doc["arbiter_rule_registry"]}
-        self.assertEqual(len(doc["arbiter_rule_registry"]), 44)
+        self.assertEqual(len(doc["arbiter_rule_registry"]), 48)
+        self.assertEqual(len(rule_codes), 48, "Arbiter rule codes must be distinct")
         missing = REQUIRED_RULE_CODES - rule_codes
         self.assertEqual(missing, set(), f"Missing arbiter rule codes: {missing}")
 
@@ -91,6 +100,90 @@ class TestLivingGovernanceConstitution(unittest.TestCase):
         self.assertIn("5598386950", rules_by_code["PRIV-04"]["description_en"])
         self.assertIn("1296860573", rules_by_code["PRIV-04"]["description_en"])
         self.assertIn("ZERO_OVERRIDE", rules_by_code["PRIV-04"]["description_en"])
+
+    def test_gov_data_14_data_sovereignty_invariants(self):
+        doc = json.loads(CONST_JSON.read_text(encoding="utf-8"))
+        laws_by_id = {law["law_id"]: law for law in doc["laws"]}
+        data_law = laws_by_id["GOV-DATA-14"]
+        self.assertEqual(
+            data_law["title_en"],
+            "Sovereign Citizen Level, Digital Asset, Valuation, Content & Central Database Evolution Governance",
+        )
+        self.assertEqual(data_law["severity"], "CONSTITUTIONAL")
+        self.assertEqual(data_law["enforced_rule_codes"], DATA_RULE_CODES)
+        self.assertEqual(sorted(data_law["enforcing_arbiters"]), ["arbiter:ci-actions", "arbiter:task-hub"])
+        self.assertEqual(len(data_law["invariants"]), 4)
+
+        rules_by_code = {r["rule_code"]: r for r in doc["arbiter_rule_registry"]}
+        for code in DATA_RULE_CODES:
+            rule = rules_by_code[code]
+            self.assertEqual(rule["law_id"], "GOV-DATA-14")
+            self.assertEqual(rule["outcome_type"], "veto")
+            self.assertIn(rule["arbiter"], ("arbiter:ci-actions", "arbiter:task-hub"))
+            self.assertIn("arbiter:ci-actions", rule["description_en"])
+            self.assertIn("arbiter:task-hub", rule["description_en"])
+
+        data03 = rules_by_code["DATA-03"]["description_en"]
+        for token in (
+            "HOLD: ARCHITECT_DATA_ARBITRATION_REQUIRED",
+            "arbitration:architect-data-review",
+            "[ARCHITECT-DATA-APPROVED: HM-2000001]",
+            "hosseinqadiri",
+            "head_sha",
+            "APPROVED",
+            "ADD COLUMN",
+            "CREATE INDEX",
+        ):
+            self.assertIn(token, data03)
+
+        data04 = rules_by_code["DATA-04"]["description_en"]
+        self.assertIn("<!-- METARANG-DATA-IMPACT-MANIFEST -->", data04)
+        for field in (
+            "tables_added",
+            "tables_removed_or_renamed",
+            "columns_added_additive",
+            "columns_dropped_or_altered",
+            "central_rows_inserted_updated_deleted",
+            "rollback_reversibility",
+            "data_impact_digest",
+        ):
+            self.assertIn(field, data04)
+        self.assertIn("1296860573", data04)
+
+    def test_gov_autonomy_15_reserved_but_not_ratified(self):
+        doc = json.loads(CONST_JSON.read_text(encoding="utf-8"))
+        reserved = {slot["law_id"]: slot for slot in doc.get("reserved_laws", [])}
+        self.assertIn("GOV-AUTONOMY-15", reserved)
+        self.assertEqual(reserved["GOV-AUTONOMY-15"]["status"], "RESERVED")
+        self.assertNotIn("GOV-AUTONOMY-15", [law["law_id"] for law in doc["laws"]])
+        self.assertNotIn("GOV-AUTONOMY-15", {r["law_id"] for r in doc["arbiter_rule_registry"]})
+
+    def test_constitution_md_digest_matches_canonical_sha256(self):
+        doc = json.loads(CONST_JSON.read_text(encoding="utf-8"))
+        payload = json.dumps(doc, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+        digest = hashlib.sha256(payload).hexdigest()
+        md = CONST_MD.read_text(encoding="utf-8")
+        self.assertTrue(md.startswith(f"<!-- METARANG-CONSTITUTION-REV 2.5.0 sha256:{digest[:16]} -->"))
+        self.assertIn(f"**Digest SHA-256:** `{digest}`", md)
+        self.assertIn("GOV-DATA-14", md)
+        self.assertIn("GOV-AUTONOMY-15", md)
+
+    def test_refactor_protocol_schema_uid_patterns_follow_b2_07(self):
+        schema = json.loads(REFACTOR_SCHEMA.read_text(encoding="utf-8"))
+        params = json.loads(PARAMS_JSON.read_text(encoding="utf-8"))
+        b2_07 = next(p for p in params["parameters"] if p["param_id"] == "B2-07")["values"]["regex"]
+        epic_pat = schema["properties"]["epic_uid"]["pattern"]
+        task_pat = schema["properties"]["ordered_waves"]["items"]["properties"]["task_uid"]["pattern"]
+        self.assertEqual(epic_pat, task_pat)
+
+        valid = ("MR-AUTON-W2-GOV-DATA-14-AND-SECURITY-HARDENING", "EP-INFRA-00", "EP-README-SYNC-00", "EP-02")
+        invalid = ("", "EP-", "garbage", "ep-infra-00", "MR-lowercase", "XX-INFRA-00", "EP-INFRA-00\nX", " MR-A1")
+        for uid in valid:
+            self.assertRegex(uid, epic_pat)
+        for uid in invalid:
+            self.assertIsNone(re.search(epic_pat, uid), f"{uid!r} must be rejected")
+        for uid in ("EP-INFRA-00", "EP-README-SYNC-00", "EP-02"):
+            self.assertRegex(uid, b2_07, "Every B2-07-conformant epic must remain valid")
 
     def test_ratified_domain_parameters_b2_01_to_b2_12(self):
         doc = json.loads(PARAMS_JSON.read_text(encoding="utf-8"))
