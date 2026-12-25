@@ -31,6 +31,9 @@ EXPECTED_LAW_IDS = [
     "GOV-PRIV-13",
     "GOV-DATA-14",
     "GOV-AUTONOMY-15",
+    "GOV-BUGFIRST-16",
+    "GOV-TEAMS-17",
+    "GOV-MILESTONE-18",
 ]
 
 REQUIRED_RULE_CODES = {
@@ -45,6 +48,9 @@ REQUIRED_RULE_CODES = {
     "PRIV-01", "PRIV-02", "PRIV-03", "PRIV-04",
     "DATA-01", "DATA-02", "DATA-03", "DATA-04",
     "AUTON-01", "AUTON-02", "AUTON-03", "AUTON-04", "AUTON-05", "AUTON-06",
+    "BUG-01", "BUG-02", "BUG-03", "BUG-04",
+    "TEAM-01", "TEAM-02", "TEAM-03", "TEAM-04",
+    "MILE-01", "MILE-02", "MILE-03", "MILE-04",
 }
 
 DATA_RULE_CODES = ["DATA-01", "DATA-02", "DATA-03", "DATA-04"]
@@ -63,19 +69,19 @@ class TestLivingGovernanceConstitution(unittest.TestCase):
         doc = json.loads(CONST_JSON.read_text(encoding="utf-8"))
         schema = json.loads(CONST_SCHEMA.read_text(encoding="utf-8"))
 
-        self.assertEqual(doc["constitution_version"], "2.6.0")
-        self.assertEqual(doc["task_uid"], "MR-AUTON-W3A-BOT1001-CONTROL-PLANE-AND-PR265-INSPECT")
+        self.assertEqual(doc["constitution_version"], "2.9.0")
+        self.assertEqual(doc["task_uid"], "MR-AUTO-UNIFY-CONSTITUTION-V290")
         self.assertEqual(set(doc) - set(schema["properties"]), set(), "Unknown top-level keys")
         for req_key in schema["required"]:
             self.assertIn(req_key, doc, f"Missing required top-level key: {req_key}")
 
         law_ids = [law["law_id"] for law in doc["laws"]]
         self.assertEqual(law_ids, EXPECTED_LAW_IDS)
-        self.assertEqual(len(law_ids), 15)
+        self.assertEqual(len(law_ids), 18)
 
         rule_codes = {r["rule_code"] for r in doc["arbiter_rule_registry"]}
-        self.assertEqual(len(doc["arbiter_rule_registry"]), 54)
-        self.assertEqual(len(rule_codes), 54, "Arbiter rule codes must be distinct")
+        self.assertEqual(len(doc["arbiter_rule_registry"]), 66)
+        self.assertEqual(len(rule_codes), 66, "Arbiter rule codes must be distinct")
         missing = REQUIRED_RULE_CODES - rule_codes
         self.assertEqual(missing, set(), f"Missing arbiter rule codes: {missing}")
 
@@ -179,7 +185,7 @@ class TestLivingGovernanceConstitution(unittest.TestCase):
         payload = json.dumps(doc, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
         digest = hashlib.sha256(payload).hexdigest()
         md = CONST_MD.read_text(encoding="utf-8")
-        self.assertTrue(md.startswith(f"<!-- METARANG-CONSTITUTION-REV 2.6.0 sha256:{digest[:16]} -->"))
+        self.assertTrue(md.startswith(f"<!-- METARANG-CONSTITUTION-REV 2.9.0 sha256:{digest[:16]} -->"))
         self.assertIn(f"**Digest SHA-256:** `{digest}`", md)
         self.assertIn("GOV-DATA-14", md)
         self.assertIn("GOV-AUTONOMY-15", md)
