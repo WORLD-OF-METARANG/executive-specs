@@ -1,0 +1,29 @@
+{
+  "dna_schema_version": "2.1.0",
+  "organization": "WORLD-OF-METARANG",
+  "repo_id": "REPO-008",
+  "operational_alias_id": "REPO-035",
+  "repo_slug": "executive-specs",
+  "science_branch": "architecture-topology",
+  "deployment_plane": "AI-Governance-Specs",
+  "criticality_tier": "Tier-0-Constitutional",
+  "primary_stack": [
+    "JSON Schema 2020-12",
+    "Python 3.12",
+    "Markdown ADR/RFC",
+    "GitHub Actions"
+  ],
+  "atomic_lock_peers": [
+    "task-hub",
+    "ci-actions",
+    "audit-engine",
+    "repo-topology",
+    "code-graph",
+    "dao-governance",
+    "ai-mcp-server"
+  ],
+  "mandatory_verification_commands": [
+    "python3 scripts/render_constitution_digest.py --check",
+    "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v"
+  ]
+}

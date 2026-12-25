@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0.0",
-  "constitution_version": "2.6.0",
-  "effective_date_utc": "2026-12-23T12:30:00Z",
+  "constitution_version": "2.9.0",
+  "effective_date_utc": "2026-12-25T09:30:00Z",
   "organization": "WORLD-OF-METARANG",
-  "task_uid": "MR-AUTON-W3A-BOT1001-CONTROL-PLANE-AND-PR265-INSPECT",
+  "task_uid": "MR-AUTO-UNIFY-CONSTITUTION-V290",
   "repo_registry_source": {
     "repository": "WORLD-OF-METARANG/task-hub",
     "path": "schema/repo-registry.json",
@@ -45,8 +45,15 @@
       "title_fa": "ثبت پیش‌پرواز ایشو در task-hub و اتصال بومی زیر-ایشوها با برچسب‌های استاندارد",
       "severity": "CONSTITUTIONAL",
       "enforcement_plane": "task-hub + ci-actions",
-      "enforcing_arbiters": ["arbiter:task-hub"],
-      "enforced_rule_codes": ["TH-01", "TH-02", "TH-03", "TH-PASS"],
+      "enforcing_arbiters": [
+        "arbiter:task-hub"
+      ],
+      "enforced_rule_codes": [
+        "TH-01",
+        "TH-02",
+        "TH-03",
+        "TH-PASS"
+      ],
       "summary_en": "Every human or AI engineering change MUST register a Master Issue in WORLD-OF-METARANG/task-hub with canonical taxonomy labels before pushing code, attach native GitHub Sub-Issues for multi-repo deliveries, declare Task-UID and Citizen-ID in the PR body, and reference valid `Refs`/`Closes WORLD-OF-METARANG/<repo>#<N>` links. Authorized dependabot[bot] PRs auto-bind to `MR-MAINT-DEPS-<REPO>`.",
       "summary_fa": "هر تغییر مهندسی (انسانی یا هوش مصنوعی) باید پیش از پوش کد، یک ایشوی مادر در `WORLD-OF-METARANG/task-hub` با برچسب‌های تاکسونومی استاندارد ثبت کرده، زیر-ایشوهای مخازن مقصد را از طریق API بومی Sub-Issues متصل کند و `Task-UID`، `Citizen-ID` و ارجاع معتبر `Refs`/`Closes` را در متن PR درج نماید.",
       "invariants": [
@@ -71,8 +78,17 @@
       "title_fa": "جدول زمانی پیوست‌شونده و غیرقابل‌ویرایش دیدگاه‌های چندرباتی در PR",
       "severity": "CRITICAL",
       "enforcement_plane": "task-hub + ci-actions + github-bale-router",
-      "enforcing_arbiters": ["arbiter:ci-actions", "arbiter:task-hub"],
-      "enforced_rule_codes": ["CI-01", "CI-02", "CI-03", "CI-04", "CI-PASS"],
+      "enforcing_arbiters": [
+        "arbiter:ci-actions",
+        "arbiter:task-hub"
+      ],
+      "enforced_rule_codes": [
+        "CI-01",
+        "CI-02",
+        "CI-03",
+        "CI-04",
+        "CI-PASS"
+      ],
       "summary_en": "All governance bots (Arbitration Council, Security Gate, AI Spec Gate, Bale Router) MUST append new chronological comments on every distinct commit SHA and MUST perform zero `PATCH` edits on earlier comments. Idempotency deduplication is permitted strictly for same-SHA webhook redeliveries.",
       "summary_fa": "تمامی ربات‌های حاکمیتی باید برای هر Commit SHA جدید یک دیدگاه زمانی جدید (Append-Only) ثبت کنند و انجام هرگونه ویرایش `PATCH` روی دیدگاه‌های قبلی ممنوع است. حذف تکرار تنها برای ارسال مجدد وب‌هوک با SHA یکسان مجاز است.",
       "invariants": [
@@ -95,8 +111,16 @@
       "title_fa": "الزام تست رگرسیون خودکار در تمامی PRهای رفع باگ غیرمستندی",
       "severity": "CRITICAL",
       "enforcement_plane": "audit-engine + ci-actions + task-hub",
-      "enforcing_arbiters": ["arbiter:audit-engine"],
-      "enforced_rule_codes": ["AUD-01", "AUD-02", "AUD-03", "AUD-04", "AUD-PASS"],
+      "enforcing_arbiters": [
+        "arbiter:audit-engine"
+      ],
+      "enforced_rule_codes": [
+        "AUD-01",
+        "AUD-02",
+        "AUD-03",
+        "AUD-04",
+        "AUD-PASS"
+      ],
       "summary_en": "Every non-docs bugfix PR modifying runtime source code MUST include or update at least one automated regression test file (`*test*`, `*spec*`, `tests/**`, `__tests__/**`). Deleting automated test files, stripping >=40 net test lines without replacement rationale, or committing compiled `.pyc` artifacts triggers an immediate VETO from `arbiter:audit-engine`.",
       "summary_fa": "هر PR رفع باگ که کد اجرایی را تغییر می‌دهد باید دست‌کم یک فایل تست رگرسیون خودکار اضافه یا به‌روزرسانی کند. حذف فایل‌های تست، کاهش خالص بیش از ۴۰ خط تست بدون توجیه جایگزینی یا کامیت فایل‌های باینری `.pyc` موجب وتوی فوری `arbiter:audit-engine` می‌شود.",
       "invariants": [
@@ -120,8 +144,14 @@
       "title_fa": "صف اولویت‌دار قطعی TH-04 (تک‌اجاره‌دار) و بازگشایی خودکار پس از ادغام",
       "severity": "CRITICAL",
       "enforcement_plane": "task-hub + ci-actions",
-      "enforcing_arbiters": ["arbiter:task-hub"],
-      "enforced_rule_codes": ["TH-04", "TH-04-LEASE", "TH-04-QUEUED"],
+      "enforcing_arbiters": [
+        "arbiter:task-hub"
+      ],
+      "enforced_rule_codes": [
+        "TH-04",
+        "TH-04-LEASE",
+        "TH-04-QUEUED"
+      ],
       "summary_en": "When multiple open PRs in the same repository modify overlapping files, `TH-04` resolves precedence deterministically: exactly one PR holds `LEASE_HOLDER` (`TH-04-LEASE`) and all lower-priority overlapping PRs enter `TH-04-QUEUED` without symmetric deadlocks. When the lease-holder closes or merges, the governance worker automatically triggers branch update / `@dependabot rebase` and re-arbitrates queued followers.",
       "summary_fa": "در صورت هم‌پوشانی فایلی بین چند PR باز در یک مخزن، قاعده `TH-04` به‌صورت قطعی تنها یک PR را به‌عنوان `LEASE_HOLDER` برمی‌گزیند و سایر PRهای هم‌پوشان را بدون بن‌بست متقارن در صف `TH-04-QUEUED` قرار می‌دهد. پس از بسته یا ادغام شدن دارنده مجوز، صف به‌صورت خودکار باز و بازداوری می‌شود.",
       "invariants": [
@@ -144,8 +174,18 @@
       "title_fa": "داورهای قرارداد مخازن مصرف‌کننده و ادغام موازی هماهنگ (LOCKSTEP)",
       "severity": "CRITICAL",
       "enforcement_plane": "task-hub + ci-actions + repo-topology + code-graph",
-      "enforcing_arbiters": ["arbiter:repo-topology-code-graph", "arbiter:consumer:<repo>"],
-      "enforced_rule_codes": ["TOPO-01", "TOPO-02", "TOPO-PASS", "CONS-01", "LOCKSTEP_READY", "CONS-PASS"],
+      "enforcing_arbiters": [
+        "arbiter:repo-topology-code-graph",
+        "arbiter:consumer:<repo>"
+      ],
+      "enforced_rule_codes": [
+        "TOPO-01",
+        "TOPO-02",
+        "TOPO-PASS",
+        "CONS-01",
+        "LOCKSTEP_READY",
+        "CONS-PASS"
+      ],
       "summary_en": "Upstream provider PRs changing REST routes, DTO schemas, `.proto` contracts, Solidity ABIs, SDK exports, or Auth/CORS/CSP policies invoke virtual downstream consumer arbiters (`arbiter:consumer:<repo>`). Breaking changes without backward-compatible adapters trigger `CONS-01` VETO and idempotently spawn `[MR-SYNC-<UPSTREAM>-TO-<CONSUMER>-PR<N>]` issues linked by `LOCKSTEP-<REPO>-PR<N>` until all companion consumer PRs are green (`LOCKSTEP_READY`).",
       "summary_fa": "تغییرات بالادستی در مسیرهای API، DTOها، فایل‌های `.proto`، ABIها، خروجی SDK یا سیاست‌های Auth/CORS/CSP توسط داورهای مصرف‌کننده (`arbiter:consumer:<repo>`) ارزیابی می‌شوند. تغییرات ناسازگار بدون آداپتور سازگار تحت `CONS-01` وتو شده و تا سبز شدن PRهای همراه در گروه `LOCKSTEP-<REPO>-PR<N>` قفل می‌مانند.",
       "invariants": [
@@ -168,8 +208,15 @@
       "title_fa": "تک‌نوایی نسخه مستندات (METARANG-DOC-REV)، گزارش‌های ایزوله PR و هم‌ترازی ۷ زبانه",
       "severity": "HIGH",
       "enforcement_plane": "ci-actions + executive-specs + metarang-media",
-      "enforcing_arbiters": ["arbiter:executive-specs-docs"],
-      "enforced_rule_codes": ["DOC-01", "DOC-02", "DOC-03", "DOC-PASS"],
+      "enforcing_arbiters": [
+        "arbiter:executive-specs-docs"
+      ],
+      "enforced_rule_codes": [
+        "DOC-01",
+        "DOC-02",
+        "DOC-03",
+        "DOC-PASS"
+      ],
       "summary_en": "Feature PRs document task deliverables in isolated bilingual `docs/tasks/<TASK-UID>/README.md` handoffs without regressing `METARANG-DOC-REV` or removing `LICENSE`. Post-merge `reusable-post-merge-doc-sync.yml` refreshes bounded auto-sections across `README.md` and the 7-language parity set (`en, fa, ar, ru, zh, tr, ja` with `dir=\"rtl\"` for `fa`/`ar`) using `[skip-doc-sync]` loop protection.",
       "summary_fa": "PRهای فیچر خروجی خود را در مسیر ایزوله `docs/tasks/<TASK-UID>/README.md` مستند می‌کنند و مجاز به کاهش `METARANG-DOC-REV` یا حذف `LICENSE` نیستند. همگام‌سازی ۷ زبانه بخش‌های خودکار `README.md` پس از ادغام و با محافظ ضدحلقه `[skip-doc-sync]` انجام می‌شود.",
       "invariants": [
@@ -192,8 +239,18 @@
       "title_fa": "حل پویا از رجیستری مخازن (بدون عدد ثابت) و معماری ماژولار اسکریپت‌ها",
       "severity": "HIGH",
       "enforcement_plane": "task-hub + repo-topology + audit-engine",
-      "enforcing_arbiters": ["arbiter:repo-topology-code-graph", "arbiter:audit-engine"],
-      "enforced_rule_codes": ["TOPO-02", "AUD-PASS", "AE-MOD-01", "AE-HC-02", "AE-ISO-03", "AE-SIM-04"],
+      "enforcing_arbiters": [
+        "arbiter:repo-topology-code-graph",
+        "arbiter:audit-engine"
+      ],
+      "enforced_rule_codes": [
+        "TOPO-02",
+        "AUD-PASS",
+        "AE-MOD-01",
+        "AE-HC-02",
+        "AE-ISO-03",
+        "AE-SIM-04"
+      ],
       "summary_en": "Automation scripts, schemas, and workers MUST resolve active organization repositories dynamically from `WORLD-OF-METARANG/task-hub/schema/repo-registry.json` rather than hardcoding repository counts, static repo-slug arrays, or sheet column maps outside `schema/`. New Apps Script `.gs` modules MUST stay `<= 140 LOC` and newly added operational scripts `<= 300 LOC` unless decomposed into single-responsibility modules with blast-radius isolation and mandatory Node `vm` `SpreadsheetApp` simulator tests.",
       "summary_fa": "تمامی اسکریپت‌ها، اسکیماها و ورکرها باید فهرست و تعداد مخازن فعال سازمان را به‌صورت پویا از `task-hub/schema/repo-registry.json` بخوانند و از هاردکد کردن تعداد مخازن، آرایه‌های ایستا یا نگاشت ستون‌های شیت خارج از `schema/` خودداری کنند. ماژول‌های `.gs` باید حداکثر `140` خط و اسکریپت‌های عملیاتی جدید حداکثر `300` خط بوده و همراه با تست شبیه‌ساز `SpreadsheetApp` در Node `vm` باشند.",
       "invariants": [
@@ -220,8 +277,14 @@
       "title_fa": "سپر سهمیه SafeKV با حافظه LRU و صفر نوشتن KV در وب‌هوک‌های غیرمرج",
       "severity": "HIGH",
       "enforcement_plane": "task-hub + github-bale-router + ai-mcp-server + code-graph",
-      "enforcing_arbiters": ["arbiter:audit-engine", "arbiter:ci-actions"],
-      "enforced_rule_codes": ["AUD-PASS", "CI-PASS"],
+      "enforcing_arbiters": [
+        "arbiter:audit-engine",
+        "arbiter:ci-actions"
+      ],
+      "enforced_rule_codes": [
+        "AUD-PASS",
+        "CI-PASS"
+      ],
       "summary_en": "Cloudflare Edge Workers (`task-hub`, `github-bale-router`, `ai-mcp-server`, `code-graph`) MUST shield KV namespaces with bounded in-memory LRU caching and fail-open `SafeKV` wrappers so routine non-merging webhook deliveries perform `0` KV writes and never trigger Cloudflare Free-Tier quota exhaustion.",
       "summary_fa": "ورکرهای کلودفلر باید دسترسی به KV را پشت لایه `SafeKV` و کش LRU محافظت کنند به‌طوری‌که وب‌هوک‌های عادی غیرمرج صفر عملیات نوشتن در KV انجام دهند و هرگز باعث اتمام سهمیه لبه نشوند.",
       "invariants": [
@@ -244,8 +307,14 @@
       "title_fa": "پروفایل تک‌حسابی شهروندان، پاداش ۲۰٪ ناظر، بخشش ۷۵٪ خوداصلاحی و اعتراض احرازهویت‌شده",
       "severity": "HIGH",
       "enforcement_plane": "task-hub",
-      "enforcing_arbiters": ["arbiter:task-hub", "arbiter:audit-engine"],
-      "enforced_rule_codes": ["TH-PASS", "AUD-04"],
+      "enforcing_arbiters": [
+        "arbiter:task-hub",
+        "arbiter:audit-engine"
+      ],
+      "enforced_rule_codes": [
+        "TH-PASS",
+        "AUD-04"
+      ],
       "summary_en": "The Meritocracy & Accountability Ledger maintains flat 1-account-1-profile files under `contributors/profiles/`, awards `+20%` defect-free supervisor review credit, grants `75% Self-Remediated` penalty forgiveness when the original author merges a CI-green fix with regression tests, enforces owner-authenticated `[APPEAL-DEFENSE]` appeals, and anchors legacy history via `Evolves-From: HT-*`.",
       "summary_fa": "دفترکل شایسته‌سالاری پروفایل هر مشارکت‌کننده را به‌صورت یکتا در `contributors/profiles/` نگهداری می‌کند، `+20%` اعتبار بازبینی بدون نقص به ناظر می‌دهد، `75%` بخشش خوداصلاحی با تست رگرسیون اعمال می‌کند، اعتراض `[APPEAL-DEFENSE]` را با احراز هویت مالک می‌سنجد و زنجیره تاریخی را با `Evolves-From: HT-*` پیوند می‌دهد.",
       "invariants": [
@@ -269,8 +338,12 @@
       "title_fa": "ثبت الزامی الگوریتم‌های هسته و همگام‌سازی خودکار انحراف پس از ادغام در core-algorithms",
       "severity": "CRITICAL",
       "enforcement_plane": "core-algorithms + ci-actions + task-hub",
-      "enforcing_arbiters": ["arbiter:repo-topology-code-graph"],
-      "enforced_rule_codes": ["CG-ALGO-01"],
+      "enforcing_arbiters": [
+        "arbiter:repo-topology-code-graph"
+      ],
+      "enforced_rule_codes": [
+        "CG-ALGO-01"
+      ],
       "summary_en": "Every concrete domain or core algorithm across all active repositories MUST be cataloged in `WORLD-OF-METARANG/core-algorithms/catalog/algorithms-registry.json` with clickable GitHub line permalinks, invariants, complexity bounds, and SHA-256 AST fingerprints. PRs modifying registered algorithms trigger a `CG-ALGO-01` Algorithm Impact Notice (and VETO if an invariant-locked core algorithm changes without test coverage), while merged PRs automatically dispatch `algorithm-registry-sync` to keep `core-algorithms` continuously synchronized.",
       "summary_fa": "تمامی الگوریتم‌های هسته و دامنه در کل مخازن سازمان باید در `core-algorithms/catalog/algorithms-registry.json` همراه با لینک خطی گیت‌هاب، ناوردها، پیچیدگی و اثرانگشت `SHA-256` ثبت شوند. تغییر الگوریتم‌های ثبت‌شده اعلان `CG-ALGO-01` (و در صورت قفل ناورد بدون تست، وتو) صادر کرده و پس از ادغام از طریق `algorithm-registry-sync` به‌صورت خودکار همگام‌سازی می‌شود.",
       "invariants": [
@@ -295,8 +368,16 @@
       "title_fa": "مسیریابی پیش‌فرض باگ‌فیکس‌های اجرایی به شاخه staging (Dokploy)، ارتقای تأییدشده به main و گیت پیش‌ادغام قرارداد احراز هویت",
       "severity": "CRITICAL",
       "enforcement_plane": "task-hub + ci-actions + audit-engine",
-      "enforcing_arbiters": ["arbiter:task-hub", "arbiter:audit-engine", "arbiter:ci-actions"],
-      "enforced_rule_codes": ["TH-05", "AUD-05", "CI-05"],
+      "enforcing_arbiters": [
+        "arbiter:task-hub",
+        "arbiter:audit-engine",
+        "arbiter:ci-actions"
+      ],
+      "enforced_rule_codes": [
+        "TH-05",
+        "AUD-05",
+        "CI-05"
+      ],
       "summary_en": "On Dokploy runtime repositories (`dokploy_stage_enabled: true` resolved dynamically from `task-hub/schema/repo-registry.json`), non-bot runtime bugfix PRs MUST target `stage_branch` (`staging`) first (`TH-05`) unless labeled `hotfix:emergency-main` or opened as an official stage promotion PR. Merging into `staging` keeps the linked bug issue open under `stage:staging-qa` and defers XP settlement until a stage-verified promotion PR (`staging -> main` or isolated `promote/<TASK-UID> -> main`) passes Stage CI + Grafana `k6` evidence (`<!-- METARANG-STAGE-K6-EVIDENCE {...} -->`, `AUD-05`). All auth/SSO/session runtime changes are additionally guarded pre-merge by `CI-05` (`auth_contract_gate.py` + Semgrep AST rules).",
       "summary_fa": "در مخازن اجرایی Dokploy (`dokploy_stage_enabled: true` استخراج‌شده به‌صورت پویا از `task-hub/schema/repo-registry.json`)، تمامی PRهای رفع باگ اجرایی غیررباتی باید ابتدا شاخه `stage_branch` (`staging`) را هدف بگیرند (`TH-05`) مگر آنکه برچسب `hotfix:emergency-main` داشته باشند یا PR رسمی ارتقا باشند. ادغام در `staging` ایشوی باگ را با برچسب `stage:staging-qa` باز نگه داشته و تسویه XP را تا ادغام PR ارتقای تأییدشده با شواهد `k6` (`AUD-05`) به تعویق می‌اندازد. همچنین تغییرات احراز هویت و نشست پیش از ادغام با گیت `CI-05` کنترل می‌شوند.",
       "invariants": [
@@ -324,8 +405,18 @@
       "title_fa": "تحلیل خودکار ریشه‌یابی دیدگاه‌ها (RCA)، سنتز تسک و مایلستون با اولویت staging و احراز هویت ایمن فهرست شهروندی",
       "severity": "CRITICAL",
       "enforcement_plane": "task-hub + executive-specs + repo-topology + code-graph",
-      "enforcing_arbiters": ["arbiter:task-hub", "arbiter:audit-engine", "arbiter:repo-topology-code-graph"],
-      "enforced_rule_codes": ["RCA-INV-01", "RCA-INV-02", "RCA-INV-03", "RCA-INV-04", "RCA-INV-05"],
+      "enforcing_arbiters": [
+        "arbiter:task-hub",
+        "arbiter:audit-engine",
+        "arbiter:repo-topology-code-graph"
+      ],
+      "enforced_rule_codes": [
+        "RCA-INV-01",
+        "RCA-INV-02",
+        "RCA-INV-03",
+        "RCA-INV-04",
+        "RCA-INV-05"
+      ],
       "summary_en": "Human bug reports, follow-up pings, and cross-repo recurring symptoms across all dynamically registered repositories MUST be triaged autonomously into structured Root-Cause Analysis (RCA) Master Issues in `WORLD-OF-METARANG/task-hub`, native GitHub Sub-Issues, and SLA-bound GitHub Milestones with zero Cloudflare KV reads/writes. Reporter priority and anti-spoof Citizen-ID verification resolve against privacy-safe `task-hub/schema/citizen-roster.json` (zero PII, zero wallet/phone/email, never renaming unclaimed profile files). Every runtime RCA fix binds to `GOV-STAGE-11` (`staging + CI-05` -> `Dokploy Stage + k6 AUD-05` -> `main Promotion & Reporter Verification Reply`) while keeping the reporter's issue open until production promotion completes.",
       "summary_fa": "گزارش‌های باگ انسانی، پیگیری‌های متنی و خطاهای تکرارشونده میان‌مخزنی در تمامی مخازن فعال رجیستری باید به‌صورت خودکار و با صفر عملیات خواندن/نوشتن Cloudflare KV به تسک‌های ریشه‌یابی (RCA) در `task-hub`، زیر-ایشوهای بومی و مایلستون‌های دارای SLA تبدیل شوند. اولویت گزارش‌دهنده و جلوگیری از جعل `Citizen-ID` از طریق فهرست ایمن و بدون PII (`schema/citizen-roster.json`) انجام می‌شود و هر رفع باگ اجرایی به چرخه `GOV-STAGE-11` متصل بوده و ایشوی گزارش‌دهنده را تا ارتقای کامل به `main` باز نگه می‌دارد.",
       "invariants": [
@@ -356,8 +447,16 @@
       "title_fa": "ممنوعیت مطلق دسترسی غیرمجاز ادمین/سوپرادمین به پنل‌ها و ارتقای دسترسی در دیتابیس شهروندان",
       "severity": "CONSTITUTIONAL",
       "enforcement_plane": "executive-specs + ci-actions + task-hub",
-      "enforcing_arbiters": ["arbiter:ci-actions", "arbiter:task-hub"],
-      "enforced_rule_codes": ["PRIV-01", "PRIV-02", "PRIV-03", "PRIV-04"],
+      "enforcing_arbiters": [
+        "arbiter:ci-actions",
+        "arbiter:task-hub"
+      ],
+      "enforced_rule_codes": [
+        "PRIV-01",
+        "PRIV-02",
+        "PRIV-03",
+        "PRIV-04"
+      ],
       "summary_en": "Binds every human specialist, contributor, CI workflow, and autonomous bot (`BOT-1001`, Antigravity, MCP tools, scripts) across all active repositories resolved dynamically from `task-hub/schema/repo-registry.json`: strictly prohibits granting, seeding, or injecting `Super Admin` (`super_admin`, `super-admin`, `supper_admin`, `root`, `owner`, `system_admin`) or `Admin` (`admin`, `administrator`, `panel_admin`) access into `admin-panel` or any ecosystem panel/service, and strictly prohibits modifying user or citizen (`HM-*`) accounts or attaching roles/permissions in any database via migrations, seeders, CLI/Artisan/tinker commands, ORM hooks, or raw SQL. Read-only authorization guards returning `401`/`403` and isolated unit-test mocks under `tests/` remain valid. Any violation triggers immediate `ZERO_OVERRIDE` VETO plus P0 Cyber-Security alert dispatch to Bale channel `5598386950` mentioning `[مدیریت گیت](uid:1296860573)`.",
       "summary_fa": "تمامی متخصصان انسانی، مشارکت‌کنندگان، ورک‌فلوهای CI و ربات‌های خودکار (`BOT-1001`، آنتی‌گراویتی، ابزارهای MCP و اسکریپت‌ها) در کل مخازن فعال رجیستری مشمول این قانون عالی هستند: اعطا، سیدینگ یا تزریق دسترسی `Super Admin` یا `Admin` در `admin-panel` یا هر پنل و سرویس دیگر متارنگ و نیز هرگونه ویرایش حساب‌های کاربری یا شهروندی (`HM-*`) یا اتصال نقش/مجوز در دیتابیس از طریق مایگریشن، سیدر، دستورات CLI/Artisan/tinker، هوک ORM یا SQL خام مطلقاً ممنوع است. گاردهای فقط‌خواندنی احراز مجوز (بازگرداندن `401`/`403`) و موک‌های ایزوله تست زیر `tests/` مجاز می‌مانند. هر تخلف موجب وتوی فوری `ZERO_OVERRIDE` و ارسال هشدار P0 امنیت سایبری به کانال بله `5598386950` با منشن `[مدیریت گیت](uid:1296860573)` می‌شود.",
       "invariants": [
@@ -386,8 +485,16 @@
       "title_fa": "حاکمیت مستقل بر سطوح شهروندی، دارایی‌های دیجیتال، ارزش‌گذاری، محتوا و تکامل دیتابیس مرکزی",
       "severity": "CONSTITUTIONAL",
       "enforcement_plane": "executive-specs + ci-actions + task-hub",
-      "enforcing_arbiters": ["arbiter:ci-actions", "arbiter:task-hub"],
-      "enforced_rule_codes": ["DATA-01", "DATA-02", "DATA-03", "DATA-04"],
+      "enforcing_arbiters": [
+        "arbiter:ci-actions",
+        "arbiter:task-hub"
+      ],
+      "enforced_rule_codes": [
+        "DATA-01",
+        "DATA-02",
+        "DATA-03",
+        "DATA-04"
+      ],
       "summary_en": "Binds every human specialist, contributor, CI workflow, and autonomous bot (`BOT-1001`, Antigravity, MCP tools, scripts) across all active repositories resolved dynamically from `task-hub/schema/repo-registry.json`: strictly prohibits granting or mutating citizen levels (`1..13`), points/score/XP/RGB, wallets, `PSC`/`PSD` token balances, VOD, parcels, ERC-721/ERC-1155 holdings, Merkle snapshots, or any digital asset through code, migrations, seeders, CLI commands, or bots; strictly prohibits mutating or deleting `admin-panel` asset valuation, pricing, treasury, or pool parameters and registered editorial/platform content; locks every destructive or data-mutating central database schema evolution behind a personal `APPROVED` GitHub PR review by the Chief Architect `hosseinqadiri` (`HM-2000001`) on the exact current `head_sha` containing `[ARCHITECT-DATA-APPROVED: HM-2000001]` (`HOLD: ARCHITECT_DATA_ARBITRATION_REQUIRED`, label `arbitration:architect-data-review`); and mandates a deterministic `<!-- METARANG-DATA-IMPACT-MANIFEST -->` for every PR touching SQL, migrations, seeders, ORM schema models, or central JSON ledgers. Non-destructive additive nullable/defaulted `ADD COLUMN` and `CREATE INDEX` remain permitted when `DATA-04` passes. Any `DATA-01`/`DATA-02` veto or `DATA-03` lock dispatches a Bale notification mentioning `[مدیریت گیت](uid:1296860573)`.",
       "summary_fa": "تمامی متخصصان انسانی، مشارکت‌کنندگان، ورک‌فلوهای CI و ربات‌های خودکار (`BOT-1001`، آنتی‌گراویتی، ابزارهای MCP و اسکریپت‌ها) در کل مخازن فعال رجیستری (`task-hub/schema/repo-registry.json`) مشمول این قانون عالی هستند: اعطا یا تغییر سطح شهروندی (`1..13`)، امتیاز/XP/RGB، کیف پول، موجودی توکن `PSC`/`PSD`، VOD، پارسل، دارایی‌های ERC-721/ERC-1155، اسنپ‌شات مرکل یا هر دارایی دیجیتال از طریق کد، مایگریشن، سیدر، دستورات CLI یا ربات‌ها مطلقاً ممنوع است؛ تغییر یا حذف پارامترهای ارزش‌گذاری، قیمت‌گذاری، خزانه و استخر دارایی در `admin-panel` و محتوای ثبت‌شده تحریریه/پلتفرم ممنوع است؛ هرگونه تکامل مخرب یا تغییردهنده داده در دیتابیس مرکزی تا ثبت بازبینی `APPROVED` شخصی معمار ارشد `hosseinqadiri` (`HM-2000001`) روی `head_sha` جاری حاوی `[ARCHITECT-DATA-APPROVED: HM-2000001]` قفل می‌شود (`HOLD: ARCHITECT_DATA_ARBITRATION_REQUIRED`، برچسب `arbitration:architect-data-review`)؛ و هر PR که SQL، مایگریشن، سیدر، مدل‌های اسکیمای ORM یا لجرهای JSON مرکزی را لمس کند ملزم به درج مانیفست قطعی `<!-- METARANG-DATA-IMPACT-MANIFEST -->` است. افزودن ستون غیرمخرب nullable/دارای مقدار پیش‌فرض (`ADD COLUMN`) و `CREATE INDEX` در صورت پاس شدن `DATA-04` مجاز است. هر وتوی `DATA-01`/`DATA-02` یا قفل `DATA-03` موجب ارسال اعلان بله با منشن `[مدیریت گیت](uid:1296860573)` می‌شود.",
       "invariants": [
@@ -415,8 +522,18 @@
       "title_fa": "قانون خودمختاری حاکمیتی رفع باگ و شایسته‌سالاری BOT-1001",
       "severity": "CONSTITUTIONAL",
       "enforcement_plane": "executive-specs + ci-actions + task-hub",
-      "enforcing_arbiters": ["arbiter:ci-actions", "arbiter:task-hub"],
-      "enforced_rule_codes": ["AUTON-01", "AUTON-02", "AUTON-03", "AUTON-04", "AUTON-05", "AUTON-06"],
+      "enforcing_arbiters": [
+        "arbiter:ci-actions",
+        "arbiter:task-hub"
+      ],
+      "enforced_rule_codes": [
+        "AUTON-01",
+        "AUTON-02",
+        "AUTON-03",
+        "AUTON-04",
+        "AUTON-05",
+        "AUTON-06"
+      ],
       "summary_en": "Governs autonomous bug remediation by `BOT-1001` (`metarang-bot-1001[bot]`, GitHub App ID `6357994`) across all active repositories resolved dynamically from `task-hub/schema/repo-registry.json`: enforces cryptographic GitHub App identity with zero human `BOT-1001` spoofing and zero bot gate-bypass (`AUTON-01`); hard-vetoes forbidden autonomous scopes (`*.sol`, `executive-specs/constitution/*` & `B2-*`, `sso-core` signing keys/JWKS, brand geometry, `PRIV-01..03`, `DATA-01..03`) (`AUTON-02`); mandates `A1_AUTO_STAGE_HUMAN_MAIN` with control-plane precedence (`ai-mcp-server` human-reviewed on stage; `BOT-1001` auto-merges ONLY to `staging` on non-control-plane Dokploy repositories and is hard-blocked from merging `staging -> main` without an `APPROVED` review from a `ROSTER_VERIFIED` human `CODEOWNERS` specialist) (`AUTON-03`); enforces zero-inflation `64%` `BOT-1001` treasury / `36%` approving Human Specialist (`HM-*`) XP conservation with `0%` duplicate `+20%` supervisor bonus (`AUTON-04`); applies mirrored `64%/36%` post-merge RCA penalties, 60-minute domain quarantine (`>= 2` in 7d -> `HALTED_ARCHITECT_REVIEW`), and 3-channel transparent `[AUTONOMY-QUARANTINE]` alerts (`AUTON-05`); and mandates 3-part lifecycle transparency & infrastructure lock (`RCA-Before-PR` `<!-- METARANG-RCA-DOSSIER -->`, `Human-PR-Comment Reply-Before-Merge` `<!-- METARANG-BOT-REVIEW-REPLY: <comment_id> -->`, and `Infra-Cutover-Lock` `Refs`-only + auto-reopen until `hosseinqadiri` posts `[ARCHITECT-INFRA-COMPLETED: HM-2000001]`) (`AUTON-06`).",
       "summary_fa": "خودمختاری رفع باگ ربات `BOT-1001` (`metarang-bot-1001[bot]`، شناسه GitHub App برابر `6357994`) را در تمامی مخازن فعال رجیستری حاکمیت می‌کند: هویت رمزنگاری‌شده GitHub App بدون جعل انسانی و بدون دور زدن گیت‌ها (`AUTON-01`)؛ ممنوعیت قاطع دامنه‌های حساس (`*.sol`، `executive-specs/constitution/*` و `B2-*`، کلیدهای امضای `sso-core`/JWKS، هندسه برند، `PRIV-01..03`، `DATA-01..03`) (`AUTON-02`)؛ چرخه `A1_AUTO_STAGE_HUMAN_MAIN` با تقدم مخازن کنترل‌پلین (ادغام خودکار `BOT-1001` صرفاً روی `staging` مخازن غیـرکنترل‌پلین Dokploy و انسداد قاطع `staging -> main` بدون تأیید `APPROVED` متخصص انسانی `ROSTER_VERIFIED` از `CODEOWNERS`) (`AUTON-03`)؛ توزیع بدون تورم XP به نسبت `64%` خزانه `BOT-1001` و `36%` متخصص انسانی تأییدکننده (`HM-*`) با حذف کامل پاداش مضاعف `+20%` (`AUTON-04`)؛ جریمه آینه‌ای `64%/36%` پس از ادغام، قرنطینه ۶۰ دقیقه‌ای دامنه (`>= 2` در ۷ روز -> `HALTED_ARCHITECT_REVIEW`) و هشدار ۳کاناله `[AUTONOMY-QUARANTINE]` (`AUTON-05`)؛ و قفل سه‌گانه شفافیت و زیرساخت شامل الزام `<!-- METARANG-RCA-DOSSIER -->` پیش از PR، الزام پاسخ `<!-- METARANG-BOT-REVIEW-REPLY: <comment_id> -->` به دیدگاه‌های انسانی پیش از ادغام، و قفل `infra:architect-lock` (`Refs`-only و بازگشایی خودکار تا ثبت `[ARCHITECT-INFRA-COMPLETED: HM-2000001]` توسط `hosseinqadiri`) (`AUTON-06`).",
       "invariants": [
@@ -442,6 +559,113 @@
         "https://github.com/WORLD-OF-METARANG/ci-actions/blob/main/scripts/autonomy_domain_guard.py",
         "https://github.com/WORLD-OF-METARANG/ci-actions/blob/main/scripts/autonomy_lifecycle_gate.py",
         "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/schema/bots/BOT-1001.json"
+      ]
+    },
+    {
+      "law_id": "GOV-BUGFIRST-16",
+      "title_en": "Bug-First Stability Gate, Feature-Freeze Thresholds & Open-Race Remediation SLA",
+      "title_fa": "اولویت پایداری و رفع باگ بر توسعه فیچر، قفل شاخه اصلی و مسابقه آزاد رفع باگ",
+      "severity": "CONSTITUTIONAL",
+      "enforcement_plane": "executive-specs + ci-actions + task-hub + audit-engine",
+      "enforcing_arbiters": [
+        "arbiter:task-hub",
+        "arbiter:audit-engine",
+        "arbiter:ci-actions"
+      ],
+      "enforced_rule_codes": [
+        "BUG-01",
+        "BUG-02",
+        "BUG-03",
+        "BUG-04"
+      ],
+      "summary_en": "Prioritizes production stability over feature velocity across all active repositories resolved dynamically from `task-hub/schema/repo-registry.json`: an open `P0` or `P1` defect immediately freezes non-bugfix feature merges onto `main` on that repository, while an open `P2` defect triggers the same feature-freeze lock after `72` hours (`BUG-01`). Eligible bug issues enter an open multi-specialist `First-Merged-Wins` race awarding base XP and applicable `75%` self-remediation forgiveness to the first CI-green PR with deterministic regression tests (`AUD-04`) (`BUG-02`). Assignment SLA timers pause automatically while a submitted PR awaits CI runner execution or Tier-1/arbiter review subject to a `14`-day hard assignment cap (`BUG-03`), and unexcused abandonment incurs transparent `20%` mid-SLA or `100%` silent post-expiry base-XP accountability (`BUG-04`).",
+      "summary_fa": "پایداری مخازن فعال استخراج‌شده از `task-hub/schema/repo-registry.json` را بر افزودن شتاب‌زده فیچر مقدم می‌دارد: ثبت باگ باز `P0` یا `P1` بلافاصله و باگ `P2` پس از گذشت `72` ساعت، ادغام فیچرهای جدید روی شاخه `main` آن مخزن را قفل می‌کند و تنها PRهای رفع باگ و امنیتی مجاز به عبور هستند (`BUG-01`). رفع باگ‌های باز در قالب مسابقه آزاد چندمتخصصه (`First-Merged-Wins`) با الزام تست رگرسیون قطعی (`AUD-04`) اجرا می‌شود (`BUG-02`)، ساعت مهلت SLA در زمان انتظار اجرای CI یا بازبینی داور متوقف شده و سقف مطلق `14` روز دارد (`BUG-03`)، و رهاسازی غیرموجه تسک مشمول جریمه شفاف `20%` (پیش از انقضا) یا `100%` (انقضای خاموش) امتیاز پایه می‌گردد (`BUG-04`).",
+      "invariants": [
+        "BUG-01: Any unresolved `P0`/`P1` bug (immediately) or `P2` bug older than `72` hours locks non-bugfix feature PR merges to `main` on the affected repository until remediated with regression tests.",
+        "BUG-02: Eligible open bug issues allow concurrent `First-Merged-Wins` remediation where the first verified, regression-tested (`AUD-04`) PR to merge settles full base XP and applicable `75%` self-remediation forgiveness.",
+        "BUG-03: Specialist SLA countdown pauses while an open PR with green local structure awaits CI completion or Tier-1/arbiter review, bounded by a `14`-day maximum assignment lease.",
+        "BUG-04: Unexcused mid-SLA withdrawal after lock claim deducts `20%` of base XP, while silent post-SLA abandonment without prior release deducts `100%` of base XP."
+      ],
+      "verification_hooks": [
+        "task-hub/.github/workflows/sla-watchdog.yml",
+        "task-hub/worker/src/arbitration-council.js",
+        "ci-actions/scripts/arbitration_quorum_gate.py",
+        "audit-engine/engine/ten_layer_auditor.py"
+      ],
+      "references": [
+        "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/.github/workflows/sla-watchdog.yml",
+        "https://github.com/WORLD-OF-METARANG/ci-actions/blob/main/scripts/arbitration_quorum_gate.py"
+      ]
+    },
+    {
+      "law_id": "GOV-TEAMS-17",
+      "title_en": "Domain-Scoped Specialist Team Admission Coupons & Dual-Stablecoin Arbitrum Treasury Settlement",
+      "title_fa": "کوپن عضویت تخصصی در ۶ تیم رسمی گیت‌هاب و تسویه دوارزی خزانه روی شبکه آربیتروم",
+      "severity": "CONSTITUTIONAL",
+      "enforcement_plane": "executive-specs + task-hub + dao-governance",
+      "enforcing_arbiters": [
+        "arbiter:task-hub",
+        "arbiter:executive-specs-docs"
+      ],
+      "enforced_rule_codes": [
+        "TEAM-01",
+        "TEAM-02",
+        "TEAM-03",
+        "TEAM-04"
+      ],
+      "summary_en": "Establishes mathematically verifiable meritocracy for specialist team admission and treasury payouts across `WORLD-OF-METARANG`: admission coupons for the `6` official GitHub specialist teams require `100%` of qualifying net XP to be earned strictly within that target technical domain with `0%` cross-domain XP transfer (`TEAM-01`), bound to a verified `Citizen-ID` (`HM-*`) in `task-hub/schema/citizen-roster.json` free of unresolved `P0`/`P1` accountability holds (`TEAM-02`). Economic settlements quote deterministically in dual `USDT` and `PSD` units on `Arbitrum One` (`chainId: 42161`) aligned with ratified `B2-01..B2-03` parameters (`TEAM-03`), enforcing strict single-settlement conservation across multi-repo equity caps, historical `HT-*` lineage, and `BOT-1001` `64%/36%` splits (`TEAM-04`).",
+      "summary_fa": "شایسته‌سالاری ریاضی در تشکیل تیم‌های تخصصی و تسویه خزانه را در سازمان `WORLD-OF-METARANG` حاکم می‌کند: صدور کوپن عضویت در `6` تیم رسمی گیت‌هاب منحصراً نیازمند کسب `100%` امتیاز خالص نصاب در همان دامنه تخصصی است و انتقال امتیاز بین دامنه‌های غیرمرتبط `0%` است (`TEAM-01`). صدور کوپن و تسویه مالی منوط به شناسه شهروندی تأییدشده (`HM-*`) در `schema/citizen-roster.json` بدون بدهی باز `P0`/`P1` است (`TEAM-02`)، مظنه‌سازی و تسویه به‌صورت دوارزی (`USDT` و `PSD`) روی شبکه `Arbitrum One` (`chainId: 42161`) مطابق پارامترهای مصوب `B2-01..B2-03` انجام می‌شود (`TEAM-03`) و هرگونه دوباره‌شماری امتیاز مسدود می‌گردد (`TEAM-04`).",
+      "invariants": [
+        "TEAM-01: Qualifying XP for each of the `6` official GitHub specialist team admission coupons is computed `100%` from verified net XP within that exact domain (`0%` cross-domain carryover).",
+        "TEAM-02: Team admission coupons and treasury settlements require a `CLAIMED` or `ROSTER_VERIFIED` `Citizen-ID` (`HM-*`) with zero unresolved `P0`/`P1` accountability holds.",
+        "TEAM-03: Treasury settlement quotes bind deterministically to verified `task-hub` net XP ledgers for dual `USDT` and `PSD` payouts on `Arbitrum One` (`chainId: 42161`).",
+        "TEAM-04: Strict XP and payout conservation prevents double-counting across live `task-hub` completions, `HT-*` historical deliveries, and `BOT-1001` `64%/36%` autonomous settlements."
+      ],
+      "verification_hooks": [
+        "task-hub/scripts/rebuild_ledgers.py",
+        "task-hub/schema/citizen-roster.json",
+        "executive-specs/constitution/ratified-domain-parameters.json"
+      ],
+      "references": [
+        "https://github.com/WORLD-OF-METARANG/task-hub/blob/main/scripts/rebuild_ledgers.py",
+        "https://github.com/WORLD-OF-METARANG/executive-specs/blob/main/constitution/ratified-domain-parameters.json"
+      ]
+    },
+    {
+      "law_id": "GOV-MILESTONE-18",
+      "title_en": "Sequential 5-Milestone Polyrepo Execution Graph (M0..M4)",
+      "title_fa": "گراف اجرایی ترتیبی ۵ مایلستونی (M0 تا M4) برای توسعه هماهنگ چندمخزنی",
+      "severity": "CONSTITUTIONAL",
+      "enforcement_plane": "executive-specs + ci-actions + task-hub + audit-engine + repo-topology + code-graph",
+      "enforcing_arbiters": [
+        "arbiter:task-hub",
+        "arbiter:ci-actions",
+        "arbiter:audit-engine",
+        "arbiter:repo-topology-code-graph"
+      ],
+      "enforced_rule_codes": [
+        "MILE-01",
+        "MILE-02",
+        "MILE-03",
+        "MILE-04"
+      ],
+      "summary_en": "Prevents cross-repository branch collisions and unverified production cutovers by enforcing a sequential `5`-milestone execution graph (`M0..M4`) across all active repositories resolved dynamically from `task-hub/schema/repo-registry.json`: `M0` mandates control-plane and contract pre-alignment (`executive-specs`, `repo-topology`, `code-graph`, `audit-engine`, `shared-contracts`, and `ci-actions@v2` parity) before feature or new-repo execution (`MILE-01`); `M1` and `M2` govern isolated feature-branch development under `TH-04` priority leases and `staging` integration with `LOCKSTEP` consumer parity (`MILE-02`); `M3` requires external ops receipts (Dokploy, Cloudflare WAF/Workers, Sentry) plus live Stage HTTP and Grafana `k6` (`AUD-05`) certification (`MILE-03`); and `M4` blocks `main` promotion until `M0..M3` and any `infra:architect-lock` sign-offs are green (`MILE-04`).",
+      "summary_fa": "تداخل شاخه‌ها و استقرارهای بدون پیش‌نیاز در مخازن فعال رجیستری را از طریق گراف ترتیبی `5` مایلستونی (`M0` تا `M4`) مهار می‌کند: در گام `M0` پیش‌بروزرسانی و کالیبراسیون مخازن کنترل‌پلین و قراردادها (`executive-specs`، `repo-topology`، `code-graph`، `audit-engine`، `shared-contracts` و هم‌ترازی تگ `@v2` در `ci-actions`) پیش از توسعه فیچر یا مخزن جدید الزامی است (`MILE-01`)؛ گام‌های `M1` و `M2` توسعه ماژولار تحت اجاره فایلی `TH-04` و یکپارچه‌سازی در `staging` با هم‌ترازی `LOCKSTEP` را هدایت می‌کنند (`MILE-02`)؛ گام `M3` ثبت رسید پنل‌های بیرونی (Dokploy، Cloudflare، Sentry) و گواهی تست زنده HTTP و `k6` (`AUD-05`) را مطالبه می‌کند (`MILE-03`)؛ و گام `M4` ترفیع نهایی به `main` را تا سبز شدن کامل `M0..M3` قفل می‌نماید (`MILE-04`).",
+      "invariants": [
+        "MILE-01 (M0 Control-Plane & Contract Pre-Alignment): Multi-repo epics and new-repo charters (`IDEA-RFC`) MUST complete `M0` calibration across control-plane registries, schemas, and `ci-actions@v2` before `M1` implementation begins.",
+        "MILE-02 (M1 Branch Isolation & M2 Staging Integration): Concurrent workstreams execute under `TH-04` priority leases and integrate onto `staging` (`GOV-STAGE-11`) with `LOCKSTEP` consumer contract verification (`GOV-CONSUMER-05`).",
+        "MILE-03 (M3 External Ops & Live Stage-QA Certification): Requires verifiable operational configuration receipts plus passing live Stage HTTP probes and Grafana `k6` (`AUD-05`) evidence (`unexpected_403: 0`, `unexpected_5xx: 0`).",
+        "MILE-04 (M4 Guarded Production Promotion & Cutover): Blocks `main` promotion until `M0..M3` milestones are green and any `infra:architect-lock` cutover steps carry `[ARCHITECT-INFRA-COMPLETED: HM-2000001]`."
+      ],
+      "verification_hooks": [
+        "ci-actions/scripts/arbitration_quorum_gate.py",
+        "ci-actions/scripts/autonomy_lifecycle_gate.py",
+        "task-hub/worker/src/arbitration-council.js",
+        "audit-engine/.github/workflows/stage-k6-auth-audit.yml"
+      ],
+      "references": [
+        "https://github.com/WORLD-OF-METARANG/executive-specs/blob/main/constitution/governance-constitution.json",
+        "https://github.com/WORLD-OF-METARANG/ci-actions/blob/main/scripts/arbitration_quorum_gate.py"
       ]
     }
   ],
@@ -877,6 +1101,102 @@
       "outcome_type": "veto",
       "description_en": "3-Part Lifecycle Transparency & Infrastructure Lock: (1) RCA-Before-PR (`<!-- METARANG-RCA-DOSSIER -->` on linked bug/RCA issue before `BOT-1001` PR), (2) Human-PR-Comment Reply-Before-Merge (`<!-- METARANG-BOT-REVIEW-REPLY: <comment_id> -->` after any unresolved human specialist/architect comment on an open PR, blocking with `AUTON-06: UNANSWERED_HUMAN_REVIEW_COMMENT`), and (3) Infra-Cutover-Lock (`infra:architect-lock` or `<!-- METARANG-INFRA-LOCK -->` issues must use `Refs` never `Closes` and auto-reopen until `hosseinqadiri` posts `[ARCHITECT-INFRA-COMPLETED: HM-2000001]`) (enforced in parity by `arbiter:ci-actions` and `arbiter:task-hub`).",
       "description_fa": "قفل سه‌گانه شفافیت چرخه حیات و زیرساخت: (۱) الزام `<!-- METARANG-RCA-DOSSIER -->` پیش از PR رفع باگ `BOT-1001`، (۲) الزام پاسخ `<!-- METARANG-BOT-REVIEW-REPLY: <comment_id> -->` پیش از ادغام برای هر دیدگاه انسانی بی‌پاسخ (`AUTON-06: UNANSWERED_HUMAN_REVIEW_COMMENT`)، و (۳) قفل `infra:architect-lock` یا `<!-- METARANG-INFRA-LOCK -->` با الزام `Refs` (نه `Closes`) و بازگشایی خودکار تا ثبت `[ARCHITECT-INFRA-COMPLETED: HM-2000001]` توسط `hosseinqadiri` (اجرای هم‌تراز توسط `arbiter:ci-actions` و `arbiter:task-hub`)."
+    },
+    {
+      "rule_code": "BUG-01",
+      "law_id": "GOV-BUGFIRST-16",
+      "arbiter": "arbiter:task-hub",
+      "outcome_type": "veto",
+      "description_en": "Feature-freeze gate blocking non-bugfix feature merges onto `main` when an unresolved `P0`/`P1` defect (immediately) or `P2` defect (>72h) is open on the target repository.",
+      "description_fa": "دروازه قفل فیچر که در صورت وجود باگ باز `P0`/`P1` (فوری) یا `P2` (بیش از ۷۲ ساعت)، ادغام فیچرهای جدید روی `main` مخزن هدف را مسدود می‌کند."
+    },
+    {
+      "rule_code": "BUG-02",
+      "law_id": "GOV-BUGFIRST-16",
+      "arbiter": "arbiter:task-hub",
+      "outcome_type": "advisory",
+      "description_en": "Open multi-specialist `First-Merged-Wins` bug-remediation race settling base XP and eligible `75%` self-remediation forgiveness to the first merged PR with `AUD-04` regression tests.",
+      "description_fa": "مسابقه آزاد چندمتخصصه رفع باگ (`First-Merged-Wins`) که پاداش پایه و بخشش ۷۵٪ خودترمیمی را به اولین PR ادغام‌شده دارای تست رگرسیون `AUD-04` اختصاص می‌دهد."
+    },
+    {
+      "rule_code": "BUG-03",
+      "law_id": "GOV-BUGFIRST-16",
+      "arbiter": "arbiter:task-hub",
+      "outcome_type": "advisory",
+      "description_en": "Pauses specialist SLA countdown while an open PR awaits CI runner completion or Tier-1/arbiter review, bounded by a `14`-day maximum assignment cap.",
+      "description_fa": "توقف ساعت مهلت SLA در زمان انتظار اتمام CI یا بازبینی داور با سقف حداکثر ۱۴ روز برای هر تخصیص."
+    },
+    {
+      "rule_code": "BUG-04",
+      "law_id": "GOV-BUGFIRST-16",
+      "arbiter": "arbiter:audit-engine",
+      "outcome_type": "veto",
+      "description_en": "Applies transparent `20%` mid-SLA withdrawal penalty or `100%` silent post-SLA expiry abandonment penalty on claimed tasks.",
+      "description_fa": "اعمال جریمه شفاف ۲۰٪ برای انصراف غیرموجه میانه مهلت و ۱۰۰٪ امتیاز پایه برای رهاسازی خاموش پس از انقضای مهلت SLA."
+    },
+    {
+      "rule_code": "TEAM-01",
+      "law_id": "GOV-TEAMS-17",
+      "arbiter": "arbiter:task-hub",
+      "outcome_type": "veto",
+      "description_en": "Requires `100%` domain-specific net XP (`0%` cross-domain transfer) to mint an admission coupon for any of the `6` official GitHub specialist teams.",
+      "description_fa": "الزام کسب ۱۰۰٪ امتیاز خالص در همان دامنه تخصصی (صفر درصد انتقال امتیاز بین دامنه‌های بی‌ربط) برای صدور کوپن عضویت در ۶ تیم رسمی گیت‌هاب."
+    },
+    {
+      "rule_code": "TEAM-02",
+      "law_id": "GOV-TEAMS-17",
+      "arbiter": "arbiter:task-hub",
+      "outcome_type": "veto",
+      "description_en": "Requires a verified `Citizen-ID` (`HM-*`) in `citizen-roster.json` with zero unresolved `P0`/`P1` accountability holds before team coupon issuance or treasury payout.",
+      "description_fa": "الزام شناسه شهروندی تأییدشده (`HM-*`) در فهرست شهروندی بدون بدهی باز `P0`/`P1` پیش از صدور کوپن تیم یا تسویه خزانه."
+    },
+    {
+      "rule_code": "TEAM-03",
+      "law_id": "GOV-TEAMS-17",
+      "arbiter": "arbiter:executive-specs-docs",
+      "outcome_type": "advisory",
+      "description_en": "Binds dual-stablecoin (`USDT` and `PSD`) settlement quotes on `Arbitrum One` (`chainId: 42161`) deterministically to verified `task-hub` net XP ledgers and `B2-01..B2-03` parameters.",
+      "description_fa": "اتصال قطعی مظنه‌ساز تسویه دوارزی (`USDT` و `PSD`) روی شبکه `Arbitrum One` (`chainId: 42161`) به دفترکل امتیاز خالص `task-hub` و پارامترهای مصوب `B2-01..B2-03`."
+    },
+    {
+      "rule_code": "TEAM-04",
+      "law_id": "GOV-TEAMS-17",
+      "arbiter": "arbiter:task-hub",
+      "outcome_type": "veto",
+      "description_en": "Prevents XP or payout double-counting across live `task-hub` completions, `HT-*` historical deliveries, and `BOT-1001` `64%/36%` treasury splits.",
+      "description_fa": "ممنوعیت دوباره‌شماری امتیاز یا تسویه در بین تحویل‌های زنده `task-hub`، سوابق تاریخی `HT-*` و تسهیم ۶۴٪/۳۶٪ ربات `BOT-1001`."
+    },
+    {
+      "rule_code": "MILE-01",
+      "law_id": "GOV-MILESTONE-18",
+      "arbiter": "arbiter:repo-topology-code-graph",
+      "outcome_type": "veto",
+      "description_en": "Enforces `M0` control-plane, schema, contract, and `ci-actions@v2` pre-alignment before `M1` feature implementation or new-repository provisioning.",
+      "description_fa": "الزام تکمیل مایلستون `M0` (هم‌ترازی مخازن کنترل‌پلین، اسکیماها، قراردادها و تگ `@v2`) پیش از آغاز توسعه `M1` یا ایجاد مخزن جدید."
+    },
+    {
+      "rule_code": "MILE-02",
+      "law_id": "GOV-MILESTONE-18",
+      "arbiter": "arbiter:task-hub",
+      "outcome_type": "veto",
+      "description_en": "Enforces `M1` modular branch isolation (`TH-04` priority lease) and `M2` `staging` integration with `LOCKSTEP` downstream consumer parity.",
+      "description_fa": "الزام توسعه ایزوله در `M1` تحت اجاره اولویت `TH-04` و یکپارچه‌سازی `M2` روی `staging` با رعایت هم‌ترازی مصرف‌کنندگان `LOCKSTEP`."
+    },
+    {
+      "rule_code": "MILE-03",
+      "law_id": "GOV-MILESTONE-18",
+      "arbiter": "arbiter:audit-engine",
+      "outcome_type": "veto",
+      "description_en": "Enforces `M3` external panel configuration receipts (Dokploy, Cloudflare, Sentry) plus live Stage HTTP probe and Grafana `k6` (`AUD-05`) certification.",
+      "description_fa": "الزام ثبت رسید تنظیمات پنل‌های بیرونی (Dokploy، Cloudflare، Sentry) به همراه گواهی تست زنده HTTP و `k6` (`AUD-05`) در مایلستون `M3`."
+    },
+    {
+      "rule_code": "MILE-04",
+      "law_id": "GOV-MILESTONE-18",
+      "arbiter": "arbiter:ci-actions",
+      "outcome_type": "veto",
+      "description_en": "Blocks `M4` final `main` promotion and production cutover until `M0..M3` gates and any `[ARCHITECT-INFRA-COMPLETED: HM-2000001]` locks are verified green.",
+      "description_fa": "مسدودسازی ترفیع نهایی `M4` به شاخه `main` تا سبز شدن کامل دروازه‌های `M0` تا `M3` و تأیید قفل‌های زیرساختی معمار ارشد."
     }
   ],
   "reserved_laws": []
