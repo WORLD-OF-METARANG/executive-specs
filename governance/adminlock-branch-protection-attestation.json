@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0.0",
+  "wave_id": "GOV-WAVE-01",
+  "merge_sequence": "1/3",
+  "task_uid": "MR-BUG-GOV-ADMINLOCK-EXECUTIVES",
+  "finding_id": "GOV-PLANE-ADMINLOCK-EXECUTIVES",
+  "repository": "WORLD-OF-METARANG/executive-specs",
+  "protected_branch": "main",
+  "remediation_issue": "WORLD-OF-METARANG/executive-specs#34",
+  "citizen_id": "HM-2000001",
+  "branch_protection_state": {
+    "enforce_admins": true,
+    "strict_status_checks": true,
+    "required_status_checks": [
+      "ai-spec-gate / gemini-spec-hard-gate",
+      "arbitration-gate / governance-arbitration-quorum",
+      "auto-ci / ci-summary-gate",
+      "governance / Validate Conventional Title, Citizen-ID, DCO & Hub Metadata",
+      "security-gate / security-summary-gate"
+    ],
+    "required_approving_review_count": 1,
+    "require_code_owner_reviews": true,
+    "dismiss_stale_reviews": true,
+    "required_linear_history": true,
+    "allow_force_pushes": false,
+    "allow_deletions": false
+  },
+  "bot_continuity_guard": {
+    "governance_app_actor": "world-of-metarang-governance-app[bot]",
+    "digest_workflow": ".github/workflows/refresh-constitution-digest.yml",
+    "gh006_fallback_branch": "chore/auto-refresh-constitution-digest",
+    "zero_admin_bypass_merge": true
+  }
+}
